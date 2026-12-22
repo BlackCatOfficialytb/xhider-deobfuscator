@@ -11,6 +11,8 @@ The target Lua was **never executed**. Everything below was recovered statically
 |---|---|
 | `decode_v1.py` | Standalone static deobfuscator: `python decode_v1.py <input.lua> <output.lua> [strings.txt]` |
 | `V1.deobfuscated.lua` | 6,980 reachable VM basic blocks with all constants/strings inlined, arithmetic folded, and gotos resolved into labels (`::L_n::`) |
+| `decompile_v1.py` | Lifts the labelled CFG into a hierarchical form: 895 Lua functions keyed by entry PC, with pure-register propagation, wrapper calls resolved to `__fn_<PC>(...)`, and opaque `_G` return slots turned into `return` |
+| `V1.reconstructed.lua` | The hierarchical reconstruction (6,955 blocks, 1,031 returns) |
 | `strings.txt` | All 3,442 decoded string constants, indexed by their original constant-pool position |
 
 ## What the obfuscation does
@@ -37,6 +39,13 @@ Representative decoded functionality (~237 blocks call `InvokeServer`/`FireServe
 - ESP / visuals / misc: `ESP_Fruit_Save`, `ESP_Player_Save`, `ESP_Gear_Save`, `ESP_HakiColor_Save`, `RTXMode_Save`, `AutoHopServer_G_Save`, `Hop Delay (Minutes)`, `DisableNotify_Save`
 - UI notifications in Vietnamese, e.g. `"Đã mua Soul Cane"`, `"Auto Mua (Bật/Tắt)"`, `"Status : ✅️ | Killed: "`
 
+## Reconstruction (`decompile_v1.py` -> `V1.reconstructed.lua`)
+- The 1,037 random `_G` keys are never assigned anywhere in `V1.lua` or the fetched companion modules; each key appears exactly once. They are opaque `nil` return markers that terminate a function's VM loop, so every such jump is lifted to `return`.
+- 894 wrapper call sites with literal entry PCs (`v_16(<PC>,{...})` ... `v_24`) define the function boundaries; reachability from each entry PC yields 895 functions covering 6,955 of the 6,998 leaves.
+- Within each function, the folding environment (constant/temporary register values) is propagated along CFG edges and intersected at joins; only the **last** `v_2=` assignment per leaf is a jump, earlier ones are ordinary register writes.
+- Registers: `v_70[N]` is a persistent local (`rN`), `v_8..v_69` are temporaries (`tN`) reused across the VM; `v_5[1]` is the call frame id (`_frame`), `v_9[v_5[1]]` the frame upvalue table (`_upvals`).
+- Output is a labelled-goto hierarchy (`fn_<PC>` + `::L_n::`), not a runnable script, and variable names are semantic hints rather than the original identifiers.
+
 ## Limits
-- 1,037 indirect return slots (`v_2 = _G["<random key>"]`) have no numeric assignment inside `V1.lua`; their values come from the externally fetched modules or runtime state, so a single linear "original source" cannot be reconstructed without those modules.
-- `V1.deobfuscated.lua` is therefore a labelled CFG (gotos + literal constants + decoded strings), not syntactically valid standalone Lua. It is intended for static inspection/grepping.
+- 1,037 indirect return slots (`v_2 = _G["<random key>"]`) have no numeric assignment inside `V1.lua`; their values come from the externally fetched modules or runtime state. They are return markers, so function bodies can still be recovered, but a single linear "original source" cannot be reconstructed without the original identifiers/structure that XHider discarded.
+- `V1.deobfuscated.lua` and `V1.reconstructed.lua` are therefore for static inspection/grepping, not execution.
