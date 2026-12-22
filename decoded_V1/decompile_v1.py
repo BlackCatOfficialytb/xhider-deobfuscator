@@ -114,13 +114,14 @@ def has_call(expr):
 ATOM = re.compile(r'(?:-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|true|false|nil|v_\d+|v_70\[\d+\]|[A-Za-z_][A-Za-z_0-9]*)')
 
 
-def resolve(expr, pure, seen=frozenset()):
+def resolve(expr, pure, seen=frozenset(), paren=True):
     """Recursively inline pure temporary expressions (cycle-safe)."""
     def repl(m):
         n = int(m.group(1))
         if 8 <= n <= 69 and n in pure and n not in seen:
-            v = resolve(pure[n], pure, seen | {n})
-            return v if ATOM.fullmatch(v) else f'({v})'
+            v = resolve(pure[n], pure, seen | {n}, paren)
+            atom = ATOM.fullmatch(v) and not v.startswith(('"', "'"))
+            return v if atom or not paren else f'({v})'
         return m.group(0)
 
     return re.sub(r'\bv_(\d+)\b', repl, expr)
@@ -153,19 +154,20 @@ def lift_wrappers(expr):
 def render(expr):
     expr = lift_wrappers(expr)
     expr = re.sub(r'\bv_0\["([^"]+)"\]',
-                  lambda m: m.group(1) if is_safe_ident(m.group(1)) else f'_G["{m.group(1)}"]', expr)
+                  lambda m: (m.group(1) if is_safe_ident(m.group(1)) else f'_G["{m.group(1)}"]') + ' ', expr)
     expr = re.sub(r'\bv_0\[([^\]]+)\]', lambda m: f'_G[{m.group(1)}]', expr)
     expr = expr.replace('v_9[v_5[1]]', '_upvals')
     expr = re.sub(r'\bv_9\[([^\]]+)\]', lambda m: f'_heap[{m.group(1)}]', expr)
-    expr = expr.replace('v_5[1]', '_frame')
+    expr = expr.replace('v_5[1]', '_frame ')
     expr = re.sub(r'\bv_4\[(\d+)\]', lambda m: f'_arg{m.group(1)}', expr)
     expr = expr.replace('v_9', '_heap').replace('v_10', '_refs')
     expr = expr.replace('v_4', '_args').replace('v_5', '_frames')
     expr = re.sub(r'\bv_15\(([^()]*)\)', r'_decref(\1)', expr)
     expr = re.sub(r'\bv_11\(\)', '_new_id()', expr)
     expr = re.sub(r'\bv_13\(([^()]*)\)', r'_init_refs(\1)', expr)
-    expr = re.sub(r'\bv_70\[(\d+)\]', lambda m: f'r{m.group(1)}', expr)
-    expr = re.sub(r'\bv_(\d+)\b', lambda m: f't{m.group(1)}', expr)
+    expr = re.sub(r'\bv_70\[(\d+)\]', lambda m: f'r{m.group(1)} ', expr)
+    expr = re.sub(r'\bv_(\d+)\b', lambda m: f't{m.group(1)} ', expr)
+    expr = re.sub(r'(\d)(?=(?:or|and|not)\b)', r'\1 ', expr)
     return re.sub(r'\s+', ' ', expr).strip()
 
 
@@ -182,6 +184,83 @@ def invalidate(pure, n):
                 changed = True
 
 
+def strip_outer(expr):
+    expr = expr.strip()
+    if expr.startswith('('):
+        d = 0
+        for k, ch in enumerate(expr):
+            if ch == '(':
+                d += 1
+            elif ch == ')':
+                d -= 1
+                if d == 0:
+                    return expr[1:-1].strip() if k == len(expr) - 1 else expr
+    return expr
+
+
+def split_top(s, sep):
+    parts, cur, d, instr = [], '', 0, None
+    for ch in s:
+        if instr:
+            cur += ch
+            if ch == instr:
+                instr = None
+            continue
+        if ch in '"\'':
+            instr = ch; cur += ch; continue
+        if ch in '([{':
+            d += 1
+        elif ch in ')]}':
+            d -= 1
+        if d == 0 and ch == sep:
+            parts.append(cur); cur = ''
+            continue
+        cur += ch
+    parts.append(cur)
+    return parts
+
+
+def fix_assignment(txt):
+    """Strip invalid outer parentheses from assignment LHS targets."""
+    d, instr, eq = 0, None, None
+    for k, ch in enumerate(txt):
+        if instr:
+            if ch == instr:
+                instr = None
+            continue
+        if ch in '"\'':
+            instr = ch; continue
+        if ch in '([{':
+            d += 1
+        elif ch in ')]}':
+            d -= 1
+        elif ch == '=' and d == 0 and txt[k:k + 2] != '==' and txt[k - 1:k] not in '=<>~':
+            eq = k
+            break
+    if eq is None:
+        return txt
+    lhs = ', '.join(strip_outer(p) for p in split_top(txt[:eq], ','))
+    return f'{lhs} = {txt[eq + 1:].strip()}'
+
+
+def split_assignment(txt):
+    d, instr = 0, None
+    for k, ch in enumerate(txt):
+        if instr:
+            if ch == instr:
+                instr = None
+            continue
+        if ch in '"\'':
+            instr = ch; continue
+        if ch in '([{':
+            d += 1
+        elif ch in ')]}':
+            d -= 1
+        elif ch == '=' and d == 0 and txt[k:k + 2] != '==' and txt[k - 1:k] not in '=<>~':
+            return txt[:k], txt[k + 1:]
+    return None, txt
+
+
 def lift_leaf(i, pure_in=None):
     code = LEAVES[i][2]
     assigns = list(re.finditer(r'v_2=', code))
@@ -191,7 +270,12 @@ def lift_leaf(i, pure_in=None):
     for st in stmts:
         end = match_lhs(st, 0)
         if end is None:
-            out.append(render(resolve(st, pure)))
+            lhs_raw, rhs_raw = split_assignment(st)
+            if lhs_raw is None:
+                out.append(render(resolve(st, pure)))
+            else:
+                lhs_txt = ', '.join(render(p.strip()) for p in split_top(lhs_raw, ','))
+                out.append(f'{lhs_txt} = {render(resolve(rhs_raw, pure))}')
             continue
         lhs, rhs = st[:end - 1].strip(), st[end:].strip()
         rr = resolve(rhs, pure)
@@ -208,7 +292,7 @@ def lift_leaf(i, pure_in=None):
                 if not re.fullmatch(r't\d+ = _decref\(.*\)', txt):
                     out.append(txt)
             continue
-        out.append(f'{render(resolve(lhs, pure))} = {render(rr)}')
+        out.append(f'{render(lhs)} = {render(rr)}')
     invalidate(pure, 2)  # the block's final v_2 write holds the next PC
     return out, pure
 
