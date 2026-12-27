@@ -1,0 +1,16 @@
+2026-12-26 22:59:08,101 INFO    planned 4 jobs (4 sources x 1 settings variants, preset=Azirox)
+2026-12-26 22:59:08,103 INFO    [dry-run] bananafake1.lua | Azirox | {"Version":"lua","VMCompress":false,"SuperInstructions":true,"ControlFlowFlatten":true,"OpcodeTable":true,"JunkCode":false,"ShuffleBytecode":true,"EncryptStrings":false,"ProxifyLocals":false,"SplitStrings":false,"StaticEnvironment":false,"HardcodeGlobals":false,"IntenseVMStructure":false,"WrapParens":false,"LocalsToTable":false,"ConstantArray":false,"StringCipher":false}
+2026-12-26 22:59:08,103 INFO    [dry-run] bananafake2.lua | Azirox | {"Version":"lua","VMCompress":false,"SuperInstructions":true,"ControlFlowFlatten":true,"OpcodeTable":true,"JunkCode":false,"ShuffleBytecode":true,"EncryptStrings":false,"ProxifyLocals":false,"SplitStrings":false,"StaticEnvironment":false,"HardcodeGlobals":false,"IntenseVMStructure":false,"WrapParens":false,"LocalsToTable":false,"ConstantArray":false,"StringCipher":false}
+2026-12-26 22:59:08,103 INFO    [dry-run] kaimm2.Owner-Tthanhhub.lua | Azirox | {"Version":"lua","VMCompress":false,"SuperInstructions":true,"ControlFlowFlatten":true,"OpcodeTable":true,"JunkCode":false,"ShuffleBytecode":true,"EncryptStrings":false,"ProxifyLocals":false,"SplitStrings":false,"StaticEnvironment":false,"HardcodeGlobals":false,"IntenseVMStructure":false,"WrapParens":false,"LocalsToTable":false,"ConstantArray":false,"StringCipher":false}
+2026-12-26 22:59:08,113 INFO    [dry-run] mainldt_deobfuscated.lua | Azirox | {"Version":"lua","VMCompress":false,"SuperInstructions":true,"ControlFlowFlatten":true,"OpcodeTable":true,"JunkCode":false,"ShuffleBytecode":true,"EncryptStrings":false,"ProxifyLocals":false,"SplitStrings":false,"StaticEnvironment":false,"HardcodeGlobals":false,"IntenseVMStructure":false,"WrapParens":false,"LocalsToTable":false,"ConstantArray":false,"StringCipher":false}
+2026-12-26 22:59:08,114 INFO    done: 0 ok, 4 failed; manifest: E:\decbot2\azirox_mode_optimal_choice_only\manifest.md
+2026-12-26 23:07:01,319 INFO    planned 3 jobs (3 sources x 1 settings variants, preset=Azirox)
+2026-12-26 23:07:01,836 ERROR   HTTP 409 for print_hi.lua: {"error":"Just wait, bro :)"}
+2026-12-26 23:07:01,837 ERROR   HTTP 409 for greet.lua: {"error":"Just wait, bro :)"}
+2026-12-26 23:07:02,639 ERROR   bad response for fibo.lua: Expecting value: line 1 column 1 (char 0)
+2026-12-26 23:07:02,641 INFO    done: 0 ok, 3 failed; manifest: E:\decbot2\azirox_mode_optimal_choice_only\manifest.md
+2026-12-26 23:07:45,737 INFO    planned 3 jobs (3 sources x 1 settings variants, preset=Azirox)
+2026-12-26 23:07:49,973 INFO    [ok] fibo.lua -> d069c20f8e14790d.lua (21839 bytes)
+2026-12-26 23:07:54,237 INFO    [ok] greet.lua -> d1b57f8e1670d38a.lua (32546 bytes)
+2026-12-26 23:07:58,347 INFO    [ok] print_hi.lua -> 6dffdca54f5c48be.lua (21926 bytes)
+2026-12-26 23:07:58,350 INFO    done: 3 ok, 0 failed; manifest: E:\decbot2\azirox_mode_optimal_choice_only\manifest.md
