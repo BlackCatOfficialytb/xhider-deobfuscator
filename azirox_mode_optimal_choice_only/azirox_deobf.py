@@ -255,6 +255,10 @@ def fold_code(code):
         p = Parser(code, i)
         val = p.parse()
         end = p.i
+        # Parser.ws() consumes trailing whitespace; trim it so `nxt` is the
+        # next real token rather than the first char of the next keyword
+        while end > i and code[end - 1] in " \t\r\n":
+            end -= 1
         if val is None or not p.ok or end <= i:
             # parse failed: skip the consumed text unchanged so tails like the
             # `2+4` in `1/2+4` are never folded on their own
@@ -270,11 +274,16 @@ def fold_code(code):
         nxt = code[end] if end < n else ""
         span = code[i:end]
         # refuse when the folded value could glue to what follows or precede
-        # a lower-precedence construct we did not parse (^, ., identifier)
-        if is_ident_char(nxt) or nxt in "^.":
+        # a lower-precedence construct we did not parse (^, ., identifier tail).
+        # A following letter/underscore is a keyword (`)do`, `)end`), which we
+        # can simply separate with a space.
+        need_space = False
+        if nxt and (nxt in "^." or nxt.isdigit()):
             out.append(span)
             i = end
             continue
+        if nxt and (nxt.isalpha() or nxt == "_"):
+            need_space = True
 
         literal = str(val)
         if c in "+-":
@@ -317,10 +326,10 @@ def fold_code(code):
                 replacement = literal if val < 0 else "+" + literal
             else:
                 replacement = literal
-        if span == replacement:
+        if span == replacement and not need_space:
             out.append(span)
         else:
-            out.append(replacement)
+            out.append(replacement + (" " if need_space else ""))
         i = end
     return "".join(out)
 

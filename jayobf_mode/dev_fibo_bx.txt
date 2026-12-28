@@ -1,0 +1,248 @@
+  function ( a ) local a , b , c , d , e , f ;
+  local g = 448 ;
+  local h , i = { } , 0 ;
+    local function j ( ... ) h = { ... } ;
+    i = bj ( '#' , ... ) ;
+  end
+  ;
+  while g ~= 449 do
+    if not ( g >= 1263 ) then
+      if g > 742 then
+        if g > 1013 then
+          if g <= 1110 then
+            if g == 1014 then
+              do
+                c = { } ;
+                g = 1269 ;
+              end
+              ;
+            else
+              g = 449 ;
+            end
+            ;
+          else
+            if g >= 1132 then
+              if g <= 1132 then
+                if g >= 1132 then
+                  do
+                    j ( d ) ;
+                    g = 449 ;
+                    g = 449 ;
+                  end
+                  ;
+                else
+                  g = 449 ;
+                end
+                ;
+              else
+                g = 449 ;
+              end
+              ;
+            else
+              if not ( g ~= 1111 ) then
+                do
+                  for a = 1 , e do
+                    local b = x ( ) ;
+                    local c ;
+                    if ( b == 2 ) then
+                      c = bq ( ) [ cb ( ) ] ;
+                    elseif ( b == 0 ) then
+                      c = ( x ( ) ~= 0 ) ;
+                    elseif ( b == 3 ) then
+                      c = bn ( ) ;
+                    elseif ( b == 1 ) then
+                      c = cb ( ) ;
+                    end
+                    ;
+                    f [ a ] = c ;
+                  end
+                  ;
+                  g = 846 ;
+                end
+                ;
+              else
+                g = 449 ;
+              end
+              ;
+            end
+            ;
+          end
+          ;
+        else
+          if g < 846 then
+            if g <= 743 then
+              if g >= 743 then
+                do
+                  e = ba ( ) ;
+                  g = 1612 ;
+                end
+                ;
+              else
+                g = 449 ;
+              end
+              ;
+            else
+              g = 449 ;
+            end
+            ;
+          else
+            if g < 846 or g > 846 then
+              g = 449 ;
+            else
+              do
+                for a = 1 , ba ( ) do
+                  x ( ) ;
+                  x ( ) ;
+                  x ( ) ;
+                  x ( ) ;
+                  b [ a - 1 ] = bx ( false ) ;
+                end
+                ;
+                g = 1263 ;
+              end
+              ;
+            end
+            ;
+          end
+          ;
+        end
+        ;
+      else
+        if g == 448 then
+          do
+            a = { } ;
+            g = 1339 ;
+          end
+          ;
+        else
+          g = 449 ;
+        end
+        ;
+      end
+      ;
+    else
+      if not ( g < 1801 ) then
+        if g == 1801 then
+          do
+            d [ 3 ] = x ( ) ;
+            g = 1132 ;
+          end
+          ;
+        else
+          g = 449 ;
+        end
+        ;
+      else
+        if not ( g >= 1269 ) then
+          if g <= 1263 then
+            if g >= 1263 then
+              do
+                for b = 1 , ba ( ) do
+                  local c = x ( ) ;
+                  local d = ba ( ) ;
+                  local e = ba ( ) ;
+                  local g = x ( ) ;
+                  if ( c == 255 ) then
+                    a [ b ] = { c , d , nil , nil } ;
+                  else
+                    local h = t ( e , 1 , 2 ) ;
+                    local c = { c , t ( d , 1 , 11 ) , nil , nil } ;
+                    if ( h == 0 ) then
+                      c [ 3 ] = t ( e , 3 , 11 ) ;
+                      c [ 4 ] = t ( e , 12 , 20 ) ;
+                    elseif ( h == 1 ) then
+                      c [ 3 ] = t ( d , 12 , 32 ) ;
+                    elseif ( h == 2 ) then
+                      c [ 3 ] = t ( d , 12 , 32 ) - ( 2 ^ 20 ) ;
+                    elseif ( h == 3 ) then
+                      c [ 3 ] = t ( d , 12 , 32 ) - ( 2 ^ 20 ) ;
+                      c [ 4 ] = t ( e , 12 , 20 ) ;
+                    end
+                    ;
+                    if ( t ( g , 1 , 1 ) == 1 ) then
+                      c [ 2 ] = f [ c [ 2 ] ] ;
+                    end
+                    ;
+                    if ( t ( g , 2 , 2 ) == 1 ) then
+                      c [ 3 ] = f [ c [ 3 ] ] ;
+                    end
+                    ;
+                    if ( t ( g , 3 , 3 ) == 1 ) then
+                      c [ 4 ] = f [ c [ 4 ] ] ;
+                    end
+                    ;
+                    a [ b ] = c ;
+                  end
+                  ;
+                end
+                ;
+                g = 1801 ;
+              end
+              ;
+            else
+              g = 449 ;
+            end
+            ;
+          else
+            g = 449 ;
+          end
+          ;
+        else
+          if not ( g >= 1612 ) then
+            if g > 1338 then
+              if g <= 1339 then
+                if g >= 1339 then
+                  do
+                    b = { } ;
+                    g = 1014 ;
+                  end
+                  ;
+                else
+                  g = 449 ;
+                end
+                ;
+              else
+                g = 449 ;
+              end
+              ;
+            else
+              if g <= 1269 then
+                if g >= 1269 then
+                  do
+                    d = { a , b , nil , c } ;
+                    g = 743 ;
+                  end
+                  ;
+                else
+                  g = 449 ;
+                end
+                ;
+              else
+                g = 449 ;
+              end
+              ;
+            end
+            ;
+          else
+            if g == 1612 then
+              do
+                f = { } ;
+                g = 1111 ;
+              end
+              ;
+            else
+              g = 449 ;
+            end
+            ;
+          end
+          ;
+        end
+        ;
+      end
+      ;
+    end
+    ;
+  end
+  ;
+  return q ( h , 1 , i ) ;
+end

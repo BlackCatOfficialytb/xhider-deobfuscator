@@ -1,0 +1,27 @@
+  function ( a ) local a = r ( a ) ;
+  local b = { } ;
+  local c = 1 ;
+  while c <= # a do
+    local d = bh ( a , c , c ) ;
+    if d == 255 then
+      c = c + 1 ;
+      local d = bh ( a , c , c ) ;
+      if d == 0 then
+        b [ # b + 1 ] = g ( 255 ) ;
+        c = c + 1 ;
+      else
+        c = c + 1 ;
+        local a = bh ( a , c , c ) ;
+        b [ # b + 1 ] = bv ( g ( a ) , d ) ;
+        c = c + 1 ;
+      end
+      ;
+    else
+      b [ # b + 1 ] = g ( d ) ;
+      c = c + 1 ;
+    end
+    ;
+  end
+  ;
+  return m ( b ) ;
+end

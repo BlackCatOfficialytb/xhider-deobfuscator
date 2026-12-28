@@ -1,0 +1,752 @@
+{
+ "61": [
+  "be[bb[55]]=be[bb[183]][be[bb[205]]];"
+ ],
+ "63": [
+  "if be[bb[55]]then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "62": [
+  "local a=bb[55];",
+  "local b=(bb[205]-1)*50;",
+  "local c=be[a];",
+  "local d=bb[183];",
+  "for d=1,d do c[b+d]=be[a+d];end",
+  ";"
+ ],
+ "65": [
+  "local a=bb[55];",
+  "be[a](i(be,a+1,u));"
+ ],
+ "66": [
+  "be[bb[55]][bb[183]]=be[bb[205]];"
+ ],
+ "64": [
+  "be[bb[55]]=e(be[bb[183]],be[bb[205]]);"
+ ],
+ "67": [
+  "local b=bb[55];",
+  "local a,c=a(be[b]());",
+  "u=c+b-1;",
+  "local c=0;",
+  "for b=b,u do c=c+1;be[b]=a[c];end",
+  ";"
+ ],
+ "68": [
+  "be[bb[55]]=o(be[bb[183]],be[bb[205]]);"
+ ],
+ "69": [
+  "be[bb[55]]=nil;"
+ ],
+ "70": [
+  "q=h('#',...)-1;"
+ ],
+ "72": [
+  "local a=bb[55];",
+  "u=a+bf-1;",
+  "for b=a,u do local a=bc[b-a];be[b]=a;end",
+  ";"
+ ],
+ "49": [
+  "be[bb[55]]=be[bb[183]][bb[205]];"
+ ],
+ "50": [
+  "be[bb[55]][be[bb[183]]]=be[bb[205]];"
+ ],
+ "51": [
+  "local a=bb[55];",
+  "be[a](be[a+1]);"
+ ],
+ "53": [
+  "be[bb[55]]=v(j[bb[183]],be[bb[205]]);"
+ ],
+ "54": [
+  "if(be[bb[55]]<j[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "52": [
+  "be[bb[55]]=e(j[bb[183]],be[bb[205]]);"
+ ],
+ "58": [
+  "be[bb[55]]=be[bb[183]]/j[bb[205]];"
+ ],
+ "59": [
+  "local a=bb[55];",
+  "be[a]=be[a](i(be,a+1,bb[183]));"
+ ],
+ "55": [
+  "be[bb[55]]=y(j[bb[183]],be[bb[205]]);"
+ ],
+ "57": [
+  "be[bb[55]][bb[183]]=bb[205];"
+ ],
+ "56": [
+  "local a=bb[55];",
+  "be[a]=be[a]();"
+ ],
+ "74": [
+  "local a=bb[55];",
+  "local b={be[a]()};",
+  "local c=bb[205];",
+  "local d=0;",
+  "for a=a,c do d=d+1;be[a]=b[d];end",
+  ";"
+ ],
+ "75": [
+  "if(be[bb[183]]~=j[bb[205]])then n=n+1;end",
+  ";"
+ ],
+ "77": [
+  "local a=bb[55];",
+  "local b=bb[205];",
+  "local c=a+2;",
+  "local d={be[a](be[a+1],be[c])};",
+  "for a=1,b do be[c+a]=d[a];end",
+  ";",
+  "local a=be[a+3];",
+  "if a then be[c]=a;else n=n+1;end",
+  ";"
+ ],
+ "78": [
+  "be[bb[55]]=j[bb[183]];"
+ ],
+ "76": [
+  "be[bb[55]]=w;"
+ ],
+ "80": [
+  "be[bb[55]]=y(be[bb[183]],be[bb[205]]);"
+ ],
+ "81": [
+  "if(j[bb[183]]==be[bb[205]])then n=n+1;end",
+  ";"
+ ],
+ "79": [
+  "be[bb[55]]=be[bb[183]]+j[bb[205]];"
+ ],
+ "82": [
+  "local a=be[bb[205]];",
+  "if a then n=n+1;else be[bb[55]]=a;n=bb[183];end",
+  ";"
+ ],
+ "83": [
+  "l=c[169];"
+ ],
+ "84": [
+  "local a=bb[55];",
+  "local b={be[a](i(be,a+1,bb[183]))};",
+  "local c=0;",
+  "for a=a,bb[205]do c=c+1;be[a]=b[c];end",
+  ";"
+ ],
+ "90": [
+  "if(j[bb[55]]>j[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "89": [
+  "be[bb[55]]=be;"
+ ],
+ "88": [
+  "be[bb[55]]=p(be[bb[183]],be[bb[205]]);"
+ ],
+ "85": [
+  "be[bb[55]]=j[bb[183]]^be[bb[205]];"
+ ],
+ "86": [
+  "if(be[bb[55]]>=j[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "87": [
+  "local a=bb[55];",
+  "do return be[a],be[a+1];end",
+  ";"
+ ],
+ "95": [
+  "u=-1;"
+ ],
+ "94": [
+  "be[bb[55]]=j[bb[183]]*be[bb[205]];"
+ ],
+ "96": [
+  "be[bb[55]]=ba;"
+ ],
+ "97": [
+  "local a=bb[55];",
+  "do return i(be,a,a+bb[183]);end",
+  ";"
+ ],
+ "91": [
+  "if(j[bb[55]]>=j[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "93": [
+  "be[bb[55]]=o(be[bb[183]],j[bb[205]]);"
+ ],
+ "92": [
+  "be[bb[55]]=y(be[bb[183]],j[bb[205]]);"
+ ],
+ "40": [
+  "be[bb[55]]=x(j[bb[183]],be[bb[205]]);"
+ ],
+ "41": [
+  "be[bb[55]]();"
+ ],
+ "39": [
+  "if(be[bb[55]]<be[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "36": [
+  "be[bb[55]]=205;"
+ ],
+ "37": [
+  "be[bb[55]]=j;"
+ ],
+ "38": [
+  "be[bb[55]]=be[bb[183]]*j[bb[205]];"
+ ],
+ "42": [
+  "be[bb[55]][be[bb[183]]]=bb[205];"
+ ],
+ "43": [
+  "if(j[bb[55]]<be[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "44": [
+  "local a=bb[55];",
+  "local b={be[a](be[a+1])};",
+  "local c=0;",
+  "for a=a,bb[205]do c=c+1;be[a]=b[c];end",
+  ";"
+ ],
+ "48": [
+  "be[bb[55]]=j[bb[183]]/j[bb[205]];"
+ ],
+ "47": [
+  "if(j[bb[183]]==j[bb[205]])then n=n+1;end",
+  ";"
+ ],
+ "45": [
+  "be[bb[55]]=(bb[183]~=0);"
+ ],
+ "46": [
+  "if bb[55]==0 then n=n+bb[183];local a=bb[n+bb[205]];a[55]=1;bb[55]=1;end",
+  ";"
+ ],
+ "24": [
+  "if(j[bb[55]]<j[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "26": [
+  "be[bb[55]]=j[bb[183]]*j[bb[205]];"
+ ],
+ "25": [
+  "be[bb[55]]=s(be[bb[183]]);"
+ ],
+ "28": [
+  "be[bb[55]]=e(j[bb[183]],j[bb[205]]);"
+ ],
+ "29": [
+  "if(j[bb[183]]~=be[bb[205]])then n=n+1;end",
+  ";"
+ ],
+ "27": [
+  "be[bb[55]]=be[bb[183]]%j[bb[205]];"
+ ],
+ "33": [
+  "do return be[bb[55]]();end",
+  ";"
+ ],
+ "35": [
+  "be[bb[55]]=be[bb[183]]*be[bb[205]];"
+ ],
+ "34": [
+  "be[bb[55]]=be[bb[183]]-be[bb[205]];"
+ ],
+ "30": [
+  "if(j[bb[183]]~=j[bb[205]])then n=n+1;end",
+  ";"
+ ],
+ "31": [
+  "be[bb[55]]=v(be[bb[183]],be[bb[205]]);"
+ ],
+ "32": [
+  "be[bb[55]]=p(be[bb[183]],j[bb[205]]);"
+ ],
+ "9": [
+  "be[bb[55]]=x(be[bb[183]],j[bb[205]]);"
+ ],
+ "10": [
+  "for a=bb[55],bb[183]do be[a]=nil;end",
+  ";"
+ ],
+ "11": [
+  "local a=bb[55];",
+  "local b=be[bb[183]];",
+  "be[a+1]=b;",
+  "be[a]=b[be[bb[205]]];"
+ ],
+ "8": [
+  "be[bb[55]]=bb[183];"
+ ],
+ "6": [
+  "local a=bb[55];",
+  "local b=bb[183];",
+  "for b=a,b do be[b]=bc[b-a];end",
+  ";"
+ ],
+ "2": [
+  "if(j[bb[55]]>=be[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "1": [
+  "be[bb[55]]=e;"
+ ],
+ "0": [
+  "local a=bb[55];",
+  "local b=bb[183];",
+  "local c=bb[205];",
+  "for a=a,b do be[a]=be[a-c];end",
+  ";"
+ ],
+ "4": [
+  "be[bb[55]]=n;"
+ ],
+ "5": [
+  "local a=bb[55];",
+  "be[a]=(be[a]or 0)-(be[a+2]or 0);",
+  "n=bb[183];"
+ ],
+ "3": [
+  "local a=bb[55];",
+  "for b=a,bb[205]do be[b]=j[b-a+1];end",
+  ";"
+ ],
+ "16": [
+  "be[bb[55]]=j[bb[183]]-be[bb[205]];"
+ ],
+ "17": [
+  "be[bb[55]]=j[bb[183]]-j[bb[205]];"
+ ],
+ "15": [
+  "be[bb[55]]=ConstantsCache;"
+ ],
+ "12": [
+  "be[bb[55]][be[bb[183]]]=j[bb[205]];"
+ ],
+ "13": [
+  "be[bb[205]]=be[bb[55]](be[bb[183]]);"
+ ],
+ "14": [
+  "local a=bb[55];",
+  "be[a]=be[a](be[a+1]);"
+ ],
+ "20": [
+  "if(j[bb[55]]<=j[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "19": [
+  "local a=bb[183];",
+  "local b=be[a];",
+  "for a=a+1,bb[205]do b=b..be[a];end",
+  ";",
+  "be[bb[55]]=b;"
+ ],
+ "18": [
+  "be[bb[55]]=v(be[bb[183]],j[bb[205]]);"
+ ],
+ "21": [
+  "local a=bb;",
+  "be[bb[55]]=function()return a[55];end;"
+ ],
+ "22": [
+  "be={};"
+ ],
+ "23": [
+  "for a=0,q do if(a>=l)then bc[a-l]=t[a+1];else be[a]=t[a+1];end;end",
+  ";"
+ ],
+ "191": [
+  "be[bb[55]]=o(j[bb[183]],j[bb[205]]);"
+ ],
+ "190": [
+  "local a=bb;",
+  "be[bb[55]]=function()return a[55];end;"
+ ],
+ "189": [
+  "be[bb[55]]=b(g[bb[183]],nil);"
+ ],
+ "193": [
+  "do return be[bb[55]];end",
+  ";"
+ ],
+ "194": [
+  "local b=bb[55];",
+  "local a,c=a(be[b](i(be,b+1,u)));",
+  "u=c+b-1;",
+  "local c=0;",
+  "for b=b,u do c=c+1;be[b]=a[c];end",
+  ";"
+ ],
+ "185": [
+  "if(be[bb[55]]<=j[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "184": [
+  "be[bb[55]]=p(j[bb[183]],be[bb[205]]);"
+ ],
+ "183": [
+  "be[bb[55]]={};"
+ ],
+ "188": [
+  "be[bb[55]][j[bb[183]]]=j[bb[205]];"
+ ],
+ "187": [
+  "be[bb[55]]=x(be[bb[183]],be[bb[205]]);"
+ ],
+ "186": [
+  "local b=bb[55];",
+  "local a,c=a(be[b](be[b+1]));",
+  "u=c+b-1;",
+  "local c=0;",
+  "for b=b,u do c=c+1;be[b]=a[c];end",
+  ";"
+ ],
+ "176": [
+  "be[bb[55]]=z;"
+ ],
+ "175": [
+  "be[bb[55]]=188;"
+ ],
+ "174": [
+  "be[bb[55]]={i({},1,bb[183])};"
+ ],
+ "171": [
+  "be[bb[55]]=v(j[bb[183]],j[bb[205]]);"
+ ],
+ "173": [
+  "t={...};"
+ ],
+ "172": [
+  "be[bb[55]]=be[bb[183]]/be[bb[205]];"
+ ],
+ "177": [
+  "local a=bb[55];",
+  "do return i(be,a,u);end",
+  ";"
+ ],
+ "179": [
+  "if not be[bb[55]]then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "178": [
+  "j=c[182];"
+ ],
+ "180": [
+  "local a=bb[55];",
+  "n=n+1;",
+  "local b=(m[n][24]-1)*50;",
+  "local c=be[a];",
+  "local d=bb[183];",
+  "for d=1,d do c[b+d]=be[a+d];end",
+  ";"
+ ],
+ "182": [
+  "local a=bb[55];",
+  "local b=be[a];",
+  "local c=u-a;",
+  "for c=1,c do b[c]=be[a+c];end",
+  ";"
+ ],
+ "181": [
+  "g=c[100];"
+ ],
+ "156": [
+  "z[j[bb[183]]]=be[bb[55]];"
+ ],
+ "158": [
+  "local a=bb[55];",
+  "local b=be[a+2];",
+  "local c=be[a]+b;",
+  "local d=be[a+1];",
+  "local e;",
+  "if b==r(b)then e=c<=d;else e=c>=d;end",
+  ";",
+  "if e then be[a]=c;be[a+3]=c;n=bb[183];end",
+  ";"
+ ],
+ "157": [
+  "be[bb[55]]=be[bb[183]];"
+ ],
+ "155": [
+  "be[bb[55]]=p(j[bb[183]],j[bb[205]]);"
+ ],
+ "154": [
+  "bg={};"
+ ],
+ "153": [
+  "local a=d[bb[183]];",
+  "a[1][a[2]]=be[bb[55]];"
+ ],
+ "152": [
+  "if(be[bb[183]]==j[bb[205]])then n=n+1;end",
+  ";"
+ ],
+ "151": [
+  "j[bb[183]]=-j[bb[183]];"
+ ],
+ "150": [
+  "do return;end",
+  ";"
+ ],
+ "148": [
+  "n=bb[183];"
+ ],
+ "149": [
+  "local a=bb[55];",
+  "do return be[a](i(be,a+1,bb[183]));end",
+  ";"
+ ],
+ "147": [
+  "j[bb[205]]=-j[bb[205]];"
+ ],
+ "165": [
+  "be[bb[55]]=z[j[bb[183]]];"
+ ],
+ "167": [
+  "be[bb[55]]=#be[bb[183]];"
+ ],
+ "166": [
+  "if bb[55]~=0 then n=n+bb[183];bb[183]=0;end",
+  ";"
+ ],
+ "170": [
+  "local a=bb[55];",
+  "local b=be[a];",
+  "local c=bb[183];",
+  "for c=1,c do b[c]=be[a+c];end",
+  ";"
+ ],
+ "169": [
+  "be[bb[55]]=be[bb[183]]-j[bb[205]];"
+ ],
+ "168": [
+  "local a=bb[55];",
+  "do return be[a](i(be,a+1,u));end",
+  ";"
+ ],
+ "162": [
+  "be[bb[55]]=o(j[bb[183]],be[bb[205]]);"
+ ],
+ "164": [
+  "be[bb[55]]=183;"
+ ],
+ "163": [
+  "local a=g[bb[183]];",
+  "local c={};",
+  "local e=bb[205];",
+  "for a=1,e,1 do n=n+1;local b=m[n];if b[188]==157 then c[a-1]={be,b[183]};else c[a-1]=d[b[183]];end;bg[(#bg)+1]=c;end",
+  ";",
+  "be[bb[55]]=b(a,c);"
+ ],
+ "159": [
+  "be[bb[183]]=-be[bb[183]];"
+ ],
+ "161": [
+  "be[bb[55]]=m;"
+ ],
+ "160": [
+  "local a=be[bb[183]];",
+  "for b,c in k,be[bb[55]]do a[#a+1]=c;end",
+  ";"
+ ],
+ "110": [
+  "if(be[bb[183]]==be[bb[205]])then n=n+1;end",
+  ";"
+ ],
+ "111": [
+  "be[bb[55]]=-be[bb[183]];"
+ ],
+ "112": [
+  "local a=be[bb[205]];",
+  "if not a then n=n+1;else be[bb[55]]=a;n=bb[183];end",
+  ";"
+ ],
+ "113": [
+  "be[bb[55]]=be[bb[183]][j[bb[205]]];"
+ ],
+ "115": [
+  "be[bb[55]]=be[bb[183]]+be[bb[205]];"
+ ],
+ "114": [
+  "be[bb[55]]=be[bb[183]]%be[bb[205]];"
+ ],
+ "119": [
+  "be[bb[55]]={};"
+ ],
+ "121": [
+  "be[bb[55]]=j[bb[183]]+be[bb[205]];"
+ ],
+ "120": [
+  "z=be[bb[55]];"
+ ],
+ "118": [
+  "local a=d[bb[183]];",
+  "be[bb[55]]=a[1][a[2]];"
+ ],
+ "117": [
+  "local a=bb[183];",
+  "be[bb[55]]=be[a]..be[a+1];"
+ ],
+ "116": [
+  "be[bb[55]]=x(j[bb[183]],j[bb[205]]);"
+ ],
+ "102": [
+  "local b=bb[55];",
+  "local a,c=a(be[b](i(be,b+1,bb[183])));",
+  "u=c+b-1;",
+  "local c=0;",
+  "for b=b,u do c=c+1;be[b]=a[c];end",
+  ";"
+ ],
+ "103": [
+  "be[bb[55]]=be[bb[183]]^j[bb[205]];"
+ ],
+ "101": [
+  "bc={};"
+ ],
+ "98": [
+  "local a=bb[55];",
+  "n=n+1;",
+  "local b=(m[n][24]-1)*50;",
+  "local c=be[a];",
+  "local d=u-a;",
+  "for d=1,d do c[b+d]=be[a+d];end",
+  ";"
+ ],
+ "99": [
+  "if(be[bb[55]]>be[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "100": [
+  "be[bb[55]]=(not be[bb[183]]);"
+ ],
+ "104": [
+  "local a=bb;",
+  "be[bb[55]]=function()return a[55];end;"
+ ],
+ "106": [
+  "if(be[bb[55]]>=be[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "105": [
+  "if(be[bb[55]]>j[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "108": [
+  "bf=q-l+1;"
+ ],
+ "109": [
+  "be[bb[55]]=j[bb[183]]%j[bb[205]];"
+ ],
+ "107": [
+  "local a=bb[55];",
+  "be[a](i(be,a+1,bb[183]));"
+ ],
+ "124": [
+  "be[bb[55]]=e(be[bb[183]],j[bb[205]]);"
+ ],
+ "123": [
+  "local a=bb[55];",
+  "be[a]=be[a](i(be,a+1,u));"
+ ],
+ "122": [
+  "be[bb[55]]=j[bb[183]]+j[bb[205]];"
+ ],
+ "125": [
+  "if(be[bb[55]]<=be[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "127": [
+  "be[bb[55]]=y(j[bb[183]],j[bb[205]]);"
+ ],
+ "126": [
+  "z=f();"
+ ],
+ "130": [
+  "if(j[bb[55]]<=be[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "129": [
+  "be[bb[55]]=(bb[183]~=0);",
+  "n=n+1;"
+ ],
+ "128": [
+  "be={};",
+  "for a=0,q do if a<l then be[a]=t[a+1];else break;end;end",
+  ";"
+ ],
+ "133": [
+  "return i(be[bb[55]]);"
+ ],
+ "132": [
+  "be[bb[55]][j[bb[183]]]=be[bb[205]];"
+ ],
+ "131": [
+  "be[bb[55]]=m[n+bb[183]];"
+ ],
+ "140": [
+  "be[bb[55]]=j[bb[183]]/be[bb[205]];"
+ ],
+ "141": [
+  "be[bb[55]]=ConstantsCache;"
+ ],
+ "142": [
+  "local a=bb[55];",
+  "local b={be[a](i(be,a+1,u))};",
+  "local c=0;",
+  "for a=a,bb[205]do c=c+1;be[a]=b[c];end",
+  ";"
+ ],
+ "143": [
+  "be[bb[205]]=-be[bb[205]];"
+ ],
+ "144": [
+  "local a=bb[55];",
+  "local b=(bb[205]-1)*50;",
+  "local c=be[a];",
+  "local d=u-a;",
+  "for d=1,d do c[b+d]=be[a+d];end",
+  ";"
+ ],
+ "146": [
+  "if(j[bb[55]]>be[bb[205]])then n=n+1;else n=bb[183];end",
+  ";"
+ ],
+ "145": [
+  "be[bb[55]]=j[bb[183]]%j[bb[205]];"
+ ],
+ "134": [
+  "local a=bb[55];",
+  "local b={};",
+  "for c=1,#bg do local c=bg[c];for d=0,#c do local c=c[d];local d=c[1];local e=c[2];if d==be and e>=a then b[e]=d[e];c[1]=b;end;end;end",
+  ";"
+ ],
+ "136": [
+  "be[bb[55]]=j[bb[183]]^j[bb[205]];"
+ ],
+ "135": [
+  "u=bb[55];"
+ ],
+ "139": [
+  "be[bb[55]]=be[bb[183]]^be[bb[205]];"
+ ],
+ "138": [
+  "local a=bb[55];",
+  "local b=be[bb[183]];",
+  "be[a+1]=b;",
+  "be[a]=b[j[bb[205]]];"
+ ],
+ "137": [
+  "if(be[bb[183]]~=be[bb[205]])then n=n+1;end",
+  ";"
+ ]
+}

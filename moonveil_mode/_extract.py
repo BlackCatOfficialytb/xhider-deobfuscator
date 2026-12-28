@@ -1,0 +1,10 @@
+import sys
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+src = open('10e0384c4e0904c3.lua', encoding='utf-8').read()
+a = src.find('local n=(function(d)')
+b = src.find('local a=(function(t,o)', a)
+open('_dec10.lua', 'w', encoding='utf-8', newline='\n').write(src[a:b])
+print('decoder chars', b - a)
+c = src.find('local e;e,o=')
+open('_vm10.lua', 'w', encoding='utf-8', newline='\n').write(src[b:c])
+print('vm chars', c - b)

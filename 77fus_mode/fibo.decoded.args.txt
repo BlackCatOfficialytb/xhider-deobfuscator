@@ -1,0 +1,1 @@
+string.byte, string.char, string.sub, table.concat, math.ldexp, getfenv, setmetatable, select, unpack, tonumber, next, table.insert, math.floor, bit32.bxor, bit32.bor, bit32.band, string.gsub, math.abs, bit32.rshift, bit32.lshift

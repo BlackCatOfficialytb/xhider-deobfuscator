@@ -1,0 +1,225 @@
+  function ( a ) local a , b , c , d , e , f ;
+  local g = 1246 ;
+  local h , i = { } , 0 ;
+    local function j ( ... ) h = { ... } ;
+    i = bp ( '#' , ... ) ;
+  end
+  ;
+  while g ~= 184 do
+    if not ( g < 467 ) then
+      if g < 1182 then
+        if g <= 894 then
+          if g > 771 then
+            if g == 772 then
+              do
+                f = { } ;
+                g = 376 ;
+              end
+              ;
+            else
+              g = 184 ;
+            end
+            ;
+          else
+            if g > 649 then
+              if not ( g ~= 650 ) then
+                do
+                  for b = 1 , l ( ) do
+                    local c = bl ( ) ;
+                    local d = l ( ) ;
+                    local e = l ( ) ;
+                    local g = bl ( ) ;
+                    if ( c == 255 ) then
+                      a [ b ] = { c , d , nil , nil } ;
+                    else
+                      local h = u ( e , 1 , 2 ) ;
+                      local c = { c , u ( d , 1 , 11 ) , nil , nil } ;
+                      if ( h == 0 ) then
+                        c [ 3 ] = u ( e , 3 , 11 ) ;
+                        c [ 4 ] = u ( e , 12 , 20 ) ;
+                      elseif ( h == 1 ) then
+                        c [ 3 ] = u ( d , 12 , 32 ) ;
+                      elseif ( h == 2 ) then
+                        c [ 3 ] = u ( d , 12 , 32 ) - ( 2 ^ 20 ) ;
+                      elseif ( h == 3 ) then
+                        c [ 3 ] = u ( d , 12 , 32 ) - ( 2 ^ 20 ) ;
+                        c [ 4 ] = u ( e , 12 , 20 ) ;
+                      end
+                      ;
+                      if ( u ( g , 1 , 1 ) == 1 ) then
+                        c [ 2 ] = f [ c [ 2 ] ] ;
+                      end
+                      ;
+                      if ( u ( g , 2 , 2 ) == 1 ) then
+                        c [ 3 ] = f [ c [ 3 ] ] ;
+                      end
+                      ;
+                      if ( u ( g , 3 , 3 ) == 1 ) then
+                        c [ 4 ] = f [ c [ 4 ] ] ;
+                      end
+                      ;
+                      a [ b ] = c ;
+                    end
+                    ;
+                  end
+                  ;
+                  g = 966 ;
+                end
+                ;
+              else
+                g = 184 ;
+              end
+              ;
+            else
+              if not ( g ~= 467 ) then
+                do
+                  b = { } ;
+                  g = 1182 ;
+                end
+                ;
+              else
+                g = 184 ;
+              end
+              ;
+            end
+            ;
+          end
+          ;
+        else
+          if g >= 966 then
+            if g < 966 or g > 966 then
+              g = 184 ;
+            else
+              do
+                d [ 3 ] = bl ( ) ;
+                g = 1849 ;
+              end
+              ;
+            end
+            ;
+          else
+            if g < 895 or g > 895 then
+              g = 184 ;
+            else
+              do
+                d = { a , b , nil , c } ;
+                g = 319 ;
+              end
+              ;
+            end
+            ;
+          end
+          ;
+        end
+        ;
+      else
+        if g < 1866 then
+          if g < 1246 then
+            if g <= 1182 then
+              if g >= 1182 then
+                do
+                  c = { } ;
+                  g = 895 ;
+                end
+                ;
+              else
+                g = 184 ;
+              end
+              ;
+            else
+              g = 184 ;
+            end
+            ;
+          else
+            if not ( g >= 1849 ) then
+              if g < 1246 or g > 1246 then
+                g = 184 ;
+              else
+                do
+                  a = { } ;
+                  g = 467 ;
+                end
+                ;
+              end
+              ;
+            else
+              if g < 1849 or g > 1849 then
+                g = 184 ;
+              else
+                do
+                  j ( d ) ;
+                  g = 184 ;
+                  g = 184 ;
+                end
+                ;
+              end
+              ;
+            end
+            ;
+          end
+          ;
+        else
+          if not ( g ~= 1866 ) then
+            do
+              for a = 1 , l ( ) do
+                bl ( ) ;
+                bl ( ) ;
+                bl ( ) ;
+                bl ( ) ;
+                b [ a - 1 ] = be ( false ) ;
+              end
+              ;
+              g = 650 ;
+            end
+            ;
+          else
+            g = 184 ;
+          end
+          ;
+        end
+        ;
+      end
+      ;
+    else
+      if not ( g >= 376 ) then
+        if g == 319 then
+          do
+            e = l ( ) ;
+            g = 772 ;
+          end
+          ;
+        else
+          g = 184 ;
+        end
+        ;
+      else
+        if not ( g == 376 ) then
+          g = 184 ;
+        else
+          for a = 1 , e do
+            local b = bl ( ) ;
+            local c ;
+            if ( b == 2 ) then
+              c = bn ( ) [ y ( ) ] ;
+            elseif ( b == 0 ) then
+              c = ( bl ( ) ~= 0 ) ;
+            elseif ( b == 3 ) then
+              c = z ( ) ;
+            elseif ( b == 1 ) then
+              c = y ( ) ;
+            end
+            ;
+            f [ a ] = c ;
+          end
+          ;
+          g = 1866 ;
+        end
+        ;
+      end
+      ;
+    end
+    ;
+  end
+  ;
+  return ba ( h , 1 , i ) ;
+end

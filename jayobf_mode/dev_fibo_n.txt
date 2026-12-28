@@ -1,0 +1,196 @@
+  function ( a , b , c ) local b , d , e ;
+  local f = 291 ;
+  local g , h = { } , 0 ;
+    local function i ( ... ) g = { ... } ;
+    h = bj ( '#' , ... ) ;
+  end
+  ;
+  while f ~= 937 do
+    if not ( f < 291 ) then
+      if not ( f < 1815 ) then
+        if not ( f == 1815 ) then
+          f = 937 ;
+        else
+          d = a [ 2 ] ;
+          f = 461 ;
+        end
+        ;
+      else
+        if f < 461 then
+          if not ( f == 291 ) then
+            f = 937 ;
+          else
+            b = a [ 1 ] ;
+            f = 1815 ;
+          end
+          ;
+        else
+          if not ( f == 461 ) then
+            f = 937 ;
+          else
+            e = a [ 3 ] ;
+            f = 159 ;
+          end
+          ;
+        end
+        ;
+      end
+      ;
+    else
+      if f < 159 or f > 159 then
+        f = 937 ;
+      else
+        do
+            i ( function ( ... ) local a = b ;
+            local b = d ;
+            local b = e ;
+            by = by ;
+            local d = 1 ;
+            local e = - 1 ;
+            local e = { } ;
+            local f = { ... } ;
+            local g = bj ( '#' , ... ) - 1 ;
+            local h = { } ;
+            local h = { } ;
+            for a = 0 , g do
+              if ( a >= b ) then
+                e [ a - b ] = f [ a + 1 ] ;
+              else
+                h [ a ] = f [ a + 1 ] ;
+              end
+              ;
+            end
+            ;
+            local b = g - b + 1 ;
+            local b ;
+            local e ;
+            while true do
+              b = a [ d ] ;
+              e = b [ 1 ] ;
+              if e > 9 then
+                if e >= 13 then
+                  if e >= 14 then
+                    if e >= 15 then
+                      if e >= 16 then
+                        if e < 17 then
+                          do
+                            return h [ b [ 2 ] ] ;
+                          end
+                          ;
+                        else
+                          d = b [ 3 ] ;
+                        end
+                        ;
+                      else
+                        do
+                          return ;
+                        end
+                        ;
+                      end
+                      ;
+                    else
+                      if ( h [ b [ 2 ] ] <= b [ 4 ] ) then
+                        d = d + 1 ;
+                      else
+                        d = b [ 3 ] ;
+                      end
+                      ;
+                    end
+                    ;
+                  else
+                    d = b [ 3 ] ;
+                  end
+                  ;
+                else
+                  if e > 10 then
+                    if e < 12 then
+                      h [ b [ 2 ] ] = h [ b [ 3 ] ] + h [ b [ 4 ] ] ;
+                    else
+                      do
+                        return h [ b [ 2 ] ] ;
+                      end
+                      ;
+                    end
+                    ;
+                  else
+                    local a = b [ 2 ] ;
+                    h [ a ] ( h [ a + 1 ] ) ;
+                  end
+                  ;
+                end
+                ;
+              else
+                if e <= 1 then
+                  if e < 1 then
+                    h [ b [ 2 ] ] = b [ 3 ] ;
+                  else
+                    h [ b [ 2 ] ] = b [ 3 ] ;
+                  end
+                  ;
+                else
+                  if not ( e >= 8 ) then
+                    if e >= 4 then
+                      if e >= 5 then
+                        if e >= 6 then
+                          if e > 6 then
+                            h [ b [ 2 ] ] = c [ b [ 3 ] ] ;
+                          else
+                            if ( h [ b [ 2 ] ] <= b [ 4 ] ) then
+                              d = d + 1 ;
+                            else
+                              d = b [ 3 ] ;
+                            end
+                            ;
+                          end
+                          ;
+                        else
+                          local a = b [ 2 ] ;
+                          h [ a ] ( h [ a + 1 ] ) ;
+                        end
+                        ;
+                      else
+                        do
+                          return ;
+                        end
+                        ;
+                      end
+                      ;
+                    else
+                      if not ( e >= 3 ) then
+                        h [ b [ 2 ] ] = h [ b [ 3 ] ] ;
+                      else
+                        h [ b [ 2 ] ] = c [ b [ 3 ] ] ;
+                      end
+                      ;
+                    end
+                    ;
+                  else
+                    if e == 8 then
+                      h [ b [ 2 ] ] = h [ b [ 3 ] ] + h [ b [ 4 ] ] ;
+                    else
+                      h [ b [ 2 ] ] = h [ b [ 3 ] ] ;
+                    end
+                    ;
+                  end
+                  ;
+                end
+                ;
+              end
+              ;
+              d = d + 1 ;
+            end
+            ;
+          end
+          ) ;
+          f = 937 ;
+          f = 937 ;
+        end
+        ;
+      end
+      ;
+    end
+    ;
+  end
+  ;
+  return q ( g , 1 , h ) ;
+end

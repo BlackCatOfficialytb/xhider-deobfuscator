@@ -1,0 +1,162 @@
+  function ( a , b , c ) local b , d , e ;
+  local f = 1831 ;
+  local g , h = { } , 0 ;
+    local function i ( ... ) g = { ... } ;
+    h = bp ( '#' , ... ) ;
+  end
+  ;
+  while f ~= 1692 do
+    if f >= 966 then
+      if not ( f < 1831 ) then
+        if f ~= 1831 then
+          f = 1692 ;
+        else
+          do
+            b = a [ 1 ] ;
+            f = 130 ;
+          end
+          ;
+        end
+        ;
+      else
+        if f == 966 then
+          do
+              i ( function ( ... ) local a = b ;
+              local b = d ;
+              local b = e ;
+              bh = bh ;
+              local d = 1 ;
+              local e = - 1 ;
+              local e = { } ;
+              local f = { ... } ;
+              local g = bp ( '#' , ... ) - 1 ;
+              local h = { } ;
+              local h = { } ;
+              for a = 0 , g do
+                if ( a >= b ) then
+                  e [ a - b ] = f [ a + 1 ] ;
+                else
+                  h [ a ] = f [ a + 1 ] ;
+                end
+                ;
+              end
+              ;
+              local b = g - b + 1 ;
+              local b ;
+              local e ;
+              while true do
+                b = a [ d ] ;
+                e = b [ 1 ] ;
+                if e <= 1 then
+                  if e < 1 then
+                    h [ b [ 2 ] ] = c [ b [ 3 ] ] ;
+                  else
+                    do
+                      return ;
+                    end
+                    ;
+                  end
+                  ;
+                else
+                  if e >= 4 then
+                    if e >= 5 then
+                      if e > 7 then
+                        if e >= 9 then
+                          if not ( e >= 10 ) then
+                            h [ b [ 2 ] ] = h [ b [ 3 ] ] ;
+                          else
+                            if not ( e >= 11 ) then
+                              h [ b [ 2 ] ] = b [ 3 ] ;
+                            else
+                              h [ b [ 2 ] ] = b [ 3 ] ;
+                            end
+                            ;
+                          end
+                          ;
+                        else
+                          do
+                            return h [ b [ 2 ] ] ;
+                          end
+                          ;
+                        end
+                        ;
+                      else
+                        if e <= 5 then
+                          h [ b [ 2 ] ] = c [ b [ 3 ] ] ;
+                        else
+                          if e > 6 then
+                            do
+                              return h [ b [ 2 ] ] ;
+                            end
+                            ;
+                          else
+                            do
+                              return ;
+                            end
+                            ;
+                          end
+                          ;
+                        end
+                        ;
+                      end
+                      ;
+                    else
+                      local a = b [ 2 ] ;
+                      h [ a ] ( h [ a + 1 ] ) ;
+                    end
+                    ;
+                  else
+                    if e == 2 then
+                      local a = b [ 2 ] ;
+                      h [ a ] ( h [ a + 1 ] ) ;
+                    else
+                      h [ b [ 2 ] ] = h [ b [ 3 ] ] ;
+                    end
+                    ;
+                  end
+                  ;
+                end
+                ;
+                d = d + 1 ;
+              end
+              ;
+            end
+            ) ;
+            f = 1692 ;
+            f = 1692 ;
+          end
+          ;
+        else
+          f = 1692 ;
+        end
+        ;
+      end
+      ;
+    else
+      if f <= 562 then
+        if f ~= 130 then
+          f = 1692 ;
+        else
+          do
+            d = a [ 2 ] ;
+            f = 563 ;
+          end
+          ;
+        end
+        ;
+      else
+        if not ( f == 563 ) then
+          f = 1692 ;
+        else
+          e = a [ 3 ] ;
+          f = 966 ;
+        end
+        ;
+      end
+      ;
+    end
+    ;
+  end
+  ;
+  return ba ( g , 1 , h ) ;
+end

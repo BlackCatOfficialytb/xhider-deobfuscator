@@ -228,6 +228,90 @@ IDENT_RE = re.compile(r"\b(K\.[a-zA-Z])\(([^()]*(?:\([^()]*\)[^()]*)*)\)")
 REAL_CALL_RE = re.compile(r"(?<![\w.])[A-Za-z_]\w*\s*\(")
 PURE_RE = re.compile(r"^[\w\s.\[\]*+\-/()'\",]*$")
 
+# `(123)>(123)` style comparison of two integer literals (parenthesized by
+# `propagate`, which wraps every substituted pool value)
+CMP_RE = re.compile(r"\(\s*(-?\d+)\s*\)\s*(>=|<=|==|~=|>|<)\s*\(\s*(-?\d+)\s*\)")
+# the `X and A or B` ternary idiom the obfuscator emits around junk constants
+BOOL_AND_RE = re.compile(r"\b(false|true)\s+and\b")
+CMP_RESULT = {"==": lambda a, b: a == b, "~=": lambda a, b: a != b,
+              ">": lambda a, b: a > b, "<": lambda a, b: a < b,
+              ">=": lambda a, b: a >= b, "<=": lambda a, b: a <= b}
+
+
+def _ident_char(c):
+    return c.isalnum() or c == "_"
+
+
+def _find_top_level_or(s, start):
+    """Index of the first `or` keyword at bracket depth 0, else -1.
+
+    Operands are already string-free here (`code_segments` stripped them), so
+    no literal scanning is needed - only bracket depth matters.
+    """
+    depth, i, n = 0, start, len(s)
+    while i < n:
+        c = s[i]
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif depth == 0 and s.startswith("or", i):
+            before = s[i - 1] if i else ""
+            after = s[i + 2] if i + 2 < n else ""
+            if not _ident_char(before) and not _ident_char(after):
+                return i
+        i += 1
+    return -1
+
+
+def fold_bool_seg(seg):
+    """Fold literal comparisons and `false and A or B` noise in one code span.
+
+    Both rewrites strictly shrink the text, so the loop always terminates;
+    the iteration cap is a hard guard against a pathological input.
+    """
+    for _ in range(500):
+        m = CMP_RE.search(seg)
+        if m:
+            val = CMP_RESULT[m.group(2)](int(m.group(1)), int(m.group(3)))
+            # operands are plain integers, so no NaN is possible here;
+            # keep separators when the folded text abuts an identifier
+            # (e.g. `(1)>(1)and ...` -> `false and ...`, not `falseand`)
+            before = seg[m.start() - 1] if m.start() else ""
+            after = seg[m.end()] if m.end() < len(seg) else ""
+            rep = ("true" if val else "false")
+            if _ident_char(before):
+                rep = " " + rep
+            if _ident_char(after):
+                rep = rep + " "
+            seg = seg[:m.start()] + rep + seg[m.end():]
+            continue
+        m = BOOL_AND_RE.search(seg)
+        if m:
+            body = m.end()
+            or_pos = _find_top_level_or(seg, body)
+            if or_pos < 0:
+                continue  # no ternary to unwind; leave the expression alone
+            if m.group(1) == "false":
+                # `false and A or B` == `(false and A) or B` == `B`
+                seg = seg[:m.start()] + seg[or_pos + 2:]
+            else:
+                # `true and A or B` == `(true and A) or B` == `A or B`
+                seg = seg[:m.start()] + seg[body:]
+            continue
+        break
+    return seg
+
+
+def fold_bool(src):
+    out, last = [], 0
+    for a, b in code_segments(src):
+        out.append(src[last:a])
+        out.append(fold_bool_seg(src[a:b]))
+        last = b
+    out.append(src[last:])
+    return "".join(out)
+
 
 def split_args(argstr):
     args, buf, d, q = [], [], 0, None
@@ -316,6 +400,11 @@ def main():
         sys.exit(3)
 
     step1, skipped = propagate(src, pool)
+    # propagate() turns `K.P[11]>K.P[11]` into `(-1391422695)>(-1391422695)`
+    # and `K.P[8]>K.P[8]and K.P[4]or K.P[13]` into the `false and A or B`
+    # idiom; fold those BEFORE identity inlining, otherwise the wrapper's
+    # second argument still looks impure and the inlining bails out.
+    step1 = fold_bool(step1)
     step2 = inline_identity(step1)
     out.write_text(step2, encoding="utf-8")
     n0 = len(re.findall(r"\bK\.P\[", src))
