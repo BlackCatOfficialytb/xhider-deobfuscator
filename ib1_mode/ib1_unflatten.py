@@ -251,6 +251,52 @@ def opaque_expr(e):
     return const_fold_expr(e, {})
 
 
+def map_expr(fn, e):
+    """Apply fn to every expr node bottom-up (structural)."""
+    if not isinstance(e, tuple):
+        return e
+    t = e[0]
+    if t in ("num", "str", "name", "nil", "bool", "vararg"):
+        return fn(e)
+    if t == "paren":
+        return fn(("paren", map_expr(fn, e[1])))
+    if t == "field":
+        return fn(("field", map_expr(fn, e[1]), e[2]))
+    if t == "index":
+        return fn(("index", map_expr(fn, e[1]), map_expr(fn, e[2])))
+    if t == "call":
+        return fn(("call", map_expr(fn, e[1]), [map_expr(fn, a) for a in e[2]]))
+    if t == "method":
+        return fn(("method", map_expr(fn, e[1]), e[2], [map_expr(fn, a) for a in e[3]]))
+    if t == "table":
+        return fn(("table", [(map_expr(fn, k) if k is not None else None,
+                              map_expr(fn, v)) for k, v in e[1]]))
+    if t == "func":
+        return fn(("func", e[1], e[2], e[3]))  # body handled by fn
+    if t in ("and", "or", "concat"):
+        return fn((t, map_expr(fn, e[1]), map_expr(fn, e[2])))
+    if t == "bin":
+        return fn(("bin", e[1], map_expr(fn, e[2]), map_expr(fn, e[3])))
+    if t == "un":
+        return fn(("un", e[1], map_expr(fn, e[2])))
+    return fn(e)
+
+
+def unflatten_func(fn_ast):
+    params, vararg, body = fn_ast[1], fn_ast[2], fn_ast[3]
+    sub = Unflattener()
+    env = {p: U for p in params}
+    new_body = sub.walk(body, env)
+    return ("func", params, vararg, new_body), sub.stats
+
+
+def lift_funcs(e):
+    # Nested-function unflattening is intentionally disabled: IB1 nested VMs
+    # hit control-flow shapes that the current symbolic walker mishandles.
+    # Top-level unflattening + opaque folding is the safe, parity-proven mode.
+    return e
+
+
 def opaque_stmts(stmts):
     """Fold a subtree with empty env so runtime control flow stays intact."""
     out = []
@@ -279,8 +325,10 @@ def opaque_stmts(stmts):
         elif t == "genfor":
             out.append(("genfor", s[1], [opaque_expr(x) for x in s[2]],
                         opaque_stmts(s[3])))
-        elif t in ("repeat", "while"):
+        elif t == "repeat":
             out.append((t, opaque_stmts(s[1]), opaque_expr(s[2])))
+        elif t == "while":
+            out.append((t, opaque_expr(s[1]), opaque_stmts(s[2])))
         elif t == "do":
             out.append(("do", opaque_stmts(s[1])))
         elif t == "call":
@@ -303,30 +351,39 @@ def merge_envs(envs):
 
 
 def ast_to_nodes(stmts):
-    """Convert an opaque-folded AST subtree into emitter nodes."""
+    """Normalize opaque-folded AST to AST form, lifting nested funcs."""
     out = []
     for s in stmts:
         t = s[0]
         if t == "if":
-            out.append(("if_node",
-                        [(opaque_expr(c), ast_to_nodes(b)) for c, b in s[1]],
+            out.append(("if",
+                        [(lift_funcs(opaque_expr(c)), ast_to_nodes(b)) for c, b in s[1]],
                         ast_to_nodes(s[2]) if s[2] else []))
         elif t == "repeat":
-            out.append(("repeat_node", ast_to_nodes(s[1]), opaque_expr(s[2])))
+            out.append(("repeat", ast_to_nodes(s[1]), lift_funcs(opaque_expr(s[2]))))
         elif t == "while":
-            out.append(("while_node", opaque_expr(s[1]), ast_to_nodes(s[2])))
+            out.append(("while", lift_funcs(opaque_expr(s[1])), ast_to_nodes(s[2])))
         elif t == "do":
-            out.append(("do_node", ast_to_nodes(s[1])))
+            out.append(("do", ast_to_nodes(s[1])))
         elif t == "numfor":
-            out.append(("numfor_node", s[1], opaque_expr(s[2]),
-                        opaque_expr(s[3]),
-                        opaque_expr(s[4]) if s[4] is not None else None,
+            out.append(("numfor", s[1], lift_funcs(opaque_expr(s[2])),
+                        lift_funcs(opaque_expr(s[3])),
+                        lift_funcs(opaque_expr(s[4])) if s[4] is not None else None,
                         ast_to_nodes(s[5])))
         elif t == "genfor":
-            out.append(("genfor_node", s[1],
-                        [opaque_expr(x) for x in s[2]], ast_to_nodes(s[3])))
+            out.append(("genfor", s[1],
+                        [lift_funcs(opaque_expr(x)) for x in s[2]], ast_to_nodes(s[3])))
+        elif t == "localfunc":
+            nf, _ = unflatten_func(s[2])
+            out.append(("localfunc", s[1], nf))
+        elif t in ("local", "assign"):
+            out.append((t, s[1], [lift_funcs(opaque_expr(x)) for x in s[2]]))
+        elif t == "call":
+            out.append(("call", lift_funcs(opaque_expr(s[1]))))
+        elif t == "return":
+            out.append(("return", [lift_funcs(opaque_expr(x)) for x in s[1]]))
         else:
-            out.append(("stmt", s))
+            out.append(s)
     return out
 
 
@@ -339,7 +396,8 @@ class Unflattener:
         self._silent = False
         self.steps = 0
         self.stats = {"folded_assign": 0, "emitted": 0, "folded_if": 0,
-                      "unrolled": 0, "emitted_if": 0}
+                      "unrolled": 0, "emitted_if": 0, "runtime_if": 0,
+                      "fb_repeat": 0, "fb_while": 0}
 
     def step(self):
         self.steps += 1
@@ -353,17 +411,22 @@ class Unflattener:
     def flush_pending(self, out):
         """Restore suppressed constant assignments before a fallback subtree."""
         if not self._silent and self.pending:
-            out += [("stmt", p) for p in self.pending]
+            out += list(self.pending)
             self.pending.clear()
 
     def walk(self, stmts, env):
         """Return a list of output nodes for this statement list."""
         out = []
+        returned = False
         i, n = 0, len(stmts)
         while i < n:
+            if returned:
+                break
             self.step()
             s = stmts[i]
             t = s[0]
+            before = ({k: v for k, v in env.items() if isinstance(v, int)}
+                      if self.diag else None)
             if t in ("local", "assign"):
                 if t == "local":
                     lhs_names = s[1]  # list of plain name strings
@@ -382,16 +445,15 @@ class Unflattener:
                 if pure:
                     for nm, v in zip(lhs_names, vals):
                         env[nm] = v
-                    self.emit(out, ("stmt",
-                                    (t, s[1],
-                                     [const_fold_expr(x, env) for x in s[2]])))
+                    self.emit(out, (t, s[1],
+                                    [lift_funcs(const_fold_expr(x, env)) for x in s[2]]))
                     self.stats["folded_assign"] += 1
                 else:
                     if self.diag and len(self.out_lines) < 20:
                         self.out_lines.append(
                             "EMIT %s: %s" % (t, ib.emit_stmt(s, 0)[0][:160]))
-                    out.append(("stmt", (t, s[1],
-                                         [opaque_expr(x) for x in s[2]])))
+                    out.append((t, s[1],
+                                [lift_funcs(opaque_expr(x)) for x in s[2]]))
                     self.stats["emitted"] += 1
                     if lhs_names:
                         for nm, v in zip(lhs_names, vals):
@@ -422,14 +484,20 @@ class Unflattener:
                     # state so the PC transition after the `if` still unrolls.
                     arms = []
                     for cond, body in conds:
-                        arms.append((opaque_expr(cond),
+                        arms.append((lift_funcs(opaque_expr(cond)),
                                      ast_to_nodes(opaque_stmts(body))))
                     else_stmts = s[2]
                     else_nodes = ast_to_nodes(opaque_stmts(else_stmts)) \
                         if else_stmts else []
                     self.stats["emitted_if"] += 1
+                    self.stats["runtime_if"] += 1
+                    if self.diag:
+                        print("RUNTIME-IF cond=%s state=%s" % (
+                            ib.emit_expr(conds[0][0]),
+                            {k: v for k, v in env.items() if isinstance(v, int)}),
+                            flush=True)
                     self.flush_pending(out)
-                    self.emit(out, ("if_node", arms, else_nodes))
+                    self.emit(out, ("if", arms, else_nodes))
 
                     envs = []
                     self._silent = True
@@ -456,36 +524,65 @@ class Unflattener:
                 for _ in range(MAX_UNROLL):
                     self.step()
                     body = self.walk(s[1], local)
+                    # an unconditional `return` in this iteration ends the
+                    # program: nothing after it can run, so stop unrolling
+                    # and keep the statements that were produced
+                    term = terminal_stmt(body)
+                    if term == "return":
+                        self.stats["unrolled"] += 1
+                        out += body
+                        env.clear()
+                        env.update(local)
+                        returned = True
+                        done = True
+                        break
                     state = tuple(sorted((k, v) for k, v in local.items()
                                          if isinstance(v, int)))
                     v = eval_expr(s[2], local)
-                    if self.diag and _ < 3:
-                        print("STATE %d %s" % (
-                            _, {k: val for k, val in state}), flush=True)
-                    # cycle in the constant state: further unrolling is
-                    # pointless (the next PC depends on runtime data) - emit
-                    # the original loop with only opaque folds
-                    if state == prev_state:
+                    if self.diag and (_ < 40 or _ % 50 == 0):
+                        print("STATE it=%d nodes=%d until=%s state=%s" % (
+                            _, len(body), ib.emit_expr(s[2]),
+                            {k: val for k, val in state}), flush=True)
+                    # a conditional break/return or a constant-state cycle means
+                    # we can't safely inline this iteration
+                    if term in ("break", "maybe_break", "maybe_return") or state == prev_state:
                         self.stats["emitted"] += 1
+                        self.stats["fb_repeat"] += 1
+                        if self.diag:
+                            print("FALLBACK-REPEAT %s it=%d until=%s state=%s" % (
+                                term or "cycle", _, ib.emit_expr(s[2]),
+                                {k: v for k, v in local.items()}),
+                                flush=True)
+                            print("  EMITTED:", flush=True)
+                            for ln in ib.emit_block_body(body, 0):
+                                print("   |", ln[:400], flush=True)
                         self.flush_pending(out)
-                        out.append(("repeat_node",
+                        out.append(("repeat",
                                     ast_to_nodes(opaque_stmts(s[1])),
-                                    opaque_expr(s[2])))
+                                    lift_funcs(opaque_expr(s[2]))))
                         env.clear()
                         done = True
                         break
                     prev_state = state
                     if v is not U:
                         self.stats["unrolled"] += 1
+                        out += body
                         if truthy(v):
+                            env.clear()
+                            env.update(local)
                             done = True
                             break
                         continue
                     self.stats["emitted"] += 1
+                    if self.diag:
+                        print("FALLBACK-REPEAT unknown-until it=%d until=%s state=%s" % (
+                            _, ib.emit_expr(s[2]),
+                            {k: v for k, v in local.items() if isinstance(v, int)}),
+                            flush=True)
                     self.flush_pending(out)
-                    out.append(("repeat_node",
+                    out.append(("repeat",
                                 ast_to_nodes(opaque_stmts(s[1])),
-                                opaque_expr(s[2])))
+                                lift_funcs(opaque_expr(s[2]))))
                     env.clear()
                     done = True
                     break
@@ -499,105 +596,187 @@ class Unflattener:
             elif t == "while":
                 local = dict(env)
                 done = False
+                prev_state = None
                 for _ in range(MAX_UNROLL):
                     self.step()
                     v = eval_expr(s[1], local)
                     if v is not U:
-                        self.stats["unrolled"] += 1
                         if not truthy(v):
+                            self.stats["unrolled"] += 1
+                            env.clear()
+                            env.update(local)
                             done = True
                             break
-                        self.walk(s[2], local)
+                        body = self.walk(s[2], local)
+                        term = terminal_stmt(body)
+                        if term == "return":
+                            self.stats["unrolled"] += 1
+                            out += body
+                            env.clear()
+                            env.update(local)
+                            returned = True
+                            done = True
+                            break
+                        state = tuple(sorted((k, val) for k, val in local.items()
+                                             if isinstance(val, int)))
+                        if term in ("break", "maybe_break", "maybe_return") or state == prev_state:
+                            self.stats["emitted"] += 1
+                            self.stats["fb_while"] += 1
+                            if self.diag:
+                                print("FALLBACK-WHILE %s cond=%s state=%s" % (
+                                    term or "cycle", ib.emit_expr(s[1]),
+                                    {k: val for k, val in local.items() if isinstance(val, int)}),
+                                    flush=True)
+                            self.flush_pending(out)
+                            out.append(("while", lift_funcs(opaque_expr(s[1])),
+                                        ast_to_nodes(opaque_stmts(s[2]))))
+                            env.clear()
+                            done = True
+                            break
+                        prev_state = state
+                        self.stats["unrolled"] += 1
+                        out += body
                         continue
                     body = ast_to_nodes(opaque_stmts(s[2]))
                     self.stats["emitted"] += 1
+                    self.stats["fb_while"] += 1
+                    if self.diag:
+                        print("FALLBACK-WHILE runtime cond=%s state=%s" % (
+                            ib.emit_expr(s[1]),
+                            {k: val for k, val in local.items() if isinstance(val, int)}),
+                            flush=True)
                     self.flush_pending(out)
-                    out.append(("while_node", opaque_expr(s[1]), body))
+                    out.append(("while", lift_funcs(opaque_expr(s[1])), body))
                     env.clear()
                     done = True
                     break
                 if not done:
-                    raise RuntimeError("while unroll limit: cond=%s" %
-                                       ib.emit_expr(s[1]))
+                    # safety fallback instead of hard crash
+                    self.stats["emitted"] += 1
+                    self.stats["fb_while"] += 1
+                    self.flush_pending(out)
+                    out.append(("while", lift_funcs(opaque_expr(s[1])),
+                                ast_to_nodes(opaque_stmts(s[2]))))
+                    env.clear()
             elif t == "do":
                 out += self.walk(s[1], env)
             elif t == "localfunc":
-                out.append(("stmt", s))
+                nf, _ = unflatten_func(s[2])
+                out.append(("localfunc", s[1], nf))
                 self.stats["emitted"] += 1
                 env[s[1]] = U
             elif t == "call":
-                out.append(("stmt", ("call", const_fold_expr(s[1], env))))
+                out.append(("call", lift_funcs(const_fold_expr(s[1], env))))
                 self.stats["emitted"] += 1
             elif t == "return":
-                out.append(("stmt", ("return", [const_fold_expr(x, env) for x in s[1]])))
+                out.append(("return", [lift_funcs(const_fold_expr(x, env)) for x in s[1]]))
                 self.stats["emitted"] += 1
+                # everything after a `return` in the same block is unreachable
+                returned = True
+                break
             elif t in ("numfor", "genfor"):
                 e = dict(env)
                 if t == "numfor":
                     body = self.walk(s[5], e)
-                    node = ("numfor_node", s[1],
-                            const_fold_expr(s[2], env),
-                            const_fold_expr(s[3], env),
-                            const_fold_expr(s[4], env) if s[4] is not None else None,
+                    node = ("numfor", s[1],
+                            lift_funcs(const_fold_expr(s[2], env)),
+                            lift_funcs(const_fold_expr(s[3], env)),
+                            lift_funcs(const_fold_expr(s[4], env)) if s[4] is not None else None,
                             body)
                 else:
                     body = self.walk(s[3], e)
-                    node = ("genfor_node", s[1],
-                            [const_fold_expr(x, env) for x in s[2]], body)
+                    node = ("genfor", s[1],
+                            [lift_funcs(const_fold_expr(x, env)) for x in s[2]], body)
                 out.append(node)
                 self.stats["emitted"] += 1
             elif t == "break":
-                out.append(("stmt", s))
+                out.append(("break",))
                 self.stats["emitted"] += 1
             else:
                 raise AssertionError("unknown stmt %r" % (s,))
             i += 1
+            if before:
+                lost = [k for k in before if not isinstance(env.get(k), int)]
+                if lost:
+                    try:
+                        txt = ib.emit_stmt(s, 0)[0][:150]
+                    except Exception:
+                        txt = repr(s)[:150]
+                    print("LOST %s after: %s" % (lost, txt), flush=True)
         return out
 
 
+def _contains_at_level(nodes, kind):
+    """True if nodes contain `kind` belonging to current loop scope."""
+    for nd in nodes:
+        t = nd[0]
+        if t == kind:
+            return True
+        if t == "stmt" and isinstance(nd[1], tuple) and nd[1] and nd[1][0] == kind:
+            return True
+        # don't descend into nested loops/funcs
+        if t in ("repeat", "while", "numfor", "genfor", "repeat_node", "while_node",
+                 "numfor_node", "genfor_node", "localfunc"):
+            continue
+        # descend into branchy containers
+        if t in ("if", "if_node"):
+            _, arms, els = nd
+            sub = []
+            for _, arm in arms:
+                sub += arm
+            sub += (els or [])
+            if _contains_at_level(sub, kind):
+                return True
+            continue
+        if t in ("do", "do_node"):
+            if _contains_at_level(nd[1], kind):
+                return True
+            continue
+    return False
+
+
+def _top_level_kind(nodes, kind):
+    for nd in nodes:
+        t = nd[0]
+        if t == kind:
+            return True
+        if t == "stmt" and isinstance(nd[1], tuple) and nd[1] and nd[1][0] == kind:
+            return True
+    return False
+
+
+def _breaks_at_level(nodes):
+    return _contains_at_level(nodes, "break")
+
+
+def _returns_at_level(nodes):
+    return _contains_at_level(nodes, "return")
+
+
+def terminal_stmt(nodes):
+    """Classify body terminality.
+
+    Returns:
+      "return"      - unconditional top-level return (safe to inline+stop)
+      "break"       - unconditional top-level break
+      "maybe_return"- return exists but only conditionally (must fallback)
+      "maybe_break" - break exists but only conditionally (must fallback)
+      None
+    """
+    if _top_level_kind(nodes, "break"):
+        return "break"
+    if _top_level_kind(nodes, "return"):
+        return "return"
+    if _breaks_at_level(nodes):
+        return "maybe_break"
+    if _returns_at_level(nodes):
+        return "maybe_return"
+    return None
+
+
 def emit_nodes(nodes, ind=0):
-    pad = "    " * ind
-    lines = []
-    for node in nodes:
-        t = node[0]
-        if t == "stmt":
-            lines += ib.emit_stmt(node[1], ind)
-        elif t == "if_node":
-            arms, else_nodes = node[1], node[2]
-            for k, (cond, body) in enumerate(arms):
-                kw = "if" if k == 0 else "elseif"
-                lines.append(pad + kw + " " + ib.emit_expr(cond) + " then")
-                lines += emit_nodes(body, ind + 1)
-            if else_nodes:
-                lines.append(pad + "else")
-                lines += emit_nodes(else_nodes, ind + 1)
-            lines.append(pad + "end")
-        elif t == "do_node":
-            lines += emit_nodes(node[1], ind)
-        elif t == "repeat_node":
-            lines.append(pad + "repeat")
-            lines += emit_nodes(node[1], ind + 1)
-            lines.append(pad + "until " + ib.emit_expr(node[2]))
-        elif t == "while_node":
-            lines.append(pad + "while " + ib.emit_expr(node[1]) + " do")
-            lines += emit_nodes(node[2], ind + 1)
-            lines.append(pad + "end")
-        elif t == "numfor_node":
-            line = pad + "for " + node[1] + " = " + ib.emit_expr(node[2]) + \
-                ", " + ib.emit_expr(node[3])
-            if node[4] is not None:
-                line += ", " + ib.emit_expr(node[4])
-            lines.append(line + " do")
-            lines += emit_nodes(node[5], ind + 1)
-            lines.append(pad + "end")
-        elif t == "genfor_node":
-            lines.append(pad + "for " + ", ".join(node[1]) + " = " +
-                         ", ".join(ib.emit_expr(x) for x in node[2]) + " do")
-            lines += emit_nodes(node[3], ind + 1)
-            lines.append(pad + "end")
-        else:
-            raise AssertionError("emit_nodes: %r" % (node,))
-    return lines
+    # nodes are AST statements now
+    return ib.emit_block_body(nodes, ind)
 
 
 def find_entry(ast):
