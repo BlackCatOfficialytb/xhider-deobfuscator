@@ -1,10 +1,4 @@
--- XHider Deobfuscator v2.0.0
--- Method: dynamic execution via lua5.1
-
--- Detected mode: luaobfuscator_chaotic_good
--- XHider version: 1.2
--- Captured 1 output lines
-
--- === Reconstructed Source ===
-
-print("hi")
+-- luaobfuscator_chaotic_good_mode Deobfuscated
+-- XOR-cipher recovered message: 'hi'
+-- (original also carries a PlaceId-gated remote loader, dropped here)
+print('hi')

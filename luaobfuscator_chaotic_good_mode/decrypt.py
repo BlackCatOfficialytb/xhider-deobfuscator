@@ -101,6 +101,78 @@ def find_print_call(src: str):
     return s1, s2
 
 
+def find_decoder(src: str):
+    """Locate the XOR decoder `local function NAME(a,b)` (body uses the bxor
+    alias). Returns (name, alias) or (None, None)."""
+    m = re.search(r"local\s+(\w+)\s*=\s*\w+\.bxor\b", src)
+    if not m:
+        return None, None
+    alias = m.group(1)
+    for fm in re.finditer(r"local\s+function\s+(\w+)\s*\(\s*(\w+)\s*,\s*(\w+)\s*\)", src):
+        body = src[fm.end():fm.end() + 500]
+        if alias in body and "%256" in body:
+            return fm.group(1), alias
+    return None, None
+
+
+def _quote(msg: str) -> str:
+    """Lua short-string literal; every non-printable byte as \\ddd."""
+    out = ['"']
+    for c in msg:
+        if c == "\\":
+            out.append("\\\\")
+        elif c == '"':
+            out.append('\\"')
+        elif not (32 <= ord(c) <= 126):
+            out.append("\\%03d" % ord(c))
+        else:
+            out.append(c)
+    out.append('"')
+    return "".join(out)
+
+
+def lift_calls(src: str, name: str):
+    """Replace every `<name>("<cipher>","<key>")` call site with its decoded
+    literal. Returns (new_src, messages)."""
+    esc = re.escape(name)
+    msgs = []
+    while True:
+        found = None
+        for m in re.finditer(r"\b%s\s*\(" % esc, src):
+            pre = src[max(0, m.start() - 16):m.start()]
+            if pre.rstrip().endswith("function"):
+                continue  # the definition itself
+            i = m.end()
+            while i < len(src) and src[i] in " \t\n":
+                i += 1
+            if i >= len(src) or src[i] not in "'\"":
+                continue
+            try:
+                a, i2 = _parse_lua_string(src, i)
+            except Exception:
+                continue
+            j = i2
+            while j < len(src) and src[j] in " \t\n,":
+                j += 1
+            if j >= len(src) or src[j] not in "'\"":
+                continue
+            try:
+                b, j2 = _parse_lua_string(src, j)
+            except Exception:
+                continue
+            if j2 >= len(src) or src[j2] != ")":
+                continue
+            found = (m.start(), j2 + 1, a, b)
+            break
+        if not found:
+            break
+        s, e, a, b = found
+        msg = xor_decode(a, b)
+        msgs.append(msg)
+        src = src[:s] + _quote(msg) + src[e:]
+    return src, msgs
+
+
 def decrypt_file(path: str) -> str:
     with open(path, "r", encoding="utf-8", errors="replace") as f:
         src = f.read()
@@ -124,18 +196,36 @@ def decrypt_file(path: str) -> str:
 
     pair = find_print_call(src)
     if not pair:
+        # Generic path: inline every XOR-decoder call site in place.
+        name, _alias = find_decoder(src)
+        if name:
+            lifted, msgs = lift_calls(src, name)
+            if msgs:
+                return (
+                    "-- luaobfuscator_chaotic_good_mode Deobfuscated\n"
+                    f"-- Static lift: {len(msgs)} XOR-decoded call sites inlined\n"
+                    "-- NOTE: payload contains a PlaceId-gated remote loader:\n"
+                    "--   loadstring(game:HttpGet(\"<github raw url>\"))\n"
+                    "--   (guarded by a PlaceId whitelist; inert outside Roblox)\n"
+                    + lifted
+                )
         raise ValueError(f"could not locate print(v0(\"...\",\"...\")) in {path}")
     cipher, key = pair
     msg = xor_decode(cipher, key)
     return (
         "-- luaobfuscator_chaotic_good_mode Deobfuscated\n"
         f"-- XOR-cipher recovered message: {msg!r}\n"
+        "-- (original also carries a PlaceId-gated remote loader, dropped here)\n"
         f'print({msg!r})\n'
     )
 
 
 def main():
-    for name in ("print_hi.lua", "fibo.lua"):
+    names = sorted(
+        n for n in os.listdir(HERE)
+        if n.endswith(".lua") and not n.endswith(".decrypted.lua")
+    )
+    for name in names:
         src_path = os.path.join(HERE, name)
         if not os.path.exists(src_path):
             print(f"[skip] {name} not found")
