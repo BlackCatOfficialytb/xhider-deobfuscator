@@ -11,6 +11,7 @@ Usage: python azirox_deobf.py <in.lua> [out.lua]
 """
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -349,6 +350,175 @@ def fold_arithmetic(src):
     return "".join(out)
 
 
+# ---------------------------------------------------------------------------
+# Pass 2: string-VM lift.  The VM keeps its constants in one `local NAME="..."`
+# pool; every use is `tbl[ident(N)]` where ident() is the identity function and
+# N the 0-based offset of a `|`-terminated segment.  Each segment is a run of
+# base-16 digit pairs from a 16-char alphabet, XOR-masked with the mask the
+# stub computes as `local X=a local Y=b local Z=X+Y`.  Decode each segment and
+# replace the whole access with the resulting Lua string literal.
+# Names (pool var, table var, ident fn, mask) all differ per file, so they are
+# detected from the source rather than hardcoded.
+# ---------------------------------------------------------------------------
+SIMPLE_ESC = {"a": "\a", "b": "\b", "f": "\f", "n": "\n", "r": "\r",
+              "t": "\t", "v": "\v", "\\": "\\", '"': '"', "'": "'"}
+
+
+def lua_unescape(s):
+    out = []
+    i, n = 0, len(s)
+    while i < n:
+        c = s[i]
+        if c != "\\":
+            out.append(c)
+            i += 1
+            continue
+        i += 1
+        if i >= n:
+            break
+        c = s[i]
+        if c in SIMPLE_ESC:
+            out.append(SIMPLE_ESC[c])
+            i += 1
+        elif c.isdigit():
+            j = i
+            while j < n and j - i < 3 and s[j].isdigit():
+                j += 1
+            out.append(chr(int(s[i:j])))
+            i = j
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def find_pool(src):
+    """(varname, unescaped pool string) for the longest `local NAME="..."`."""
+    best = None
+    for m in re.finditer(r'local (\w+)="', src):
+        j, n, esc = m.end(), len(src), False
+        while j < n:
+            c = src[j]
+            if esc:
+                esc = False
+            elif c == "\\":
+                esc = True
+            elif c == '"':
+                break
+            j += 1
+        raw = src[m.end():j]
+        if best is None or len(raw) > len(best[1]):
+            best = (m.group(1), raw)
+    if best is None:
+        return None
+    return best[0], lua_unescape(best[1])
+
+
+def find_alphabet(src):
+    m = re.search(r"ipairs\(\{(\w+)[,;](\w+)[,;](\w+)[,;](\w+)\}\)", src)
+    if not m:
+        return None
+    chars = []
+    for name in m.groups():
+        d = re.search(r"local %s=\{([\d,; ]+)\}" % re.escape(name), src)
+        if not d:
+            return None
+        chars.extend(int(x) for x in re.split(r"[,;]", d.group(1)) if x.strip())
+    alpha = "".join(chr(c) for c in chars)
+    return alpha if len(alpha) == 16 else None
+
+
+def find_mask(src):
+    m = re.search(r"local (\w+)=(\d+)\s+local (\w+)=(\d+)\s+local (\w+)=(\1)\+(\3)", src)
+    if m:
+        return int(m.group(2)) + int(m.group(4))
+    # fallback: score masks by how many segments decode to printable ASCII
+    pool = find_pool(src)
+    alpha = find_alphabet(src)
+    if not pool or not alpha:
+        return None
+    best, bestscore = 0, -1
+    for cand in range(256):
+        score = 0
+        for mm in re.finditer(r"[^|]+", pool[1]):
+            d = decode_segment(pool[1], mm.start(), alpha, cand)
+            if d and all(32 <= ord(c) <= 126 for c in d):
+                score += 1
+        if score > bestscore:
+            best, bestscore = cand, score
+    return best if bestscore >= 5 else None
+
+
+def decode_segment(pool, start, alpha, mask):
+    out = []
+    b, n = start, len(pool)
+    while b < n:
+        ch = pool[b]
+        if ch == "|":
+            break
+        try:
+            hi = alpha.index(ch)
+            lo = alpha.index(pool[b + 1]) if b + 1 < n else 0
+        except ValueError:
+            return None
+        out.append(chr(((hi * 16 + lo) ^ mask) & 0xFF))
+        b += 2
+    return "".join(out)
+
+
+def lua_quote(s):
+    # escape every byte outside printable ASCII as \ddd so the literal survives
+    # any file encoding (the pool also holds raw bytecode blobs)
+    out = ['"']
+    for c in s:
+        if c == "\\":
+            out.append("\\\\")
+        elif c == '"':
+            out.append('\\"')
+        elif c == "\n":
+            out.append("\\n")
+        elif c == "\r":
+            out.append("\\r")
+        elif not (32 <= ord(c) <= 126):
+            out.append("\\%03d" % ord(c))
+        else:
+            out.append(c)
+    out.append('"')
+    return "".join(out)
+
+
+def lift_strings(src):
+    """Replace every `tbl[ident(N)]` constant-pool access with its literal."""
+    pool = find_pool(src)
+    alpha = find_alphabet(src)
+    mask = find_mask(src)
+    if not pool or not alpha or mask is None:
+        return src, "pool/alphabet/mask not found"
+    pairs = re.findall(r"\b(\w+)\[(\w+)\((\d+)\)\]", src)
+    if not pairs:
+        return src, "no pool accesses"
+    (tab, ident), cnt = Counter((a, b) for a, b, _ in pairs).most_common(1)[0]
+    if cnt < 10:
+        return src, "no pool accesses"
+    stats = {"n": 0, "bad": 0}
+    pat = re.compile(r"\b%s\[%s\((\d+)\)\]" % (re.escape(tab), re.escape(ident)))
+
+    def rep(m):
+        d = decode_segment(pool[1], int(m.group(1)), alpha, mask)
+        if d is None:
+            stats["bad"] += 1
+            return m.group(0)
+        stats["n"] += 1
+        return lua_quote(d)
+
+    out = pat.sub(rep, src)
+    if stats["bad"]:
+        return src, "%d segments failed to decode" % stats["bad"]
+    if stats["n"] < cnt:
+        return src, "only %d/%d accesses replaced" % (stats["n"], cnt)
+    return out, None
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -357,8 +527,12 @@ def main():
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else inp.with_suffix(".deobf.lua")
     src = inp.read_text(encoding="utf-8", errors="replace")
     folded = fold_arithmetic(src)
-    out.write_text(folded, encoding="utf-8")
-    print(f"{inp.name}: {len(src)} -> {len(folded)} bytes, wrote {out.name}")
+    lifted, err = lift_strings(folded)
+    if err:
+        print(f"{inp.name}: string lift skipped ({err})")
+        lifted = folded
+    out.write_text(lifted, encoding="utf-8")
+    print(f"{inp.name}: {len(src)} -> {len(lifted)} bytes, wrote {out.name}")
 
 
 if __name__ == "__main__":

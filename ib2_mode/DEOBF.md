@@ -4,15 +4,18 @@
 
 IronBrew-2-style obfuscation (`--// This file was created by XHider v1.2 [...]`):
 arithmetic junk on every constant (including exact divisions like `762/6`,
-`#"..."` string lengths, and `a+-b`), local-variable soup, a string-decoder
-function built from numeric lookup tables, and a bytecode-VM/bootstrap tail
-(`while O==... do ... end` reading a character-encoded instruction string).
-`loads=0` in the dynamic dump — no `loadstring`.
+`#"..."` string lengths, and `a+-b`), local-variable soup, an encoded string
+pool decoded through an identity-function index (`k[S(N)]`), and a
+bytecode-VM/bootstrap tail (`while O==... do ... end` reading a
+4-byte instruction stream). `loads=0` in the dynamic dump — no `loadstring`.
 
 ## Passes (ALL STATIC — target Lua never executed)
 
-`ib2_deobf.py` (`python ib2_deobf.py <in.lua> <out.lua>`) — constant arithmetic
-folder scoped to code regions (strings/comments untouched):
+`ib2_deobf.py` (`python ib2_deobf.py <in.lua> <out.lua>`) — two passes, both
+static (target Lua never executed):
+
+**Pass 1 — constant arithmetic folder** scoped to code regions
+(strings/comments untouched):
 
 1. Recursive-descent integer expression folder with `MAX_NEST=100` and a
    monotonic scanner (`MAX_INT=10**18`), exact-integer `/` folding, and
@@ -22,17 +25,42 @@ folder scoped to code regions (strings/comments untouched):
    trims parser-consumed trailing whitespace, separates folded literals from
    following Lua keywords (`1 do`, `0 end`).
 
-Further VM lifting (decoding the character-encoded instruction string and
-re-emitting the interpreter's bytecode) is **not** performed; the folded source
-remains a runnable, arithmetic-clean VM.
+**Pass 2 — string-VM lift** (`lift_strings()`), inlined at every call site:
+
+The obfuscator's string table is a single long `local POOL="..."` literal
+(all encoded data, `|`-separated segments) indexed through an identity
+function `tbl[ident(N)]` where `N` is the 0-based segment offset. Detected
+per file, never hardcoded:
+
+- **pool** = longest string literal in the source;
+- **alphabet** = first `ipairs({a,b,c,d})` quartet of 4 digit arrays
+  (16 chars: `!@#$%^&*()_+-=[]`), used as base-16 digit values;
+- **mask** = the source pattern `local X=n local Y=m local Z=X+Y`
+  (`Z` is the XOR mask, one per file);
+- **usage** = the most common `tbl[ident(N)]` pair (e.g. `k[S(N)]`).
+
+Decode: byte = `(hi*16 + lo) XOR mask` per segment, segments joined by
+`|`. Every `tbl[ident(N)]` site is replaced with a Lua string literal;
+non-printable bytes (the pool also holds raw bytecode blobs) are escaped
+as `\ddd` so the literal survives any file encoding. The pool literal and
+decoder metatable are left in place (dead but harmless).
+
+Further VM lifting (decoding the bytecode-VM instruction stream and
+re-emitting it as Lua) is **not** performed; the folded, string-lifted
+source remains runnable.
 
 ## Per-file status (VERIFY step: `E:\luau\luau.exe`, byte-for-byte stdout vs original / DUMP.md)
 
 | File | Original | `.deobf.lua` | rc | parity |
 |---|---:|---:|---:|---|
-| `50B9C0402D5D79E6A79A6E6D2762AFBFA428DA1CF8E68DB01EF456F1EDD26092.lua` | 37,831 | 29,798 | 0 | OK |
-| `fibo.lua` | 36,261 | 28,432 | 0 | OK |
-| `print_hi.lua` | 36,060 | 28,221 | 0 | OK |
-| `print_hi_second.lua` | 35,682 | 28,010 | 0 | OK |
+| `50B9C0402D5D79E6A79A6E6D2762AFBFA428DA1CF8E68DB01EF456F1EDD26092.lua` | 37,831 | 29,870 | 0 | OK |
+| `fibo.lua` | 36,261 | 28,503 | 0 | OK |
+| `print_hi.lua` | 36,060 | 28,289 | 0 | OK |
+| `print_hi_second.lua` | 35,682 | 28,069 | 0 | OK |
 
-**Not fully lifted:** the string-encoded bytecode VM and its decoder.
+Verify: `python ib2_mode\parity_check.py` → 4/4 OK (byte-for-byte stdout,
+rc, and stderr vs original under `E:\luau\luau.exe`; covers ib2 + ib3 = 7/7).
+
+**Not fully lifted:** the bytecode-VM tail (constant-pool loader, 4-byte
+instruction stream, `while O==... do ... end` dispatch). String-level data
+is fully inlined.
