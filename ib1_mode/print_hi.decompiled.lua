@@ -1,0 +1,1155 @@
+-- print_hi.full.lua :: proto[0] (k=1041, consts=237, protos=8)
+-- named consts: K[8]='PointToWorldSpace', K[13]='__index', K[14]='floor', K[17]='K3PU359', K[18]=',', K[23]='getmetatable', K[33]='bit', K[37]='bit32', K[38]='setmetatable', K[41]='Dot', K[48]='Rect', K[57]='rawget', K[59]='9MGT4RZV', K[63]='OWIPB9V9', K[66]='Cross', K[67]='abs', K[73]='Min', K[78]='type', K[87]='string', K[89]='os', K[90]='buffer', K[91]='table', K[97]='__newindex', K[98]='char', K[99]='next', K[100]='NumberRange', K[101]='error', K[103]='math', K[104]='__tostring', K[105]='Y', K[114]='Ray', K[115]='Direction', K[116]='X', K[120]='Origin', K[121]='tostring', K[125]='debug', K[127]='pcall', K[128]='function', K[130]='bit', K[135]='PQS', K[139]='rawequal', K[144]='table', K[145]='bit32', K[148]='Z', K[158]='4VTG5XU' ...
+L1: -- OP_149 A=0 B=0 C=0 D=0 E=0 F=0 G=0  -- [1] OP_149 A=0 B=0 C=0
+L2: -- OP_50 A=1 B=1 C=0 D=1 E=0 F=0 G=0  -- [2] OP_50 A=1 B=1 C=0
+L3: -- OP_26 A=2 B=2 C=0 D=2 E=0 F=0 G=0  -- [3] OP_26 A=2 B=2 C=0
+L4: -- OP_106 A=3 B=1 C=2 D=1 E=0 F=0 G=0  -- [4] OP_106 A=3 B=1 C=2
+L5: -- OP_136 A=4 B=3 C=0 D=3 E=0 F=0 G=0  -- [5] OP_136 A=4 B=3 C=0
+L6: r5 = r4  -- [6] MOVE A=5 B=4 C=0
+L7: r6 = 'setmetatable'  -- [7] LOADK2 A=6 B=38 C=0
+L8: r7 = {}  -- [8] NEWTABLE A=7 B=0 C=10
+L9: r8 = 'PQS'  -- [9] LOADK A=8 B=135 C=0
+L10: r9 = 'bit'  -- [10] LOADK2 A=9 B=130 C=0
+L11: r7[r8] = r9  -- [11] SETTABLE_RRR A=7 B=8 C=9
+L12: r8 = '4VTG5XU'  -- [12] LOADK A=8 B=158 C=0
+L13: r9 = 'string'  -- [13] LOADK2 A=9 B=87 C=0
+L14: r7[r8] = r9  -- [14] SETTABLE_RRR A=7 B=8 C=9
+L15: r8 = 'OWIPB9V9'  -- [15] LOADK A=8 B=63 C=0
+L16: r9 = 'coroutine'  -- [16] LOADK2 A=9 B=197 C=0
+L17: r7[r8] = r9  -- [17] SETTABLE_RRR A=7 B=8 C=9
+L18: r8 = 'SJ7I3T8KSR'  -- [18] LOADK A=8 B=181 C=0
+L19: r9 = 'table'  -- [19] LOADK2 A=9 B=91 C=0
+L20: r7[r8] = r9  -- [20] SETTABLE_RRR A=7 B=8 C=9
+L21: r8 = '4KC72GQZU'  -- [21] LOADK A=8 B=172 C=0
+L22: r9 = 'buffer'  -- [22] LOADK2 A=9 B=90 C=0
+L23: r7[r8] = r9  -- [23] SETTABLE_RRR A=7 B=8 C=9
+L24: r8 = '4LLROF'  -- [24] LOADK A=8 B=162 C=0
+L25: r9 = 'os'  -- [25] LOADK2 A=9 B=89 C=0
+L26: r7[r8] = r9  -- [26] SETTABLE_RRR A=7 B=8 C=9
+L27: r8 = '246G8'  -- [27] LOADK A=8 B=216 C=0
+L28: r9 = 'bit32'  -- [28] LOADK2 A=9 B=37 C=0
+L29: r7[r8] = r9  -- [29] SETTABLE_RRR A=7 B=8 C=9
+L30: r8 = 'N3H4MFW8MV'  -- [30] LOADK A=8 B=201 C=0
+L31: r9 = 'debug'  -- [31] LOADK2 A=9 B=125 C=0
+L32: r7[r8] = r9  -- [32] SETTABLE_RRR A=7 B=8 C=9
+L33: r8 = '9MGT4RZV'  -- [33] LOADK A=8 B=59 C=0
+L34: r9 = 'math'  -- [34] LOADK2 A=9 B=103 C=0
+L35: r7[r8] = r9  -- [35] SETTABLE_RRR A=7 B=8 C=9
+L36: r8 = 'K3PU359'  -- [36] LOADK A=8 B=17 C=0
+L37: r9 = 'task'  -- [37] LOADK2 A=9 B=191 C=0
+L38: r7[r8] = r9  -- [38] SETTABLE_RRR A=7 B=8 C=9
+L39: r8 = {}  -- [39] NEWTABLE A=8 B=0 C=1
+L40: -- OP_140 A=9 B=9 C=0 D=9 E=0 F=0 G=0  -- [40] OP_140 A=9 B=9 C=0
+L41: -- OP_96 A=8 B=13 C=9 D=13 E=0 F=0 G=0  -- [41] OP_96 A=8 B=13 C=9
+L42: -- OP_40 A=6 B=8 C=2 D=8 E=0 F=0 G=0  -- [42] OP_40 A=6 B=8 C=2
+L43: -- OP_152 A=6 B=0 C=0 D=0 E=0 F=0 G=0  -- [43] OP_152 A=6 B=0 C=0
+L44: r7 = r0  -- [44] MOVE A=7 B=0 C=0
+L45: -- OP_162 A=3 B=49 C=0 D=49 E=0 F=0 G=0  -- [45] OP_162 A=3 B=49 C=0
+L46: goto L49  -- [46] JMP A=0 B=49 C=0
+L47: r4 = r3  -- [47] MOVE A=4 B=3 C=0
+L48: goto L999  -- [48] JMP A=0 B=999 C=0
+L49: goto L53  -- [49] JMP A=0 B=53 C=0
+L50: r8 = {}  -- [50] NEWTABLE A=8 B=0 C=1
+L51: -- OP_96 A=8 B=206 C=0 D=206 E=0 F=0 G=0  -- [51] OP_96 A=8 B=206 C=0
+L52: r3 = r8  -- [52] MOVE A=3 B=8 C=0
+L53: r1[r2] = r3  -- [53] SETTABLE_RRR A=1 B=2 C=3
+L54: r8 = _CA or _ENV['¬SdQ:\x17Sð%\xad¿¸\x12\'I=^w\x1bºç»@ÈÎk\x9bç\x03\x1d\\}D»(\x11~ýí)®$A\x02j\x92SêÙ\x84\x89üx{°MºjeT\\\x9choÂ\x9f\x06\x87³FÎN&B\x1fi\x1eüè\x10ÔWâ\x9d½\x86¡à\x9f("v;\x02\x86môõÚ¬úÏÁ9?\x9caws(^\x1f!\x08p6\x96\x0fìZ\x953\x844íôRçdO{éME °û6¥\x8fP\nnd¿úg¡ª#»(«}jã¹OþZ\x10\x0f\x01×\x94\x95×Æ¯3\x11\x07ßÇpÝ\x8c\x0cLæ:\x91\x8e\x96?ßSk.\x10á\x97c\x1eT\x89A¨\x98\x12\x0b\x9dÑ\tW\x15\x91;ê\x85ójPÅîuÒ·\nû\t´u\x87\x03$Ò\x12¾Ä)6$Ç|àçË\x7fgÁ¥õ\\\x86\x82\x95\x17bÑ\x86Zíõ84\x00©ï*?uà»\x81\\ùÛ\x03\x00\x89ð\x93\x9fAQ¾4\x9dV\x82,µÀò*\x88ý\r®·\x93È\x9e\x1eé¸\x11¨nÉDD\x90#m\rqoýèÂ·\nAh«\x9b+7oZ\x8fuw\x94\x9f\x87©´«ÌcZgél_:@Q\xa0Iów\x17\x9fµÿ§7\x8ffÇÝ\x081\x131\x88µ\x00»\xads}Ö\x83\x0cÞéCÉeô\x15/\x99°;0\nM]ÃÝL÷`\x7f@(\xad£SåW\x95s®a\x07(øðèvõ¯gcK£%ã\x84\x17èº\x1bgâúÙ\x90/B\x9b\x9aïjò)ª\x1bû*È°\x16drÀ\xadP@Ò\x12\x95zs\x92ð8\x8e³øÄ:!í\xadçÖ»¬\x16é}b¿\x89lZ_\x80\x8f\x14\x0fP\x91N\x91üÔ+KE®D[f«8o\x81\x9bàoüXNX·ì{ù9']  -- [54] LOAD_CA_OR_ENVK A=8 B=27 C=0
+L55: r9 = 'setmetatable'  -- [55] LOADK2 A=9 B=38 C=0
+L56: r10 = r8  -- [56] MOVE A=10 B=8 C=0
+L57: r11 = {}  -- [57] NEWTABLE A=11 B=0 C=1
+L58: -- OP_140 A=12 B=2 C=0 D=2 E=0 F=0 G=0  -- [58] OP_140 A=12 B=2 C=0
+L59: -- OP_96 A=11 B=104 C=12 D=104 E=0 F=0 G=0  -- [59] OP_96 A=11 B=104 C=12
+L60: r9(r10 ... r11)  -- vararg call  -- [60] CALL_VARARG2 A=9 B=11 C=1
+L61: r9 = 'setmetatable'  -- [61] LOADK2 A=9 B=38 C=0
+L62: r10 = r4  -- [62] MOVE A=10 B=4 C=0
+L63: r11 = {}  -- [63] NEWTABLE A=11 B=0 C=1
+L64: -- OP_140 A=12 B=10 C=0 D=10 E=0 F=0 G=0  -- [64] OP_140 A=12 B=10 C=0
+L65: -- OP_96 A=11 B=104 C=12 D=104 E=0 F=0 G=0  -- [65] OP_96 A=11 B=104 C=12
+L66: r9(r10 ... r11)  -- vararg call  -- [66] CALL_VARARG2 A=9 B=11 C=1
+L67: r9 = 'setmetatable'  -- [67] LOADK2 A=9 B=38 C=0
+L68: r10 = {}  -- [68] NEWTABLE A=10 B=0 C=0
+L69: r11 = {}  -- [69] NEWTABLE A=11 B=0 C=4
+L70: -- OP_140 A=12 B=5 C=0 D=5 E=0 F=0 G=0  -- [70] OP_140 A=12 B=5 C=0
+L71: -- OP_96 A=11 B=104 C=12 D=104 E=0 F=0 G=0  -- [71] OP_96 A=11 B=104 C=12
+L72: -- OP_140 A=12 B=6 C=0 D=6 E=0 F=0 G=0  -- [72] OP_140 A=12 B=6 C=0
+L73: -- OP_96 A=11 B=219 C=12 D=219 E=0 F=0 G=0  -- [73] OP_96 A=11 B=219 C=12
+L74: -- OP_140 A=12 B=1 C=0 D=1 E=0 F=0 G=0  -- [74] OP_140 A=12 B=1 C=0
+L75: -- OP_96 A=11 B=13 C=12 D=13 E=0 F=0 G=0  -- [75] OP_96 A=11 B=13 C=12
+L76: -- OP_140 A=12 B=0 C=0 D=0 E=0 F=0 G=0  -- [76] OP_140 A=12 B=0 C=0
+L77: -- OP_96 A=11 B=97 C=12 D=97 E=0 F=0 G=0  -- [77] OP_96 A=11 B=97 C=12
+L78: -- OP_40 A=9 B=11 C=2 D=11 E=0 F=0 G=0  -- [78] OP_40 A=9 B=11 C=2
+L79: -- OP_161 A=10 B=31 C=0 D=31 E=0 F=0 G=0  -- [79] OP_161 A=10 B=31 C=0
+L80: r11 = r10  -- [80] MOVE A=11 B=10 C=0
+L81: r12 = 'pairs'  -- [81] LOADK2 A=12 B=192 C=0
+L82: r13 = r10  -- [82] MOVE A=13 B=10 C=0
+L83: -- OP_112 A=12 B=2 C=14 D=2 E=0 F=0 G=0  -- [83] OP_112 A=12 B=2 C=14
+L84: r15 = 'type'  -- [84] LOADK2 A=15 B=78 C=0
+L85: -- OP_162 A=15 B=124 C=0 D=124 E=0 F=0 G=0  -- [85] OP_162 A=15 B=124 C=0
+L86: goto L124  -- [86] JMP A=0 B=124 C=0
+L87: r16 = r12  -- [87] MOVE A=16 B=12 C=0
+L88: -- OP_104 A=15 B=2 C=2 D=2 E=0 F=0 G=0  -- [88] OP_104 A=15 B=2 C=2
+L89: -- OP_76 A=0 B=15 C=144 D=15 E=0 F=0 G=0  -- [89] OP_76 A=0 B=15 C=144
+L90: goto L124  -- [90] JMP A=0 B=124 C=0
+L91: r15 = 'getmetatable'  -- [91] LOADK2 A=15 B=23 C=0
+L92: -- OP_162 A=15 B=109 C=0 D=109 E=0 F=0 G=0  -- [92] OP_162 A=15 B=109 C=0
+L93: goto L109  -- [93] JMP A=0 B=109 C=0
+L94: r16 = r12  -- [94] MOVE A=16 B=12 C=0
+L95: -- OP_104 A=15 B=2 C=2 D=2 E=0 F=0 G=0  -- [95] OP_104 A=15 B=2 C=2
+L96: -- OP_162 A=15 B=109 C=0 D=109 E=0 F=0 G=0  -- [96] OP_162 A=15 B=109 C=0
+L97: goto L109  -- [97] JMP A=0 B=109 C=0
+L98: -- OP_110 A=16 B=15 C=221 D=15 E=0 F=0 G=0  -- [98] OP_110 A=16 B=15 C=221
+L99: -- OP_162 A=16 B=106 C=0 D=106 E=0 F=0 G=0  -- [99] OP_162 A=16 B=106 C=0
+L100: goto L106  -- [100] JMP A=0 B=106 C=0
+L101: r17 = r12  -- [101] MOVE A=17 B=12 C=0
+L102: -- OP_112 A=16 B=2 C=18 D=2 E=0 F=0 G=0  -- [102] OP_112 A=16 B=2 C=18
+L103: r12 = r16  -- [103] MOVE A=12 B=16 C=0
+L104: r13 = r17  -- [104] MOVE A=13 B=17 C=0
+L105: r14 = r18  -- [105] MOVE A=14 B=18 C=0
+L106: goto L124  -- [106] JMP A=0 B=124 C=0
+L107: -- OP_110 A=16 B=15 C=219 D=15 E=0 F=0 G=0  -- [107] OP_110 A=16 B=15 C=219
+L108: -- OP_80 A=16 B=124 C=1 D=124 E=0 F=0 G=0  -- [108] OP_80 A=16 B=124 C=1
+L109: goto L124  -- [109] JMP A=0 B=124 C=0
+L110: r13 = r12  -- [110] MOVE A=13 B=12 C=0
+L111: r12 = 'next'  -- [111] LOADK2 A=12 B=99 C=0
+L112: -- OP_54 A=14 B=14 C=0 D=14 E=0 F=0 G=0  -- [112] OP_54 A=14 B=14 C=0
+L113: goto L124  -- [113] JMP A=0 B=124 C=0
+L114: r17 = 'type'  -- [114] LOADK2 A=17 B=78 C=0
+L115: r18 = r16  -- [115] MOVE A=18 B=16 C=0
+L116: -- OP_104 A=17 B=2 C=2 D=2 E=0 F=0 G=0  -- [116] OP_104 A=17 B=2 C=2
+L117: -- OP_76 A=0 B=17 C=144 D=17 E=0 F=0 G=0  -- [117] OP_76 A=0 B=17 C=144
+L118: goto L124  -- [118] JMP A=0 B=124 C=0
+L119: r17 = 'setmetatable'  -- [119] LOADK2 A=17 B=38 C=0
+L120: r18 = r16  -- [120] MOVE A=18 B=16 C=0
+L121: r19 = {}  -- [121] NEWTABLE A=19 B=0 C=1
+L122: -- OP_140 A=20 B=4 C=0 D=4 E=0 F=0 G=0  -- [122] OP_140 A=20 B=4 C=0
+L123: -- OP_96 A=19 B=104 C=20 D=104 E=0 F=0 G=0  -- [123] OP_96 A=19 B=104 C=20
+L124: r17(r18 ... r19)  -- vararg call  -- [124] CALL_VARARG2 A=17 B=19 C=1
+L125: -- OP_125 A=12 B=0 C=2 D=0 E=0 F=0 G=0  -- [125] OP_125 A=12 B=0 C=2
+L126: goto L113  -- [126] JMP A=0 B=113 C=0
+L127: r12 = _p  -- or setupval  -- [127] GET_P_OR_SETUPVAL A=12 B=38 C=0
+L128: -- OP_96 A=3 B=22 C=8 D=22 E=0 F=0 G=0  -- [128] OP_96 A=3 B=22 C=8
+L129: -- OP_96 A=3 B=112 C=9 D=112 E=0 F=0 G=0  -- [129] OP_96 A=3 B=112 C=9
+L130: -- OP_96 A=3 B=82 C=12 D=82 E=0 F=0 G=0  -- [130] OP_96 A=3 B=82 C=12
+L131: -- OP_164 A=13 B=42 C=0 D=42 E=0 F=0 G=0  -- [131] OP_164 A=13 B=42 C=0
+L132: r14 = _db  -- [132] LOAD_DB A=14 B=43 C=0
+L133: -- OP_118 A=15 B=44 C=0 D=44 E=0 F=0 G=0  -- [133] OP_118 A=15 B=44 C=0
+L134: r16 = 2092620667  -- [134] LOADK A=16 B=213 C=0
+L135: r17 = 58  -- [135] LOADK A=17 B=180 C=0
+L136: r18 = 375  -- [136] LOADK A=18 B=174 C=0
+L137: r19 = 72  -- [137] LOADK A=19 B=81 C=0
+L138: r20 = 'PLPXN3UJ'  -- [138] LOADK A=20 B=217 C=0
+L139: r21 = 1388309459  -- [139] LOADK A=21 B=189 C=0
+L140: r22 = 1478471968  -- [140] LOADK A=22 B=54 C=0
+L141: r23 = 1072878567  -- [141] LOADK A=23 B=49 C=0
+L142: r24 = 1673483451  -- [142] LOADK A=24 B=134 C=0
+L143: r25 = 554851887  -- [143] LOADK A=25 B=25 C=0
+L144: r26 = 0  -- [144] LOADK A=26 B=165 C=0
+L145: r27 = 'string'  -- [145] LOADK2 A=27 B=163 C=0
+L146: -- OP_110 A=27 B=27 C=228 D=27 E=0 F=0 G=0  -- [146] OP_110 A=27 B=27 C=228
+L147: r28 = r20  -- [147] MOVE A=28 B=20 C=0
+L148: r29 = 1  -- [148] LOADK A=29 B=51 C=0
+L149: r30 = 4  -- [149] LOADK A=30 B=52 C=0
+L150: -- call vararg: r27(r28..r30) -> up to R30  -- [150] CALL_VARARG A=27 B=30 C=30
+L151: r31 = 'type'  -- [151] LOADK2 A=31 B=78 C=0
+L152: r32 = r20  -- [152] MOVE A=32 B=20 C=0
+L153: -- OP_104 A=31 B=2 C=2 D=2 E=0 F=0 G=0  -- [153] OP_104 A=31 B=2 C=2
+L154: -- OP_76 A=0 B=31 C=163 D=31 E=0 F=0 G=0  -- [154] OP_76 A=0 B=31 C=163
+L155: goto L164  -- [155] JMP A=0 B=164 C=0
+L156: -- OP_81 A=31 B=20 C=0 D=20 E=0 F=0 G=0  -- [156] OP_81 A=31 B=20 C=0
+L157: -- OP_76 A=0 B=31 C=65 D=31 E=0 F=0 G=0  -- [157] OP_76 A=0 B=31 C=65
+L158: goto L164  -- [158] JMP A=0 B=164 C=0
+L159: r31 = 'rawequal'  -- [159] LOADK2 A=31 B=139 C=0
+L160: r32 = r20  -- [160] MOVE A=32 B=20 C=0
+L161: r33 = r20  -- [161] MOVE A=33 B=20 C=0
+L162: -- OP_40 A=31 B=33 C=2 D=33 E=0 F=0 G=0  -- [162] OP_40 A=31 B=33 C=2
+L163: -- OP_80 A=31 B=169 C=1 D=169 E=0 F=0 G=0  -- [163] OP_80 A=31 B=169 C=1
+L164: goto L169  -- [164] JMP A=0 B=169 C=0
+L165: -- OP_158 A=31 B=167 C=27 D=167 E=0 F=0 G=0  -- [165] OP_158 A=31 B=167 C=27
+L166: goto L167  -- [166] JMP A=0 B=167 C=0
+L167: r31 = 0  -- [167] LOADK A=31 B=165 C=0
+L168: r27 = r31 + 17  -- [168] ADD_RK A=27 B=31 C=42
+L169: r26 = 1  -- [169] LOADK A=26 B=51 C=0
+L170: -- OP_27 A=31 B=27 C=152 D=27 E=0 F=0 G=0  -- [170] OP_27 A=31 B=27 C=152
+L171: -- OP_27 A=32 B=28 C=173 D=28 E=0 F=0 G=0  -- [171] OP_27 A=32 B=28 C=173
+L172: r31 = r31 + r32  -- (or GETTABLE pair)  -- [172] ADD_or_GETTABLE A=31 B=31 C=32
+L173: -- OP_27 A=32 B=29 C=193 D=29 E=0 F=0 G=0  -- [173] OP_27 A=32 B=29 C=193
+L174: r31 = r31 + r32  -- (or GETTABLE pair)  -- [174] ADD_or_GETTABLE A=31 B=31 C=32
+L175: -- OP_27 A=32 B=30 C=71 D=30 E=0 F=0 G=0  -- [175] OP_27 A=32 B=30 C=71
+L176: r31 = r31 + r32  -- (or GETTABLE pair)  -- [176] ADD_or_GETTABLE A=31 B=31 C=32
+L177: -- OP_27 A=32 B=21 C=95 D=21 E=0 F=0 G=0  -- [177] OP_27 A=32 B=21 C=95
+L178: -- OP_27 A=33 B=31 C=146 D=31 E=0 F=0 G=0  -- [178] OP_27 A=33 B=31 C=146
+L179: r32 = r32 + r33  -- (or GETTABLE pair)  -- [179] ADD_or_GETTABLE A=32 B=32 C=33
+L180: r32 = r32 + 414714  -- [180] ADD_RK A=32 B=32 C=74
+L181: -- OP_36 A=21 B=32 C=16 D=32 E=0 F=0 G=0  -- [181] OP_36 A=21 B=32 C=16
+L182: -- OP_27 A=32 B=22 C=102 D=22 E=0 F=0 G=0  -- [182] OP_27 A=32 B=22 C=102
+L183: -- OP_27 A=33 B=31 C=60 D=31 E=0 F=0 G=0  -- [183] OP_27 A=33 B=31 C=60
+L184: r32 = r32 + r33  -- (or GETTABLE pair)  -- [184] ADD_or_GETTABLE A=32 B=32 C=33
+L185: r32 = r32 + 125328  -- [185] ADD_RK A=32 B=32 C=235
+L186: -- OP_36 A=22 B=32 C=16 D=32 E=0 F=0 G=0  -- [186] OP_36 A=22 B=32 C=16
+L187: -- OP_27 A=32 B=23 C=195 D=23 E=0 F=0 G=0  -- [187] OP_27 A=32 B=23 C=195
+L188: -- OP_27 A=33 B=31 C=233 D=31 E=0 F=0 G=0  -- [188] OP_27 A=33 B=31 C=233
+L189: r32 = r32 + r33  -- (or GETTABLE pair)  -- [189] ADD_or_GETTABLE A=32 B=32 C=33
+L190: r32 = r32 + 357708  -- [190] ADD_RK A=32 B=32 C=169
+L191: -- OP_36 A=23 B=32 C=16 D=32 E=0 F=0 G=0  -- [191] OP_36 A=23 B=32 C=16
+L192: -- OP_27 A=32 B=24 C=6 D=24 E=0 F=0 G=0  -- [192] OP_27 A=32 B=24 C=6
+L193: -- OP_27 A=33 B=31 C=55 D=31 E=0 F=0 G=0  -- [193] OP_27 A=33 B=31 C=55
+L194: r32 = r32 + r33  -- (or GETTABLE pair)  -- [194] ADD_or_GETTABLE A=32 B=32 C=33
+L195: r32 = r32 + 711067  -- [195] ADD_RK A=32 B=32 C=85
+L196: -- OP_36 A=24 B=32 C=16 D=32 E=0 F=0 G=0  -- [196] OP_36 A=24 B=32 C=16
+L197: -- OP_27 A=32 B=25 C=142 D=25 E=0 F=0 G=0  -- [197] OP_27 A=32 B=25 C=142
+L198: -- OP_27 A=33 B=31 C=119 D=31 E=0 F=0 G=0  -- [198] OP_27 A=33 B=31 C=119
+L199: r32 = r32 + r33  -- (or GETTABLE pair)  -- [199] ADD_or_GETTABLE A=32 B=32 C=33
+L200: r32 = r32 + 466952  -- [200] ADD_RK A=32 B=32 C=68
+L201: -- OP_36 A=25 B=32 C=16 D=32 E=0 F=0 G=0  -- [201] OP_36 A=25 B=32 C=16
+L202: r27 = {}  -- [202] NEWTABLE A=27 B=0 C=1
+L203: r28 = {}  -- [203] NEWTABLE A=28 B=0 C=0
+L204: -- OP_96 A=27 B=13 C=28 D=13 E=0 F=0 G=0  -- [204] OP_96 A=27 B=13 C=28
+L205: -- OP_110 A=28 B=27 C=13 D=27 E=0 F=0 G=0  -- [205] OP_110 A=28 B=27 C=13
+L206: r29 = r17 + 1  -- [206] ADD_RK A=29 B=17 C=51
+L207: r30 = r18 + r19  -- (or GETTABLE pair)  -- [207] ADD_or_GETTABLE A=30 B=18 C=19
+L208: r28[r29] = r30  -- [208] SETTABLE_RRR A=28 B=29 C=30
+L209: r28 = 'setmetatable'  -- [209] LOADK2 A=28 B=38 C=0
+L210: r29 = {}  -- [210] NEWTABLE A=29 B=0 C=1
+L211: r29[r17] = r18  -- [211] SETTABLE_RRR A=29 B=17 C=18
+L212: r30 = r27  -- [212] MOVE A=30 B=27 C=0
+L213: -- OP_40 A=28 B=30 C=2 D=30 E=0 F=0 G=0  -- [213] OP_40 A=28 B=30 C=2
+L214: -- OP_106 A=29 B=28 C=17 D=28 E=0 F=0 G=0  -- [214] OP_106 A=29 B=28 C=17
+L215: r30 = r17 + 1  -- [215] ADD_RK A=30 B=17 C=51
+L216: -- OP_106 A=30 B=28 C=30 D=28 E=0 F=0 G=0  -- [216] OP_106 A=30 B=28 C=30
+L217: r31 = 'rawget'  -- [217] LOADK2 A=31 B=57 C=0
+L218: r32 = r28  -- [218] MOVE A=32 B=28 C=0
+L219: r33 = r17 + 1  -- [219] ADD_RK A=33 B=17 C=51
+L220: -- OP_40 A=31 B=33 C=2 D=33 E=0 F=0 G=0  -- [220] OP_40 A=31 B=33 C=2
+L221: r32 = 'rawequal'  -- [221] LOADK2 A=32 B=139 C=0
+L222: r33 = r29  -- [222] MOVE A=33 B=29 C=0
+L223: r34 = r18  -- [223] MOVE A=34 B=18 C=0
+L224: -- OP_40 A=32 B=34 C=2 D=34 E=0 F=0 G=0  -- [224] OP_40 A=32 B=34 C=2
+L225: -- OP_162 A=32 B=234 C=0 D=234 E=0 F=0 G=0  -- [225] OP_162 A=32 B=234 C=0
+L226: goto L234  -- [226] JMP A=0 B=234 C=0
+L227: r32 = 'rawequal'  -- [227] LOADK2 A=32 B=139 C=0
+L228: r33 = r30  -- [228] MOVE A=33 B=30 C=0
+L229: r34 = r18 + r19  -- (or GETTABLE pair)  -- [229] ADD_or_GETTABLE A=34 B=18 C=19
+L230: -- OP_40 A=32 B=34 C=2 D=34 E=0 F=0 G=0  -- [230] OP_40 A=32 B=34 C=2
+L231: -- OP_162 A=32 B=234 C=0 D=234 E=0 F=0 G=0  -- [231] OP_162 A=32 B=234 C=0
+L232: goto L234  -- [232] JMP A=0 B=234 C=0
+L233: -- OP_135 A=1 B=31 C=156 D=31 E=0 F=0 G=0  -- [233] OP_135 A=1 B=31 C=156
+L234: goto L236  -- [234] JMP A=0 B=236 C=0
+L235: r26 = 1  -- [235] LOADK A=26 B=51 C=0
+L236: r29 = 0  -- [236] LOADK A=29 B=165 C=0
+L237: -- OP_27 A=32 B=17 C=152 D=17 E=0 F=0 G=0  -- [237] OP_27 A=32 B=17 C=152
+L238: -- OP_27 A=33 B=29 C=173 D=29 E=0 F=0 G=0  -- [238] OP_27 A=33 B=29 C=173
+L239: r32 = r32 + r33  -- (or GETTABLE pair)  -- [239] ADD_or_GETTABLE A=32 B=32 C=33
+L240: -- OP_27 A=33 B=30 C=193 D=30 E=0 F=0 G=0  -- [240] OP_27 A=33 B=30 C=193
+L241: r32 = r32 + r33  -- (or GETTABLE pair)  -- [241] ADD_or_GETTABLE A=32 B=32 C=33
+L242: r32 = r32 + 17  -- [242] ADD_RK A=32 B=32 C=42
+L243: -- OP_27 A=33 B=21 C=61 D=21 E=0 F=0 G=0  -- [243] OP_27 A=33 B=21 C=61
+L244: -- OP_27 A=34 B=32 C=141 D=32 E=0 F=0 G=0  -- [244] OP_27 A=34 B=32 C=141
+L245: r33 = r33 + r34  -- (or GETTABLE pair)  -- [245] ADD_or_GETTABLE A=33 B=33 C=34
+L246: r33 = r33 + 289400  -- [246] ADD_RK A=33 B=33 C=211
+L247: -- OP_36 A=21 B=33 C=16 D=33 E=0 F=0 G=0  -- [247] OP_36 A=21 B=33 C=16
+L248: -- OP_27 A=33 B=22 C=132 D=22 E=0 F=0 G=0  -- [248] OP_27 A=33 B=22 C=132
+L249: -- OP_27 A=34 B=32 C=86 D=32 E=0 F=0 G=0  -- [249] OP_27 A=34 B=32 C=86
+L250: r33 = r33 + r34  -- (or GETTABLE pair)  -- [250] ADD_or_GETTABLE A=33 B=33 C=34
+L251: r33 = r33 + 357095  -- [251] ADD_RK A=33 B=33 C=21
+L252: -- OP_36 A=22 B=33 C=16 D=33 E=0 F=0 G=0  -- [252] OP_36 A=22 B=33 C=16
+L253: -- OP_27 A=33 B=23 C=117 D=23 E=0 F=0 G=0  -- [253] OP_27 A=33 B=23 C=117
+L254: -- OP_27 A=34 B=32 C=7 D=32 E=0 F=0 G=0  -- [254] OP_27 A=34 B=32 C=7
+L255: r33 = r33 + r34  -- (or GETTABLE pair)  -- [255] ADD_or_GETTABLE A=33 B=33 C=34
+L256: r33 = r33 + 298262  -- [256] ADD_RK A=33 B=33 C=147
+L257: -- OP_36 A=23 B=33 C=16 D=33 E=0 F=0 G=0  -- [257] OP_36 A=23 B=33 C=16
+L258: -- OP_27 A=33 B=24 C=168 D=24 E=0 F=0 G=0  -- [258] OP_27 A=33 B=24 C=168
+L259: -- OP_27 A=34 B=32 C=190 D=32 E=0 F=0 G=0  -- [259] OP_27 A=34 B=32 C=190
+L260: r33 = r33 + r34  -- (or GETTABLE pair)  -- [260] ADD_or_GETTABLE A=33 B=33 C=34
+L261: r33 = r33 + 839962  -- [261] ADD_RK A=33 B=33 C=69
+L262: -- OP_36 A=24 B=33 C=16 D=33 E=0 F=0 G=0  -- [262] OP_36 A=24 B=33 C=16
+L263: -- OP_27 A=33 B=25 C=46 D=25 E=0 F=0 G=0  -- [263] OP_27 A=33 B=25 C=46
+L264: -- OP_27 A=34 B=32 C=137 D=32 E=0 F=0 G=0  -- [264] OP_27 A=34 B=32 C=137
+L265: r33 = r33 + r34  -- (or GETTABLE pair)  -- [265] ADD_or_GETTABLE A=33 B=33 C=34
+L266: r33 = r33 + 661537  -- [266] ADD_RK A=33 B=33 C=111
+L267: -- OP_36 A=25 B=33 C=16 D=33 E=0 F=0 G=0  -- [267] OP_36 A=25 B=33 C=16
+L268: r27 = 'string'  -- [268] LOADK2 A=27 B=163 C=0
+L269: -- OP_110 A=27 B=27 C=228 D=27 E=0 F=0 G=0  -- [269] OP_110 A=27 B=27 C=228
+L270: r28 = 'string'  -- [270] LOADK2 A=28 B=163 C=0
+L271: -- OP_110 A=28 B=28 C=98 D=28 E=0 F=0 G=0  -- [271] OP_110 A=28 B=28 C=98
+L272: r29 = 65  -- [272] LOADK A=29 B=167 C=0
+L273: r30 = 97  -- [273] LOADK A=30 B=200 C=0
+L274: r31 = 9  -- [274] LOADK A=31 B=143 C=0
+L275: r32 = r19  -- [275] MOVE A=32 B=19 C=0
+L276: -- OP_40 A=28 B=32 C=2 D=32 E=0 F=0 G=0  -- [276] OP_40 A=28 B=32 C=2
+L277: r29 = 1  -- [277] LOADK A=29 B=51 C=0
+L278: r30 = 4  -- [278] LOADK A=30 B=52 C=0
+L279: -- call vararg: r27(r28..r30) -> up to R30  -- [279] CALL_VARARG A=27 B=30 C=30
+L280: r31 = 'math'  -- [280] LOADK2 A=31 B=175 C=0
+L281: -- OP_110 A=31 B=31 C=14 D=31 E=0 F=0 G=0  -- [281] OP_110 A=31 B=31 C=14
+L282: r32 = 3.9  -- [282] LOADK A=32 B=79 C=0
+L283: -- OP_104 A=31 B=2 C=2 D=2 E=0 F=0 G=0  -- [283] OP_104 A=31 B=2 C=2
+L284: -- OP_76 A=0 B=31 C=183 D=31 E=0 F=0 G=0  -- [284] OP_76 A=0 B=31 C=183
+L285: goto L298  -- [285] JMP A=0 B=298 C=0
+L286: r31 = 'math'  -- [286] LOADK2 A=31 B=175 C=0
+L287: -- OP_110 A=31 B=31 C=67 D=31 E=0 F=0 G=0  -- [287] OP_110 A=31 B=31 C=67
+L288: r32 = -17  -- [288] LOADK A=32 B=1 C=0
+L289: -- OP_104 A=31 B=2 C=2 D=2 E=0 F=0 G=0  -- [289] OP_104 A=31 B=2 C=2
+L290: -- OP_76 A=0 B=31 C=42 D=31 E=0 F=0 G=0  -- [290] OP_76 A=0 B=31 C=42
+L291: goto L298  -- [291] JMP A=0 B=298 C=0
+L292: r31 = 'math'  -- [292] LOADK2 A=31 B=175 C=0
+L293: -- OP_110 A=31 B=31 C=186 D=31 E=0 F=0 G=0  -- [293] OP_110 A=31 B=31 C=186
+L294: r32 = r17  -- [294] MOVE A=32 B=17 C=0
+L295: r33 = r18  -- [295] MOVE A=33 B=18 C=0
+L296: -- OP_40 A=31 B=33 C=2 D=33 E=0 F=0 G=0  -- [296] OP_40 A=31 B=33 C=2
+L297: if r31 ~= r18 then goto L299 end -- skip next  -- [297] JNE_SKIP A=1 B=31 C=18
+L298: goto L300  -- [298] JMP A=0 B=300 C=0
+L299: r26 = 1  -- [299] LOADK A=26 B=51 C=0
+L300: r27 = 0  -- [300] LOADK A=27 B=165 C=0
+L301: -- OP_27 A=31 B=27 C=204 D=27 E=0 F=0 G=0  -- [301] OP_27 A=31 B=27 C=204
+L302: -- OP_27 A=32 B=28 C=108 D=28 E=0 F=0 G=0  -- [302] OP_27 A=32 B=28 C=108
+L303: r31 = r31 + r32  -- (or GETTABLE pair)  -- [303] ADD_or_GETTABLE A=31 B=31 C=32
+L304: -- OP_27 A=32 B=29 C=176 D=29 E=0 F=0 G=0  -- [304] OP_27 A=32 B=29 C=176
+L305: r31 = r31 + r32  -- (or GETTABLE pair)  -- [305] ADD_or_GETTABLE A=31 B=31 C=32
+L306: -- OP_27 A=32 B=30 C=150 D=30 E=0 F=0 G=0  -- [306] OP_27 A=32 B=30 C=150
+L307: r31 = r31 + r32  -- (or GETTABLE pair)  -- [307] ADD_or_GETTABLE A=31 B=31 C=32
+L308: -- OP_27 A=32 B=21 C=39 D=21 E=0 F=0 G=0  -- [308] OP_27 A=32 B=21 C=39
+L309: -- OP_27 A=33 B=31 C=124 D=31 E=0 F=0 G=0  -- [309] OP_27 A=33 B=31 C=124
+L310: r32 = r32 + r33  -- (or GETTABLE pair)  -- [310] ADD_or_GETTABLE A=32 B=32 C=33
+L311: r32 = r32 + 389069  -- [311] ADD_RK A=32 B=32 C=223
+L312: -- OP_36 A=21 B=32 C=16 D=32 E=0 F=0 G=0  -- [312] OP_36 A=21 B=32 C=16
+L313: -- OP_27 A=32 B=22 C=188 D=22 E=0 F=0 G=0  -- [313] OP_27 A=32 B=22 C=188
+L314: -- OP_27 A=33 B=31 C=237 D=31 E=0 F=0 G=0  -- [314] OP_27 A=33 B=31 C=237
+L315: r32 = r32 + r33  -- (or GETTABLE pair)  -- [315] ADD_or_GETTABLE A=32 B=32 C=33
+L316: r32 = r32 + 1028836  -- [316] ADD_RK A=32 B=32 C=10
+L317: -- OP_36 A=22 B=32 C=16 D=32 E=0 F=0 G=0  -- [317] OP_36 A=22 B=32 C=16
+L318: -- OP_27 A=32 B=23 C=177 D=23 E=0 F=0 G=0  -- [318] OP_27 A=32 B=23 C=177
+L319: -- OP_27 A=33 B=31 C=171 D=31 E=0 F=0 G=0  -- [319] OP_27 A=33 B=31 C=171
+L320: r32 = r32 + r33  -- (or GETTABLE pair)  -- [320] ADD_or_GETTABLE A=32 B=32 C=33
+L321: r32 = r32 + 422557  -- [321] ADD_RK A=32 B=32 C=118
+L322: -- OP_36 A=23 B=32 C=16 D=32 E=0 F=0 G=0  -- [322] OP_36 A=23 B=32 C=16
+L323: -- OP_27 A=32 B=24 C=155 D=24 E=0 F=0 G=0  -- [323] OP_27 A=32 B=24 C=155
+L324: -- OP_27 A=33 B=31 C=210 D=31 E=0 F=0 G=0  -- [324] OP_27 A=33 B=31 C=210
+L325: r32 = r32 + r33  -- (or GETTABLE pair)  -- [325] ADD_or_GETTABLE A=32 B=32 C=33
+L326: r32 = r32 + 1084574  -- [326] ADD_RK A=32 B=32 C=198
+L327: -- OP_36 A=24 B=32 C=16 D=32 E=0 F=0 G=0  -- [327] OP_36 A=24 B=32 C=16
+L328: -- OP_27 A=32 B=25 C=16 D=25 E=0 F=0 G=0  -- [328] OP_27 A=32 B=25 C=16
+L329: -- OP_27 A=33 B=31 C=80 D=31 E=0 F=0 G=0  -- [329] OP_27 A=33 B=31 C=80
+L330: r32 = r32 + r33  -- (or GETTABLE pair)  -- [330] ADD_or_GETTABLE A=32 B=32 C=33
+L331: r32 = r32 + 711528  -- [331] ADD_RK A=32 B=32 C=187
+L332: -- OP_36 A=25 B=32 C=16 D=32 E=0 F=0 G=0  -- [332] OP_36 A=25 B=32 C=16
+L333: -- OP_27 A=27 B=17 C=154 D=17 E=0 F=0 G=0  -- [333] OP_27 A=27 B=17 C=154
+L334: r27 = r27 + r18  -- (or GETTABLE pair)  -- [334] ADD_or_GETTABLE A=27 B=27 C=18
+L335: -- OP_20 A=27 B=27 C=3 D=27 E=0 F=0 G=0  -- [335] OP_20 A=27 B=27 C=3
+L336: r28 = 0  -- [336] LOADK A=28 B=165 C=0
+L337: r29 = {}  -- [337] NEWTABLE A=29 B=0 C=0
+L338: r30 = 1  -- [338] LOADK A=30 B=51 C=0
+L339: r31 = 4  -- [339] LOADK A=31 B=52 C=0
+L340: r32 = 1  -- [340] LOADK A=32 B=51 C=0
+L341: r30 = (r30 or 0) - ((r32) or 0); goto L354  -- forprep?  -- [341] FORPREP_SUB A=30 B=354 C=0
+L342: -- OP_27 A=34 B=27 C=218 D=27 E=0 F=0 G=0  -- [342] OP_27 A=34 B=27 C=218
+L343: r34 = r34 + 41  -- [343] ADD_RK A=34 B=34 C=164
+L344: -- OP_45 A=35 B=33 C=19 D=33 E=0 F=0 G=0  -- [344] OP_45 A=35 B=33 C=19
+L345: r34 = r34 + r35  -- (or GETTABLE pair)  -- [345] ADD_or_GETTABLE A=34 B=34 C=35
+L346: -- OP_20 A=27 B=34 C=3 D=34 E=0 F=0 G=0  -- [346] OP_20 A=27 B=34 C=3
+L347: -- OP_27 A=34 B=33 C=166 D=33 E=0 F=0 G=0  -- [347] OP_27 A=34 B=33 C=166
+L348: r34 = 250 + r34  -- [348] ADD_KR A=34 B=82 C=34
+L349: -- OP_45 A=34 B=27 C=34 D=27 E=0 F=0 G=0  -- [349] OP_45 A=34 B=27 C=34
+L350: r28 = r28 + r34  -- (or GETTABLE pair)  -- [350] ADD_or_GETTABLE A=28 B=28 C=34
+L351: r34 = 'tostring'  -- [351] LOADK2 A=34 B=121 C=0
+L352: r35 = r27  -- [352] MOVE A=35 B=27 C=0
+L353: -- OP_104 A=34 B=2 C=2 D=2 E=0 F=0 G=0  -- [353] OP_104 A=34 B=2 C=2
+L354: r29[r33] = r34  -- [354] SETTABLE_RRR A=29 B=33 C=34
+L355: -- OP_92 A=30 B=341 C=0 D=341 E=0 F=0 G=0  -- [355] OP_92 A=30 B=341 C=0
+L356: -- OP_81 A=30 B=29 C=0 D=29 E=0 F=0 G=0  -- [356] OP_81 A=30 B=29 C=0
+L357: -- OP_76 A=0 B=30 C=52 D=30 E=0 F=0 G=0  -- [357] OP_76 A=0 B=30 C=52
+L358: goto L367  -- [358] JMP A=0 B=367 C=0
+L359: r30 = 'type'  -- [359] LOADK2 A=30 B=78 C=0
+L360: r31 = 'table'  -- [360] LOADK2 A=31 B=144 C=0
+L361: -- OP_110 A=31 B=31 C=220 D=31 E=0 F=0 G=0  -- [361] OP_110 A=31 B=31 C=220
+L362: r32 = r29  -- [362] MOVE A=32 B=29 C=0
+L363: r33 = ','  -- [363] LOADK A=33 B=18 C=0
+L364: -- OP_6 A=31 B=33 C=0 D=33 E=0 F=0 G=0  -- [364] OP_6 A=31 B=33 C=0
+L365: -- OP_32 A=30 B=0 C=2 D=0 E=0 F=0 G=0  -- [365] OP_32 A=30 B=0 C=2
+L366: -- OP_135 A=1 B=30 C=163 D=30 E=0 F=0 G=0  -- [366] OP_135 A=1 B=30 C=163
+L367: goto L369  -- [367] JMP A=0 B=369 C=0
+L368: r26 = 1  -- [368] LOADK A=26 B=51 C=0
+L369: r28 = 0  -- [369] LOADK A=28 B=165 C=0
+L370: -- OP_27 A=30 B=21 C=230 D=21 E=0 F=0 G=0  -- [370] OP_27 A=30 B=21 C=230
+L371: -- OP_27 A=31 B=28 C=232 D=28 E=0 F=0 G=0  -- [371] OP_27 A=31 B=28 C=232
+L372: r30 = r30 + r31  -- (or GETTABLE pair)  -- [372] ADD_or_GETTABLE A=30 B=30 C=31
+L373: r30 = r30 + 814619  -- [373] ADD_RK A=30 B=30 C=208
+L374: -- OP_36 A=21 B=30 C=16 D=30 E=0 F=0 G=0  -- [374] OP_36 A=21 B=30 C=16
+L375: -- OP_27 A=30 B=22 C=182 D=22 E=0 F=0 G=0  -- [375] OP_27 A=30 B=22 C=182
+L376: -- OP_27 A=31 B=28 C=64 D=28 E=0 F=0 G=0  -- [376] OP_27 A=31 B=28 C=64
+L377: r30 = r30 + r31  -- (or GETTABLE pair)  -- [377] ADD_or_GETTABLE A=30 B=30 C=31
+L378: r30 = r30 + 850957  -- [378] ADD_RK A=30 B=30 C=36
+L379: -- OP_36 A=22 B=30 C=16 D=30 E=0 F=0 G=0  -- [379] OP_36 A=22 B=30 C=16
+L380: -- OP_27 A=30 B=23 C=4 D=23 E=0 F=0 G=0  -- [380] OP_27 A=30 B=23 C=4
+L381: -- OP_27 A=31 B=28 C=136 D=28 E=0 F=0 G=0  -- [381] OP_27 A=31 B=28 C=136
+L382: r30 = r30 + r31  -- (or GETTABLE pair)  -- [382] ADD_or_GETTABLE A=30 B=30 C=31
+L383: r30 = r30 + 852640  -- [383] ADD_RK A=30 B=30 C=129
+L384: -- OP_36 A=23 B=30 C=16 D=30 E=0 F=0 G=0  -- [384] OP_36 A=23 B=30 C=16
+L385: -- OP_27 A=30 B=24 C=15 D=24 E=0 F=0 G=0  -- [385] OP_27 A=30 B=24 C=15
+L386: -- OP_27 A=31 B=28 C=222 D=28 E=0 F=0 G=0  -- [386] OP_27 A=31 B=28 C=222
+L387: r30 = r30 + r31  -- (or GETTABLE pair)  -- [387] ADD_or_GETTABLE A=30 B=30 C=31
+L388: r30 = r30 + 978546  -- [388] ADD_RK A=30 B=30 C=122
+L389: -- OP_36 A=24 B=30 C=16 D=30 E=0 F=0 G=0  -- [389] OP_36 A=24 B=30 C=16
+L390: -- OP_27 A=30 B=25 C=113 D=25 E=0 F=0 G=0  -- [390] OP_27 A=30 B=25 C=113
+L391: -- OP_27 A=31 B=28 C=157 D=28 E=0 F=0 G=0  -- [391] OP_27 A=31 B=28 C=157
+L392: r30 = r30 + r31  -- (or GETTABLE pair)  -- [392] ADD_or_GETTABLE A=30 B=30 C=31
+L393: r30 = r30 + 785177  -- [393] ADD_RK A=30 B=30 C=26
+L394: -- OP_36 A=25 B=30 C=16 D=30 E=0 F=0 G=0  -- [394] OP_36 A=25 B=30 C=16
+L395: r27 = 'pcall'  -- [395] LOADK2 A=27 B=127 C=0
+L396: r28 = 'rawget'  -- [396] LOADK2 A=28 B=57 C=0
+L397: r29 = {}  -- [397] NEWTABLE A=29 B=0 C=0
+L398: r30 = 1  -- [398] LOADK A=30 B=51 C=0
+L399: -- OP_40 A=27 B=30 C=2 D=30 E=0 F=0 G=0  -- [399] OP_40 A=27 B=30 C=2
+L400: r28 = 'pcall'  -- [400] LOADK2 A=28 B=127 C=0
+L401: r29 = 'error'  -- [401] LOADK2 A=29 B=101 C=0
+L402: r30 = r20  -- [402] MOVE A=30 B=20 C=0
+L403: -- OP_40 A=28 B=30 C=2 D=30 E=0 F=0 G=0  -- [403] OP_40 A=28 B=30 C=2
+L404: r29 = 0  -- [404] LOADK A=29 B=165 C=0
+L405: -- OP_76 A=0 B=27 C=234 D=27 E=0 F=0 G=0  -- [405] OP_76 A=0 B=27 C=234
+L406: goto L407  -- [406] JMP A=0 B=407 C=0
+L407: r29 = r29 + 1  -- [407] ADD_RK A=29 B=29 C=51
+L408: -- OP_76 A=0 B=28 C=29 D=28 E=0 F=0 G=0  -- [408] OP_76 A=0 B=28 C=29
+L409: goto L410  -- [409] JMP A=0 B=410 C=0
+L410: r29 = r29 + 1  -- [410] ADD_RK A=29 B=29 C=51
+L411: r30 = 'type'  -- [411] LOADK2 A=30 B=78 C=0
+L412: r31 = r13  -- [412] MOVE A=31 B=13 C=0
+L413: -- OP_104 A=30 B=2 C=2 D=2 E=0 F=0 G=0  -- [413] OP_104 A=30 B=2 C=2
+L414: -- OP_76 A=0 B=30 C=144 D=30 E=0 F=0 G=0  -- [414] OP_76 A=0 B=30 C=144
+L415: goto L426  -- [415] JMP A=0 B=426 C=0
+L416: r30 = 'type'  -- [416] LOADK2 A=30 B=78 C=0
+L417: -- OP_110 A=31 B=13 C=51 D=13 E=0 F=0 G=0  -- [417] OP_110 A=31 B=13 C=51
+L418: -- OP_104 A=30 B=2 C=2 D=2 E=0 F=0 G=0  -- [418] OP_104 A=30 B=2 C=2
+L419: -- OP_76 A=0 B=30 C=144 D=30 E=0 F=0 G=0  -- [419] OP_76 A=0 B=30 C=144
+L420: goto L426  -- [420] JMP A=0 B=426 C=0
+L421: r30 = 'type'  -- [421] LOADK2 A=30 B=78 C=0
+L422: -- OP_110 A=31 B=13 C=138 D=13 E=0 F=0 G=0  -- [422] OP_110 A=31 B=13 C=138
+L423: -- OP_104 A=30 B=2 C=2 D=2 E=0 F=0 G=0  -- [423] OP_104 A=30 B=2 C=2
+L424: -- OP_76 A=0 B=30 C=144 D=30 E=0 F=0 G=0  -- [424] OP_76 A=0 B=30 C=144
+L425: goto L426  -- [425] JMP A=0 B=426 C=0
+L426: r29 = r29 + 1  -- [426] ADD_RK A=29 B=29 C=51
+L427: r30 = 'type'  -- [427] LOADK2 A=30 B=78 C=0
+L428: r31 = r14  -- [428] MOVE A=31 B=14 C=0
+L429: -- OP_104 A=30 B=2 C=2 D=2 E=0 F=0 G=0  -- [429] OP_104 A=30 B=2 C=2
+L430: -- OP_76 A=0 B=30 C=144 D=30 E=0 F=0 G=0  -- [430] OP_76 A=0 B=30 C=144
+L431: goto L437  -- [431] JMP A=0 B=437 C=0
+L432: r30 = 'type'  -- [432] LOADK2 A=30 B=78 C=0
+L433: r31 = r15  -- [433] MOVE A=31 B=15 C=0
+L434: -- OP_104 A=30 B=2 C=2 D=2 E=0 F=0 G=0  -- [434] OP_104 A=30 B=2 C=2
+L435: -- OP_76 A=0 B=30 C=128 D=30 E=0 F=0 G=0  -- [435] OP_76 A=0 B=30 C=128
+L436: goto L437  -- [436] JMP A=0 B=437 C=0
+L437: r29 = r29 + 1  -- [437] ADD_RK A=29 B=29 C=51
+L438: r30 = 'NumberRange'  -- [438] LOADK2 A=30 B=100 C=0
+L439: -- OP_135 A=1 B=30 C=156 D=30 E=0 F=0 G=0  -- [439] OP_135 A=1 B=30 C=156
+L440: goto L609  -- [440] JMP A=0 B=609 C=0
+L441: r30 = 'Vector3'  -- [441] LOADK2 A=30 B=194 C=0
+L442: -- OP_135 A=1 B=30 C=156 D=30 E=0 F=0 G=0  -- [442] OP_135 A=1 B=30 C=156
+L443: goto L609  -- [443] JMP A=0 B=609 C=0
+L444: r30 = 'Rect'  -- [444] LOADK2 A=30 B=48 C=0
+L445: -- OP_135 A=1 B=30 C=156 D=30 E=0 F=0 G=0  -- [445] OP_135 A=1 B=30 C=156
+L446: goto L609  -- [446] JMP A=0 B=609 C=0
+L447: r30 = 'CFrame'  -- [447] LOADK2 A=30 B=199 C=0
+L448: -- OP_135 A=1 B=30 C=156 D=30 E=0 F=0 G=0  -- [448] OP_135 A=1 B=30 C=156
+L449: goto L609  -- [449] JMP A=0 B=609 C=0
+L450: r30 = 'Ray'  -- [450] LOADK2 A=30 B=114 C=0
+L451: -- OP_135 A=1 B=30 C=156 D=30 E=0 F=0 G=0  -- [451] OP_135 A=1 B=30 C=156
+L452: goto L609  -- [452] JMP A=0 B=609 C=0
+L453: r30 = 'pcall'  -- [453] LOADK2 A=30 B=127 C=0
+L454: r31 = 'NumberRange'  -- [454] LOADK2 A=31 B=100 C=0
+L455: -- OP_110 A=31 B=31 C=238 D=31 E=0 F=0 G=0  -- [455] OP_110 A=31 B=31 C=238
+L456: r32 = -11  -- [456] LOADK A=32 B=205 C=0
+L457: r33 = 39  -- [457] LOADK A=33 B=93 C=0
+L458: -- call vararg: r30(r31..r33) -> up to R31  -- [458] CALL_VARARG A=30 B=33 C=31
+L459: r32 = 'pcall'  -- [459] LOADK2 A=32 B=127 C=0
+L460: r33 = 'Vector3'  -- [460] LOADK2 A=33 B=194 C=0
+L461: -- OP_110 A=33 B=33 C=238 D=33 E=0 F=0 G=0  -- [461] OP_110 A=33 B=33 C=238
+L462: r34 = -5  -- [462] LOADK A=34 B=47 C=0
+L463: r35 = 4  -- [463] LOADK A=35 B=52 C=0
+L464: r36 = -3  -- [464] LOADK A=36 B=28 C=0
+L465: -- call vararg: r32(r33..r36) -> up to R33  -- [465] CALL_VARARG A=32 B=36 C=33
+L466: r34 = 'pcall'  -- [466] LOADK2 A=34 B=127 C=0
+L467: r35 = 'Vector3'  -- [467] LOADK2 A=35 B=194 C=0
+L468: -- OP_110 A=35 B=35 C=238 D=35 E=0 F=0 G=0  -- [468] OP_110 A=35 B=35 C=238
+L469: r36 = 2  -- [469] LOADK A=36 B=138 C=0
+L470: r37 = -6  -- [470] LOADK A=37 B=236 C=0
+L471: r38 = 7  -- [471] LOADK A=38 B=166 C=0
+L472: -- call vararg: r34(r35..r38) -> up to R35  -- [472] CALL_VARARG A=34 B=38 C=35
+L473: r36 = 'pcall'  -- [473] LOADK2 A=36 B=127 C=0
+L474: r37 = 'Vector3'  -- [474] LOADK2 A=37 B=194 C=0
+L475: -- OP_110 A=37 B=37 C=238 D=37 E=0 F=0 G=0  -- [475] OP_110 A=37 B=37 C=238
+L476: r38 = 7  -- [476] LOADK A=38 B=166 C=0
+L477: r39 = -3  -- [477] LOADK A=39 B=28 C=0
+L478: r40 = 9  -- [478] LOADK A=40 B=143 C=0
+L479: -- call vararg: r36(r37..r40) -> up to R37  -- [479] CALL_VARARG A=36 B=40 C=37
+L480: r38 = 'pcall'  -- [480] LOADK2 A=38 B=127 C=0
+L481: r39 = 'Rect'  -- [481] LOADK2 A=39 B=48 C=0
+L482: -- OP_110 A=39 B=39 C=238 D=39 E=0 F=0 G=0  -- [482] OP_110 A=39 B=39 C=238
+L483: r40 = -8  -- [483] LOADK A=40 B=96 C=0
+L484: r41 = 12  -- [484] LOADK A=41 B=94 C=0
+L485: r42 = 14  -- [485] LOADK A=42 B=140 C=0
+L486: r43 = 19  -- [486] LOADK A=43 B=53 C=0
+L487: -- call vararg: r38(r39..r43) -> up to R39  -- [487] CALL_VARARG A=38 B=43 C=39
+L488: r40 = 'pcall'  -- [488] LOADK2 A=40 B=127 C=0
+L489: r41 = 'CFrame'  -- [489] LOADK2 A=41 B=199 C=0
+L490: -- OP_110 A=41 B=41 C=238 D=41 E=0 F=0 G=0  -- [490] OP_110 A=41 B=41 C=238
+L491: r42 = 5  -- [491] LOADK A=42 B=77 C=0
+L492: r43 = -7  -- [492] LOADK A=43 B=170 C=0
+L493: r44 = 11  -- [493] LOADK A=44 B=196 C=0
+L494: -- call vararg: r40(r41..r44) -> up to R41  -- [494] CALL_VARARG A=40 B=44 C=41
+L495: r42 = 'pcall'  -- [495] LOADK2 A=42 B=127 C=0
+L496: r43 = 'Vector3'  -- [496] LOADK2 A=43 B=194 C=0
+L497: -- OP_110 A=43 B=43 C=238 D=43 E=0 F=0 G=0  -- [497] OP_110 A=43 B=43 C=238
+L498: r44 = 2  -- [498] LOADK A=44 B=138 C=0
+L499: r45 = 3  -- [499] LOADK A=45 B=183 C=0
+L500: r46 = -4  -- [500] LOADK A=46 B=123 C=0
+L501: -- call vararg: r42(r43..r46) -> up to R43  -- [501] CALL_VARARG A=42 B=46 C=43
+L502: r44 = 'pcall'  -- [502] LOADK2 A=44 B=127 C=0
+L503: r45 = 'Vector3'  -- [503] LOADK2 A=45 B=194 C=0
+L504: -- OP_110 A=45 B=45 C=238 D=45 E=0 F=0 G=0  -- [504] OP_110 A=45 B=45 C=238
+L505: r46 = -2  -- [505] LOADK A=46 B=88 C=0
+L506: r47 = 5  -- [506] LOADK A=47 B=77 C=0
+L507: r48 = -9  -- [507] LOADK A=48 B=45 C=0
+L508: -- call vararg: r44(r45..r48) -> up to R45  -- [508] CALL_VARARG A=44 B=48 C=45
+L509: r46 = 'pcall'  -- [509] LOADK2 A=46 B=127 C=0
+L510: r47 = 'Vector3'  -- [510] LOADK2 A=47 B=194 C=0
+L511: -- OP_110 A=47 B=47 C=238 D=47 E=0 F=0 G=0  -- [511] OP_110 A=47 B=47 C=238
+L512: r48 = 6  -- [512] LOADK A=48 B=72 C=0
+L513: r49 = -1  -- [513] LOADK A=49 B=203 C=0
+L514: r50 = 4  -- [514] LOADK A=50 B=52 C=0
+L515: -- call vararg: r46(r47..r50) -> up to R47  -- [515] CALL_VARARG A=46 B=50 C=47
+L516: -- OP_162 A=30 B=533 C=0 D=533 E=0 F=0 G=0  -- [516] OP_162 A=30 B=533 C=0
+L517: goto L533  -- [517] JMP A=0 B=533 C=0
+L518: -- OP_162 A=32 B=533 C=0 D=533 E=0 F=0 G=0  -- [518] OP_162 A=32 B=533 C=0
+L519: goto L533  -- [519] JMP A=0 B=533 C=0
+L520: -- OP_162 A=34 B=533 C=0 D=533 E=0 F=0 G=0  -- [520] OP_162 A=34 B=533 C=0
+L521: goto L533  -- [521] JMP A=0 B=533 C=0
+L522: -- OP_162 A=36 B=533 C=0 D=533 E=0 F=0 G=0  -- [522] OP_162 A=36 B=533 C=0
+L523: goto L533  -- [523] JMP A=0 B=533 C=0
+L524: -- OP_162 A=38 B=533 C=0 D=533 E=0 F=0 G=0  -- [524] OP_162 A=38 B=533 C=0
+L525: goto L533  -- [525] JMP A=0 B=533 C=0
+L526: -- OP_162 A=40 B=533 C=0 D=533 E=0 F=0 G=0  -- [526] OP_162 A=40 B=533 C=0
+L527: goto L533  -- [527] JMP A=0 B=533 C=0
+L528: -- OP_162 A=42 B=533 C=0 D=533 E=0 F=0 G=0  -- [528] OP_162 A=42 B=533 C=0
+L529: goto L533  -- [529] JMP A=0 B=533 C=0
+L530: -- OP_162 A=44 B=533 C=0 D=533 E=0 F=0 G=0  -- [530] OP_162 A=44 B=533 C=0
+L531: goto L533  -- [531] JMP A=0 B=533 C=0
+L532: -- OP_80 A=46 B=536 C=1 D=536 E=0 F=0 G=0  -- [532] OP_80 A=46 B=536 C=1
+L533: goto L536  -- [533] JMP A=0 B=536 C=0
+L534: r26 = 1  -- [534] LOADK A=26 B=51 C=0
+L535: r29 = 0  -- [535] LOADK A=29 B=165 C=0
+L536: goto L609  -- [536] JMP A=0 B=609 C=0
+L537: r48 = 'pcall'  -- [537] LOADK2 A=48 B=127 C=0
+L538: -- OP_110 A=49 B=33 C=66 D=33 E=0 F=0 G=0  -- [538] OP_110 A=49 B=33 C=66
+L539: r50 = r33  -- [539] MOVE A=50 B=33 C=0
+L540: r51 = r35  -- [540] MOVE A=51 B=35 C=0
+L541: -- call vararg: r48(r49..r51) -> up to R49  -- [541] CALL_VARARG A=48 B=51 C=49
+L542: r50 = 'pcall'  -- [542] LOADK2 A=50 B=127 C=0
+L543: -- OP_110 A=51 B=33 C=41 D=33 E=0 F=0 G=0  -- [543] OP_110 A=51 B=33 C=41
+L544: r52 = r33  -- [544] MOVE A=52 B=33 C=0
+L545: r53 = r37  -- [545] MOVE A=53 B=37 C=0
+L546: -- call vararg: r50(r51..r53) -> up to R51  -- [546] CALL_VARARG A=50 B=53 C=51
+L547: r52 = 'pcall'  -- [547] LOADK2 A=52 B=127 C=0
+L548: -- OP_110 A=53 B=41 C=8 D=41 E=0 F=0 G=0  -- [548] OP_110 A=53 B=41 C=8
+L549: r54 = r41  -- [549] MOVE A=54 B=41 C=0
+L550: r55 = r43  -- [550] MOVE A=55 B=43 C=0
+L551: -- call vararg: r52(r53..r55) -> up to R53  -- [551] CALL_VARARG A=52 B=55 C=53
+L552: r54 = 'pcall'  -- [552] LOADK2 A=54 B=127 C=0
+L553: r55 = 'Ray'  -- [553] LOADK2 A=55 B=114 C=0
+L554: -- OP_110 A=55 B=55 C=238 D=55 E=0 F=0 G=0  -- [554] OP_110 A=55 B=55 C=238
+L555: r56 = r45  -- [555] MOVE A=56 B=45 C=0
+L556: r57 = r47  -- [556] MOVE A=57 B=47 C=0
+L557: -- call vararg: r54(r55..r57) -> up to R55  -- [557] CALL_VARARG A=54 B=57 C=55
+L558: -- OP_162 A=48 B=607 C=0 D=607 E=0 F=0 G=0  -- [558] OP_162 A=48 B=607 C=0
+L559: goto L607  -- [559] JMP A=0 B=607 C=0
+L560: -- OP_162 A=50 B=607 C=0 D=607 E=0 F=0 G=0  -- [560] OP_162 A=50 B=607 C=0
+L561: goto L607  -- [561] JMP A=0 B=607 C=0
+L562: -- OP_162 A=52 B=607 C=0 D=607 E=0 F=0 G=0  -- [562] OP_162 A=52 B=607 C=0
+L563: goto L607  -- [563] JMP A=0 B=607 C=0
+L564: -- OP_162 A=54 B=607 C=0 D=607 E=0 F=0 G=0  -- [564] OP_162 A=54 B=607 C=0
+L565: goto L607  -- [565] JMP A=0 B=607 C=0
+L566: -- OP_110 A=56 B=31 C=73 D=31 E=0 F=0 G=0  -- [566] OP_110 A=56 B=31 C=73
+L567: -- OP_76 A=0 B=56 C=205 D=56 E=0 F=0 G=0  -- [567] OP_76 A=0 B=56 C=205
+L568: goto L607  -- [568] JMP A=0 B=607 C=0
+L569: -- OP_110 A=56 B=31 C=231 D=31 E=0 F=0 G=0  -- [569] OP_110 A=56 B=31 C=231
+L570: -- OP_76 A=0 B=56 C=93 D=56 E=0 F=0 G=0  -- [570] OP_76 A=0 B=56 C=93
+L571: goto L607  -- [571] JMP A=0 B=607 C=0
+L572: -- OP_110 A=56 B=49 C=116 D=49 E=0 F=0 G=0  -- [572] OP_110 A=56 B=49 C=116
+L573: -- OP_76 A=0 B=56 C=34 D=56 E=0 F=0 G=0  -- [573] OP_76 A=0 B=56 C=34
+L574: goto L607  -- [574] JMP A=0 B=607 C=0
+L575: -- OP_110 A=56 B=49 C=105 D=49 E=0 F=0 G=0  -- [575] OP_110 A=56 B=49 C=105
+L576: -- OP_76 A=0 B=56 C=161 D=56 E=0 F=0 G=0  -- [576] OP_76 A=0 B=56 C=161
+L577: goto L607  -- [577] JMP A=0 B=607 C=0
+L578: -- OP_110 A=56 B=49 C=148 D=49 E=0 F=0 G=0  -- [578] OP_110 A=56 B=49 C=148
+L579: -- OP_76 A=0 B=56 C=56 D=56 E=0 F=0 G=0  -- [579] OP_76 A=0 B=56 C=56
+L580: goto L607  -- [580] JMP A=0 B=607 C=0
+L581: -- OP_76 A=0 B=51 C=20 D=51 E=0 F=0 G=0  -- [581] OP_76 A=0 B=51 C=20
+L582: goto L607  -- [582] JMP A=0 B=607 C=0
+L583: -- OP_110 A=56 B=39 C=73 D=39 E=0 F=0 G=0  -- [583] OP_110 A=56 B=39 C=73
+L584: -- OP_110 A=56 B=56 C=116 D=56 E=0 F=0 G=0  -- [584] OP_110 A=56 B=56 C=116
+L585: -- OP_76 A=0 B=56 C=96 D=56 E=0 F=0 G=0  -- [585] OP_76 A=0 B=56 C=96
+L586: goto L607  -- [586] JMP A=0 B=607 C=0
+L587: -- OP_110 A=56 B=39 C=231 D=39 E=0 F=0 G=0  -- [587] OP_110 A=56 B=39 C=231
+L588: -- OP_110 A=56 B=56 C=105 D=56 E=0 F=0 G=0  -- [588] OP_110 A=56 B=56 C=105
+L589: -- OP_76 A=0 B=56 C=53 D=56 E=0 F=0 G=0  -- [589] OP_76 A=0 B=56 C=53
+L590: goto L607  -- [590] JMP A=0 B=607 C=0
+L591: -- OP_110 A=56 B=53 C=116 D=53 E=0 F=0 G=0  -- [591] OP_110 A=56 B=53 C=116
+L592: -- OP_76 A=0 B=56 C=166 D=56 E=0 F=0 G=0  -- [592] OP_76 A=0 B=56 C=166
+L593: goto L607  -- [593] JMP A=0 B=607 C=0
+L594: -- OP_110 A=56 B=53 C=105 D=53 E=0 F=0 G=0  -- [594] OP_110 A=56 B=53 C=105
+L595: -- OP_76 A=0 B=56 C=123 D=56 E=0 F=0 G=0  -- [595] OP_76 A=0 B=56 C=123
+L596: goto L607  -- [596] JMP A=0 B=607 C=0
+L597: -- OP_110 A=56 B=53 C=148 D=53 E=0 F=0 G=0  -- [597] OP_110 A=56 B=53 C=148
+L598: -- OP_76 A=0 B=56 C=166 D=56 E=0 F=0 G=0  -- [598] OP_76 A=0 B=56 C=166
+L599: goto L607  -- [599] JMP A=0 B=607 C=0
+L600: -- OP_110 A=56 B=55 C=120 D=55 E=0 F=0 G=0  -- [600] OP_110 A=56 B=55 C=120
+L601: -- OP_110 A=56 B=56 C=116 D=56 E=0 F=0 G=0  -- [601] OP_110 A=56 B=56 C=116
+L602: -- OP_76 A=0 B=56 C=88 D=56 E=0 F=0 G=0  -- [602] OP_76 A=0 B=56 C=88
+L603: goto L607  -- [603] JMP A=0 B=607 C=0
+L604: -- OP_110 A=56 B=55 C=115 D=55 E=0 F=0 G=0  -- [604] OP_110 A=56 B=55 C=115
+L605: -- OP_110 A=56 B=56 C=148 D=56 E=0 F=0 G=0  -- [605] OP_110 A=56 B=56 C=148
+L606: -- OP_135 A=1 B=56 C=52 D=56 E=0 F=0 G=0  -- [606] OP_135 A=1 B=56 C=52
+L607: goto L609  -- [607] JMP A=0 B=609 C=0
+L608: r26 = 1  -- [608] LOADK A=26 B=51 C=0
+L609: r29 = 0  -- [609] LOADK A=29 B=165 C=0
+L610: r30 = 'string'  -- [610] LOADK2 A=30 B=163 C=0
+L611: -- OP_110 A=30 B=30 C=228 D=30 E=0 F=0 G=0  -- [611] OP_110 A=30 B=30 C=228
+L612: r31 = r20  -- [612] MOVE A=31 B=20 C=0
+L613: r32 = 8  -- [613] LOADK A=32 B=65 C=0
+L614: -- OP_40 A=30 B=32 C=2 D=32 E=0 F=0 G=0  -- [614] OP_40 A=30 B=32 C=2
+L615: -- OP_27 A=31 B=29 C=152 D=29 E=0 F=0 G=0  -- [615] OP_27 A=31 B=29 C=152
+L616: r32 = r17 + r18  -- (or GETTABLE pair)  -- [616] ADD_or_GETTABLE A=32 B=17 C=18
+L617: -- OP_27 A=32 B=32 C=173 D=32 E=0 F=0 G=0  -- [617] OP_27 A=32 B=32 C=173
+L618: r31 = r31 + r32  -- (or GETTABLE pair)  -- [618] ADD_or_GETTABLE A=31 B=31 C=32
+L619: -- OP_27 A=32 B=30 C=193 D=30 E=0 F=0 G=0  -- [619] OP_27 A=32 B=30 C=193
+L620: r31 = r31 + r32  -- (or GETTABLE pair)  -- [620] ADD_or_GETTABLE A=31 B=31 C=32
+L621: -- OP_27 A=32 B=21 C=212 D=21 E=0 F=0 G=0  -- [621] OP_27 A=32 B=21 C=212
+L622: -- OP_27 A=33 B=31 C=50 D=31 E=0 F=0 G=0  -- [622] OP_27 A=33 B=31 C=50
+L623: r32 = r32 + r33  -- (or GETTABLE pair)  -- [623] ADD_or_GETTABLE A=32 B=32 C=33
+L624: r32 = r32 + 820074  -- [624] ADD_RK A=32 B=32 C=2
+L625: -- OP_36 A=21 B=32 C=16 D=32 E=0 F=0 G=0  -- [625] OP_36 A=21 B=32 C=16
+L626: -- OP_27 A=32 B=22 C=151 D=22 E=0 F=0 G=0  -- [626] OP_27 A=32 B=22 C=151
+L627: -- OP_27 A=33 B=31 C=32 D=31 E=0 F=0 G=0  -- [627] OP_27 A=33 B=31 C=32
+L628: r32 = r32 + r33  -- (or GETTABLE pair)  -- [628] ADD_or_GETTABLE A=32 B=32 C=33
+L629: r32 = r32 + 137346  -- [629] ADD_RK A=32 B=32 C=159
+L630: -- OP_36 A=22 B=32 C=16 D=32 E=0 F=0 G=0  -- [630] OP_36 A=22 B=32 C=16
+L631: -- OP_27 A=32 B=23 C=75 D=23 E=0 F=0 G=0  -- [631] OP_27 A=32 B=23 C=75
+L632: -- OP_27 A=33 B=31 C=24 D=31 E=0 F=0 G=0  -- [632] OP_27 A=33 B=31 C=24
+L633: r32 = r32 + r33  -- (or GETTABLE pair)  -- [633] ADD_or_GETTABLE A=32 B=32 C=33
+L634: r32 = r32 + 710998  -- [634] ADD_RK A=32 B=32 C=62
+L635: -- OP_36 A=23 B=32 C=16 D=32 E=0 F=0 G=0  -- [635] OP_36 A=23 B=32 C=16
+L636: -- OP_27 A=32 B=24 C=58 D=24 E=0 F=0 G=0  -- [636] OP_27 A=32 B=24 C=58
+L637: -- OP_27 A=33 B=31 C=31 D=31 E=0 F=0 G=0  -- [637] OP_27 A=33 B=31 C=31
+L638: r32 = r32 + r33  -- (or GETTABLE pair)  -- [638] ADD_or_GETTABLE A=32 B=32 C=33
+L639: r32 = r32 + 494156  -- [639] ADD_RK A=32 B=32 C=133
+L640: -- OP_36 A=24 B=32 C=16 D=32 E=0 F=0 G=0  -- [640] OP_36 A=24 B=32 C=16
+L641: -- OP_27 A=32 B=25 C=92 D=25 E=0 F=0 G=0  -- [641] OP_27 A=32 B=25 C=92
+L642: -- OP_27 A=33 B=31 C=207 D=31 E=0 F=0 G=0  -- [642] OP_27 A=33 B=31 C=207
+L643: r32 = r32 + r33  -- (or GETTABLE pair)  -- [643] ADD_or_GETTABLE A=32 B=32 C=33
+L644: r32 = r32 + 115340  -- [644] ADD_RK A=32 B=32 C=107
+L645: -- OP_36 A=25 B=32 C=16 D=32 E=0 F=0 G=0  -- [645] OP_36 A=25 B=32 C=16
+L646: -- OP_76 A=0 B=26 C=165 D=26 E=0 F=0 G=0  -- [646] OP_76 A=0 B=26 C=165
+L647: goto L655  -- [647] JMP A=0 B=655 C=0
+L648: -- OP_76 A=0 B=21 C=226 D=21 E=0 F=0 G=0  -- [648] OP_76 A=0 B=21 C=226
+L649: goto L655  -- [649] JMP A=0 B=655 C=0
+L650: -- OP_76 A=0 B=22 C=227 D=22 E=0 F=0 G=0  -- [650] OP_76 A=0 B=22 C=227
+L651: goto L655  -- [651] JMP A=0 B=655 C=0
+L652: -- OP_76 A=0 B=24 C=30 D=24 E=0 F=0 G=0  -- [652] OP_76 A=0 B=24 C=30
+L653: goto L655  -- [653] JMP A=0 B=655 C=0
+L654: -- OP_135 A=1 B=25 C=179 D=25 E=0 F=0 G=0  -- [654] OP_135 A=1 B=25 C=179
+L655: goto L677  -- [655] JMP A=0 B=677 C=0
+L656: -- OP_145 A=27 B=1 C=0 D=1 E=0 F=0 G=0  -- [656] OP_145 A=27 B=1 C=0
+L657: -- OP_145 A=28 B=1 C=0 D=1 E=0 F=0 G=0  -- [657] OP_145 A=28 B=1 C=0
+L658: r29 = 1  -- [658] LOADK A=29 B=51 C=0
+L659: -- packargs/move-range A=28 B=1  -- [659] PACKARGS A=28 B=1 C=1
+L660: -- packargs/move-range A=27 B=1  -- [660] PACKARGS A=27 B=1 C=1
+L661: r28 = 1  -- [661] LOADK A=28 B=51 C=0
+L662: r29 = 37  -- [662] LOADK A=29 B=178 C=0
+L663: r30 = 1  -- [663] LOADK A=30 B=51 C=0
+L664: r28 = (r28 or 0) - ((r30) or 0); goto L676  -- forprep?  -- [664] FORPREP_SUB A=28 B=676 C=0
+L665: r32 = 1  -- [665] LOADK A=32 B=51 C=0
+L666: r33 = 9000000000  -- [666] LOADK A=33 B=209 C=0
+L667: r34 = 1  -- [667] LOADK A=34 B=51 C=0
+L668: r32 = (r32 or 0) - ((r34) or 0); goto L675  -- forprep?  -- [668] FORPREP_SUB A=32 B=675 C=0
+L669: -- OP_81 A=36 B=27 C=0 D=27 E=0 F=0 G=0  -- [669] OP_81 A=36 B=27 C=0
+L670: r36 = r36 + 1  -- [670] ADD_RK A=36 B=36 C=51
+L671: -- OP_145 A=37 B=2 C=0 D=2 E=0 F=0 G=0  -- [671] OP_145 A=37 B=2 C=0
+L672: r38 = r27  -- [672] MOVE A=38 B=27 C=0
+L673: r39 = r27  -- [673] MOVE A=39 B=27 C=0
+L674: -- packargs/move-range A=37 B=2  -- [674] PACKARGS A=37 B=2 C=1
+L675: r27[r36] = r37  -- [675] SETTABLE_RRR A=27 B=36 C=37
+L676: -- OP_92 A=32 B=668 C=0 D=668 E=0 F=0 G=0  -- [676] OP_92 A=32 B=668 C=0
+L677: -- OP_92 A=28 B=664 C=0 D=664 E=0 F=0 G=0  -- [677] OP_92 A=28 B=664 C=0
+L678: r27 = r15  -- [678] MOVE A=27 B=15 C=0
+L679: r28 = 'bit32'  -- [679] LOADK2 A=28 B=145 C=0
+L680: -- OP_80 A=28 B=685 C=1 D=685 E=0 F=0 G=0  -- [680] OP_80 A=28 B=685 C=1
+L681: goto L685  -- [681] JMP A=0 B=685 C=0
+L682: r28 = 'bit'  -- [682] LOADK2 A=28 B=33 C=0
+L683: -- OP_80 A=28 B=685 C=1 D=685 E=0 F=0 G=0  -- [683] OP_80 A=28 B=685 C=1
+L684: goto L685  -- [684] JMP A=0 B=685 C=0
+L685: -- OP_184 A=28 B=0 C=0 D=0 E=0 F=0 G=0  -- [685] OP_184 A=28 B=0 C=0
+L686: r29 = 'ipairs'  -- [686] LOADK2 A=29 B=185 C=0
+L687: r30 = 'math'  -- [687] LOADK2 A=30 B=175 C=0
+L688: r31 = 'rawget'  -- [688] LOADK2 A=31 B=57 C=0
+L689: r32 = 'setmetatable'  -- [689] LOADK2 A=32 B=38 C=0
+L690: r33 = 'string'  -- [690] LOADK2 A=33 B=163 C=0
+L691: r34 = 'table'  -- [691] LOADK2 A=34 B=144 C=0
+L692: r35 = 'type'  -- [692] LOADK2 A=35 B=78 C=0
+L693: -- OP_40 A=27 B=35 C=2 D=35 E=0 F=0 G=0  -- [693] OP_40 A=27 B=35 C=2
+L694: -- OP_96 A=14 B=12 C=27 D=12 E=0 F=0 G=0  -- [694] OP_96 A=14 B=12 C=27
+L695: -- OP_110 A=28 B=12 C=19 D=12 E=0 F=0 G=0  -- [695] OP_110 A=28 B=12 C=19
+L696: r29 = 'type'  -- [696] LOADK2 A=29 B=78 C=0
+L697: r30 = r28  -- [697] MOVE A=30 B=28 C=0
+L698: -- OP_104 A=29 B=2 C=2 D=2 E=0 F=0 G=0  -- [698] OP_104 A=29 B=2 C=2
+L699: -- OP_76 A=0 B=29 C=163 D=29 E=0 F=0 G=0  -- [699] OP_76 A=0 B=29 C=163
+L700: goto L703  -- [700] JMP A=0 B=703 C=0
+L701: -- OP_81 A=29 B=28 C=0 D=28 E=0 F=0 G=0  -- [701] OP_81 A=29 B=28 C=0
+L702: -- OP_8 A=29 B=726 C=94 D=726 E=0 F=0 G=0  -- [702] OP_8 A=29 B=726 C=94
+L703: goto L726  -- [703] JMP A=0 B=726 C=0
+L704: -- OP_145 A=29 B=1 C=0 D=1 E=0 F=0 G=0  -- [704] OP_145 A=29 B=1 C=0
+L705: -- OP_145 A=30 B=1 C=0 D=1 E=0 F=0 G=0  -- [705] OP_145 A=30 B=1 C=0
+L706: r31 = 1  -- [706] LOADK A=31 B=51 C=0
+L707: -- packargs/move-range A=30 B=1  -- [707] PACKARGS A=30 B=1 C=1
+L708: -- packargs/move-range A=29 B=1  -- [708] PACKARGS A=29 B=1 C=1
+L709: r30 = 1  -- [709] LOADK A=30 B=51 C=0
+L710: r31 = 37  -- [710] LOADK A=31 B=178 C=0
+L711: r32 = 1  -- [711] LOADK A=32 B=51 C=0
+L712: r30 = (r30 or 0) - ((r32) or 0); goto L724  -- forprep?  -- [712] FORPREP_SUB A=30 B=724 C=0
+L713: r34 = 1  -- [713] LOADK A=34 B=51 C=0
+L714: r35 = 9000000000  -- [714] LOADK A=35 B=209 C=0
+L715: r36 = 1  -- [715] LOADK A=36 B=51 C=0
+L716: r34 = (r34 or 0) - ((r36) or 0); goto L723  -- forprep?  -- [716] FORPREP_SUB A=34 B=723 C=0
+L717: -- OP_81 A=38 B=29 C=0 D=29 E=0 F=0 G=0  -- [717] OP_81 A=38 B=29 C=0
+L718: r38 = r38 + 1  -- [718] ADD_RK A=38 B=38 C=51
+L719: -- OP_145 A=39 B=2 C=0 D=2 E=0 F=0 G=0  -- [719] OP_145 A=39 B=2 C=0
+L720: r40 = r29  -- [720] MOVE A=40 B=29 C=0
+L721: r41 = r29  -- [721] MOVE A=41 B=29 C=0
+L722: -- packargs/move-range A=39 B=2  -- [722] PACKARGS A=39 B=2 C=1
+L723: r29[r38] = r39  -- [723] SETTABLE_RRR A=29 B=38 C=39
+L724: -- OP_92 A=34 B=716 C=0 D=716 E=0 F=0 G=0  -- [724] OP_92 A=34 B=716 C=0
+L725: -- OP_92 A=30 B=712 C=0 D=712 E=0 F=0 G=0  -- [725] OP_92 A=30 B=712 C=0
+L726: goto L915  -- [726] JMP A=0 B=915 C=0
+L727: -- OP_81 A=29 B=28 C=0 D=28 E=0 F=0 G=0  -- [727] OP_81 A=29 B=28 C=0
+L728: r30 = {}  -- [728] NEWTABLE A=30 B=0 C=0
+L729: r31 = r23 + 601499  -- [729] ADD_RK A=31 B=23 C=214
+L730: -- OP_36 A=31 B=31 C=16 D=31 E=0 F=0 G=0  -- [730] OP_36 A=31 B=31 C=16
+L731: -- OP_76 A=0 B=31 C=165 D=31 E=0 F=0 G=0  -- [731] OP_76 A=0 B=31 C=165
+L732: goto L733  -- [732] JMP A=0 B=733 C=0
+L733: r31 = 1  -- [733] LOADK A=31 B=51 C=0
+L734: r32 = 0  -- [734] LOADK A=32 B=165 C=0
+L735: r33 = 1  -- [735] LOADK A=33 B=51 C=0
+L736: r34 = r29  -- [736] MOVE A=34 B=29 C=0
+L737: r35 = 1  -- [737] LOADK A=35 B=51 C=0
+L738: r33 = (r33 or 0) - ((r35) or 0); goto L751  -- forprep?  -- [738] FORPREP_SUB A=33 B=751 C=0
+L739: -- OP_27 A=37 B=31 C=126 D=31 E=0 F=0 G=0  -- [739] OP_27 A=37 B=31 C=126
+L740: -- OP_20 A=31 B=37 C=225 D=37 E=0 F=0 G=0  -- [740] OP_20 A=31 B=37 C=225
+L741: r37 = 'string'  -- [741] LOADK2 A=37 B=163 C=0
+L742: -- OP_110 A=37 B=37 C=228 D=37 E=0 F=0 G=0  -- [742] OP_110 A=37 B=37 C=228
+L743: r38 = r28  -- [743] MOVE A=38 B=28 C=0
+L744: r39 = r36  -- [744] MOVE A=39 B=36 C=0
+L745: -- OP_40 A=37 B=39 C=2 D=39 E=0 F=0 G=0  -- [745] OP_40 A=37 B=39 C=2
+L746: r38 = r31 + r32  -- (or GETTABLE pair)  -- [746] ADD_or_GETTABLE A=38 B=31 C=32
+L747: -- OP_20 A=38 B=38 C=70 D=38 E=0 F=0 G=0  -- [747] OP_20 A=38 B=38 C=70
+L748: -- OP_181 A=38 B=37 C=38 D=37 E=0 F=0 G=0  -- [748] OP_181 A=38 B=37 C=38
+L749: -- OP_20 A=38 B=38 C=70 D=38 E=0 F=0 G=0  -- [749] OP_20 A=38 B=38 C=70
+L750: r30[r36] = r38  -- [750] SETTABLE_RRR A=30 B=36 C=38
+L751: r32 = r37  -- [751] MOVE A=32 B=37 C=0
+L752: -- OP_92 A=33 B=738 C=0 D=738 E=0 F=0 G=0  -- [752] OP_92 A=33 B=738 C=0
+L753: -- OP_110 A=33 B=30 C=51 D=30 E=0 F=0 G=0  -- [753] OP_110 A=33 B=30 C=51
+L754: -- OP_110 A=34 B=30 C=138 D=30 E=0 F=0 G=0  -- [754] OP_110 A=34 B=30 C=138
+L755: -- OP_27 A=34 B=34 C=70 D=34 E=0 F=0 G=0  -- [755] OP_27 A=34 B=34 C=70
+L756: r33 = r33 + r34  -- (or GETTABLE pair)  -- [756] ADD_or_GETTABLE A=33 B=33 C=34
+L757: -- OP_110 A=34 B=30 C=183 D=30 E=0 F=0 G=0  -- [757] OP_110 A=34 B=30 C=183
+L758: -- OP_27 A=34 B=34 C=3 D=34 E=0 F=0 G=0  -- [758] OP_27 A=34 B=34 C=3
+L759: r33 = r33 + r34  -- (or GETTABLE pair)  -- [759] ADD_or_GETTABLE A=33 B=33 C=34
+L760: -- OP_110 A=34 B=30 C=52 D=30 E=0 F=0 G=0  -- [760] OP_110 A=34 B=30 C=52
+L761: -- OP_27 A=34 B=34 C=106 D=34 E=0 F=0 G=0  -- [761] OP_27 A=34 B=34 C=106
+L762: r33 = r33 + r34  -- (or GETTABLE pair)  -- [762] ADD_or_GETTABLE A=33 B=33 C=34
+L763: -- OP_110 A=34 B=30 C=77 D=30 E=0 F=0 G=0  -- [763] OP_110 A=34 B=30 C=77
+L764: -- OP_110 A=35 B=30 C=72 D=30 E=0 F=0 G=0  -- [764] OP_110 A=35 B=30 C=72
+L765: -- OP_27 A=35 B=35 C=70 D=35 E=0 F=0 G=0  -- [765] OP_27 A=35 B=35 C=70
+L766: r34 = r34 + r35  -- (or GETTABLE pair)  -- [766] ADD_or_GETTABLE A=34 B=34 C=35
+L767: -- OP_110 A=35 B=30 C=166 D=30 E=0 F=0 G=0  -- [767] OP_110 A=35 B=30 C=166
+L768: -- OP_27 A=35 B=35 C=3 D=35 E=0 F=0 G=0  -- [768] OP_27 A=35 B=35 C=3
+L769: r34 = r34 + r35  -- (or GETTABLE pair)  -- [769] ADD_or_GETTABLE A=34 B=34 C=35
+L770: -- OP_110 A=35 B=30 C=65 D=30 E=0 F=0 G=0  -- [770] OP_110 A=35 B=30 C=65
+L771: -- OP_27 A=35 B=35 C=106 D=35 E=0 F=0 G=0  -- [771] OP_27 A=35 B=35 C=106
+L772: r34 = r34 + r35  -- (or GETTABLE pair)  -- [772] ADD_or_GETTABLE A=34 B=34 C=35
+L773: -- OP_27 A=35 B=33 C=11 D=33 E=0 F=0 G=0  -- [773] OP_27 A=35 B=33 C=11
+L774: r35 = 12 + r35  -- [774] ADD_KR A=35 B=94 C=35
+L775: -- OP_76 A=0 B=34 C=215 D=34 E=0 F=0 G=0  -- [775] OP_76 A=0 B=34 C=215
+L776: goto L779  -- [776] JMP A=0 B=779 C=0
+L777: if r29 == r35 then goto L779 end -- skip next  -- [777] JEQ_SKIP A=0 B=29 C=35
+L778: goto L779  -- [778] JMP A=0 B=779 C=0
+L779: -- OP_170 A=36 B=0 C=0 D=0 E=0 F=0 G=0  -- [779] OP_170 A=36 B=0 C=0
+L780: -- OP_184 A=36 B=1 C=0 D=1 E=0 F=0 G=0  -- [780] OP_184 A=36 B=1 C=0
+L781: -- OP_80 A=36 B=816 C=1 D=816 E=0 F=0 G=0  -- [781] OP_80 A=36 B=816 C=1
+L782: goto L816  -- [782] JMP A=0 B=816 C=0
+L783: r37 = 1  -- [783] LOADK A=37 B=51 C=0
+L784: r38 = 1  -- [784] LOADK A=38 B=51 C=0
+L785: -- OP_27 A=39 B=33 C=11 D=33 E=0 F=0 G=0  -- [785] OP_27 A=39 B=33 C=11
+L786: r39 = 8 + r39  -- [786] ADD_KR A=39 B=65 C=39
+L787: r40 = 1  -- [787] LOADK A=40 B=51 C=0
+L788: r41 = r39  -- [788] MOVE A=41 B=39 C=0
+L789: r42 = 1  -- [789] LOADK A=42 B=51 C=0
+L790: r40 = (r40 or 0) - ((r42) or 0); goto L798  -- forprep?  -- [790] FORPREP_SUB A=40 B=798 C=0
+L791: -- OP_106 A=44 B=30 C=43 D=30 E=0 F=0 G=0  -- [791] OP_106 A=44 B=30 C=43
+L792: -- OP_45 A=44 B=44 C=37 D=44 E=0 F=0 G=0  -- [792] OP_45 A=44 B=44 C=37
+L793: r44 = r38 + r44  -- (or GETTABLE pair)  -- [793] ADD_or_GETTABLE A=44 B=38 C=44
+L794: -- OP_20 A=38 B=44 C=225 D=44 E=0 F=0 G=0  -- [794] OP_20 A=38 B=44 C=225
+L795: r37 = r37 + 1  -- [795] ADD_RK A=37 B=37 C=51
+L796: -- OP_11 A=109 B=798 C=37 D=798 E=0 F=0 G=0  -- [796] OP_11 A=109 B=798 C=37
+L797: goto L798  -- [797] JMP A=0 B=798 C=0
+L798: r37 = 1  -- [798] LOADK A=37 B=51 C=0
+L799: -- OP_92 A=40 B=790 C=0 D=790 E=0 F=0 G=0  -- [799] OP_92 A=40 B=790 C=0
+L800: r40 = r39 + 1  -- [800] ADD_RK A=40 B=39 C=51
+L801: -- OP_106 A=40 B=30 C=40 D=30 E=0 F=0 G=0  -- [801] OP_106 A=40 B=30 C=40
+L802: r41 = r39 + 2  -- [802] ADD_RK A=41 B=39 C=138
+L803: -- OP_106 A=41 B=30 C=41 D=30 E=0 F=0 G=0  -- [803] OP_106 A=41 B=30 C=41
+L804: -- OP_27 A=41 B=41 C=70 D=41 E=0 F=0 G=0  -- [804] OP_27 A=41 B=41 C=70
+L805: r40 = r40 + r41  -- (or GETTABLE pair)  -- [805] ADD_or_GETTABLE A=40 B=40 C=41
+L806: r41 = r39 + 3  -- [806] ADD_RK A=41 B=39 C=183
+L807: -- OP_106 A=41 B=30 C=41 D=30 E=0 F=0 G=0  -- [807] OP_106 A=41 B=30 C=41
+L808: -- OP_27 A=41 B=41 C=3 D=41 E=0 F=0 G=0  -- [808] OP_27 A=41 B=41 C=3
+L809: r40 = r40 + r41  -- (or GETTABLE pair)  -- [809] ADD_or_GETTABLE A=40 B=40 C=41
+L810: r41 = r39 + 4  -- [810] ADD_RK A=41 B=39 C=52
+L811: -- OP_106 A=41 B=30 C=41 D=30 E=0 F=0 G=0  -- [811] OP_106 A=41 B=30 C=41
+L812: -- OP_27 A=41 B=41 C=106 D=41 E=0 F=0 G=0  -- [812] OP_27 A=41 B=41 C=106
+L813: r40 = r40 + r41  -- (or GETTABLE pair)  -- [813] ADD_or_GETTABLE A=40 B=40 C=41
+L814: if r38 ~= r40 then goto L816 end -- skip next  -- [814] JNE_SKIP A=1 B=38 C=40
+L815: goto L816  -- [815] JMP A=0 B=816 C=0
+L816: -- OP_184 A=36 B=1 C=0 D=1 E=0 F=0 G=0  -- [816] OP_184 A=36 B=1 C=0
+L817: -- OP_162 A=36 B=841 C=0 D=841 E=0 F=0 G=0  -- [817] OP_162 A=36 B=841 C=0
+L818: goto L841  -- [818] JMP A=0 B=841 C=0
+L819: -- OP_145 A=37 B=1 C=0 D=1 E=0 F=0 G=0  -- [819] OP_145 A=37 B=1 C=0
+L820: -- OP_145 A=38 B=1 C=0 D=1 E=0 F=0 G=0  -- [820] OP_145 A=38 B=1 C=0
+L821: r39 = 1  -- [821] LOADK A=39 B=51 C=0
+L822: -- packargs/move-range A=38 B=1  -- [822] PACKARGS A=38 B=1 C=1
+L823: -- packargs/move-range A=37 B=1  -- [823] PACKARGS A=37 B=1 C=1
+L824: r38 = 1  -- [824] LOADK A=38 B=51 C=0
+L825: r39 = 37  -- [825] LOADK A=39 B=178 C=0
+L826: r40 = 1  -- [826] LOADK A=40 B=51 C=0
+L827: r38 = (r38 or 0) - ((r40) or 0); goto L839  -- forprep?  -- [827] FORPREP_SUB A=38 B=839 C=0
+L828: r42 = 1  -- [828] LOADK A=42 B=51 C=0
+L829: r43 = 9000000000  -- [829] LOADK A=43 B=209 C=0
+L830: r44 = 1  -- [830] LOADK A=44 B=51 C=0
+L831: r42 = (r42 or 0) - ((r44) or 0); goto L838  -- forprep?  -- [831] FORPREP_SUB A=42 B=838 C=0
+L832: -- OP_81 A=46 B=37 C=0 D=37 E=0 F=0 G=0  -- [832] OP_81 A=46 B=37 C=0
+L833: r46 = r46 + 1  -- [833] ADD_RK A=46 B=46 C=51
+L834: -- OP_145 A=47 B=2 C=0 D=2 E=0 F=0 G=0  -- [834] OP_145 A=47 B=2 C=0
+L835: r48 = r37  -- [835] MOVE A=48 B=37 C=0
+L836: r49 = r37  -- [836] MOVE A=49 B=37 C=0
+L837: -- packargs/move-range A=47 B=2  -- [837] PACKARGS A=47 B=2 C=1
+L838: r37[r46] = r47  -- [838] SETTABLE_RRR A=37 B=46 C=47
+L839: -- OP_92 A=42 B=831 C=0 D=831 E=0 F=0 G=0  -- [839] OP_92 A=42 B=831 C=0
+L840: -- OP_92 A=38 B=827 C=0 D=827 E=0 F=0 G=0  -- [840] OP_92 A=38 B=827 C=0
+L841: goto L915  -- [841] JMP A=0 B=915 C=0
+L842: -- OP_110 A=37 B=13 C=51 D=13 E=0 F=0 G=0  -- [842] OP_110 A=37 B=13 C=51
+L843: -- OP_110 A=38 B=13 C=138 D=13 E=0 F=0 G=0  -- [843] OP_110 A=38 B=13 C=138
+L844: r39 = 9  -- [844] LOADK A=39 B=143 C=0
+L845: r40 = 1  -- [845] LOADK A=40 B=51 C=0
+L846: r41 = r33  -- [846] MOVE A=41 B=33 C=0
+L847: r42 = 1  -- [847] LOADK A=42 B=51 C=0
+L848: r40 = (r40 or 0) - ((r42) or 0); goto L914  -- forprep?  -- [848] FORPREP_SUB A=40 B=914 C=0
+L849: -- OP_106 A=44 B=30 C=39 D=30 E=0 F=0 G=0  -- [849] OP_106 A=44 B=30 C=39
+L850: r45 = r39 + 1  -- [850] ADD_RK A=45 B=39 C=51
+L851: -- OP_106 A=45 B=30 C=45 D=30 E=0 F=0 G=0  -- [851] OP_106 A=45 B=30 C=45
+L852: -- OP_27 A=45 B=45 C=70 D=45 E=0 F=0 G=0  -- [852] OP_27 A=45 B=45 C=70
+L853: r44 = r44 + r45  -- (or GETTABLE pair)  -- [853] ADD_or_GETTABLE A=44 B=44 C=45
+L854: r45 = r39 + 2  -- [854] ADD_RK A=45 B=39 C=138
+L855: -- OP_106 A=45 B=30 C=45 D=30 E=0 F=0 G=0  -- [855] OP_106 A=45 B=30 C=45
+L856: -- OP_27 A=45 B=45 C=3 D=45 E=0 F=0 G=0  -- [856] OP_27 A=45 B=45 C=3
+L857: r44 = r44 + r45  -- (or GETTABLE pair)  -- [857] ADD_or_GETTABLE A=44 B=44 C=45
+L858: r45 = r39 + 3  -- [858] ADD_RK A=45 B=39 C=183
+L859: -- OP_106 A=45 B=30 C=45 D=30 E=0 F=0 G=0  -- [859] OP_106 A=45 B=30 C=45
+L860: -- OP_27 A=45 B=45 C=106 D=45 E=0 F=0 G=0  -- [860] OP_27 A=45 B=45 C=106
+L861: r44 = r44 + r45  -- (or GETTABLE pair)  -- [861] ADD_or_GETTABLE A=44 B=44 C=45
+L862: r45 = r39 + 4  -- [862] ADD_RK A=45 B=39 C=52
+L863: -- OP_106 A=45 B=30 C=45 D=30 E=0 F=0 G=0  -- [863] OP_106 A=45 B=30 C=45
+L864: r46 = r39 + 5  -- [864] ADD_RK A=46 B=39 C=77
+L865: -- OP_106 A=46 B=30 C=46 D=30 E=0 F=0 G=0  -- [865] OP_106 A=46 B=30 C=46
+L866: -- OP_27 A=46 B=46 C=70 D=46 E=0 F=0 G=0  -- [866] OP_27 A=46 B=46 C=70
+L867: r45 = r45 + r46  -- (or GETTABLE pair)  -- [867] ADD_or_GETTABLE A=45 B=45 C=46
+L868: r46 = r39 + 6  -- [868] ADD_RK A=46 B=39 C=72
+L869: -- OP_106 A=46 B=30 C=46 D=30 E=0 F=0 G=0  -- [869] OP_106 A=46 B=30 C=46
+L870: -- OP_27 A=46 B=46 C=3 D=46 E=0 F=0 G=0  -- [870] OP_27 A=46 B=46 C=3
+L871: r45 = r45 + r46  -- (or GETTABLE pair)  -- [871] ADD_or_GETTABLE A=45 B=45 C=46
+L872: r46 = r39 + 7  -- [872] ADD_RK A=46 B=39 C=166
+L873: -- OP_106 A=46 B=30 C=46 D=30 E=0 F=0 G=0  -- [873] OP_106 A=46 B=30 C=46
+L874: -- OP_27 A=46 B=46 C=106 D=46 E=0 F=0 G=0  -- [874] OP_27 A=46 B=46 C=106
+L875: r45 = r45 + r46  -- (or GETTABLE pair)  -- [875] ADD_or_GETTABLE A=45 B=45 C=46
+L876: r46 = r39 + 8  -- [876] ADD_RK A=46 B=39 C=65
+L877: -- OP_106 A=46 B=30 C=46 D=30 E=0 F=0 G=0  -- [877] OP_106 A=46 B=30 C=46
+L878: r47 = r39 + 9  -- [878] ADD_RK A=47 B=39 C=143
+L879: -- OP_106 A=47 B=30 C=47 D=30 E=0 F=0 G=0  -- [879] OP_106 A=47 B=30 C=47
+L880: -- OP_27 A=47 B=47 C=70 D=47 E=0 F=0 G=0  -- [880] OP_27 A=47 B=47 C=70
+L881: r46 = r46 + r47  -- (or GETTABLE pair)  -- [881] ADD_or_GETTABLE A=46 B=46 C=47
+L882: r47 = r39 + 10  -- [882] ADD_RK A=47 B=39 C=34
+L883: -- OP_106 A=47 B=30 C=47 D=30 E=0 F=0 G=0  -- [883] OP_106 A=47 B=30 C=47
+L884: -- OP_27 A=47 B=47 C=3 D=47 E=0 F=0 G=0  -- [884] OP_27 A=47 B=47 C=3
+L885: r46 = r46 + r47  -- (or GETTABLE pair)  -- [885] ADD_or_GETTABLE A=46 B=46 C=47
+L886: r47 = r39 + 11  -- [886] ADD_RK A=47 B=39 C=196
+L887: -- OP_106 A=47 B=30 C=47 D=30 E=0 F=0 G=0  -- [887] OP_106 A=47 B=30 C=47
+L888: -- OP_27 A=47 B=47 C=106 D=47 E=0 F=0 G=0  -- [888] OP_27 A=47 B=47 C=106
+L889: r46 = r46 + r47  -- (or GETTABLE pair)  -- [889] ADD_or_GETTABLE A=46 B=46 C=47
+L890: r47 = r39 + 12  -- [890] ADD_RK A=47 B=39 C=94
+L891: -- OP_106 A=47 B=30 C=47 D=30 E=0 F=0 G=0  -- [891] OP_106 A=47 B=30 C=47
+L892: r48 = r39 + 13  -- [892] ADD_RK A=48 B=39 C=160
+L893: -- OP_106 A=48 B=30 C=48 D=30 E=0 F=0 G=0  -- [893] OP_106 A=48 B=30 C=48
+L894: -- OP_27 A=48 B=48 C=70 D=48 E=0 F=0 G=0  -- [894] OP_27 A=48 B=48 C=70
+L895: r47 = r47 + r48  -- (or GETTABLE pair)  -- [895] ADD_or_GETTABLE A=47 B=47 C=48
+L896: r48 = r39 + 14  -- [896] ADD_RK A=48 B=39 C=140
+L897: -- OP_106 A=48 B=30 C=48 D=30 E=0 F=0 G=0  -- [897] OP_106 A=48 B=30 C=48
+L898: -- OP_27 A=48 B=48 C=3 D=48 E=0 F=0 G=0  -- [898] OP_27 A=48 B=48 C=3
+L899: r47 = r47 + r48  -- (or GETTABLE pair)  -- [899] ADD_or_GETTABLE A=47 B=47 C=48
+L900: r48 = r39 + 15  -- [900] ADD_RK A=48 B=39 C=40
+L901: -- OP_106 A=48 B=30 C=48 D=30 E=0 F=0 G=0  -- [901] OP_106 A=48 B=30 C=48
+L902: -- OP_27 A=48 B=48 C=106 D=48 E=0 F=0 G=0  -- [902] OP_27 A=48 B=48 C=106
+L903: r47 = r47 + r48  -- (or GETTABLE pair)  -- [903] ADD_or_GETTABLE A=47 B=47 C=48
+L904: -- OP_76 A=0 B=46 C=51 D=46 E=0 F=0 G=0  -- [904] OP_76 A=0 B=46 C=51
+L905: goto L908  -- [905] JMP A=0 B=908 C=0
+L906: -- OP_74 A=184 B=908 C=47 D=908 E=0 F=0 G=0  -- [906] OP_74 A=184 B=908 C=47
+L907: goto L908  -- [907] JMP A=0 B=908 C=0
+L908: r47 = r47 - 4294967296  -- (or SETTABLE pair)  -- [908] SUBK_or_SETTABLE A=47 B=47 C=224
+L909: -- OP_106 A=48 B=38 C=45 D=38 E=0 F=0 G=0  -- [909] OP_106 A=48 B=38 C=45
+L910: -- OP_106 A=48 B=37 C=48 D=37 E=0 F=0 G=0  -- [910] OP_106 A=48 B=37 C=48
+L911: -- OP_162 A=48 B=913 C=0 D=913 E=0 F=0 G=0  -- [911] OP_162 A=48 B=913 C=0
+L912: goto L913  -- [912] JMP A=0 B=913 C=0
+L913: r48[r44] = r47  -- [913] SETTABLE_RRR A=48 B=44 C=47
+L914: r39 = r39 + 16  -- [914] ADD_RK A=39 B=39 C=11
+L915: -- OP_92 A=40 B=848 C=0 D=848 E=0 F=0 G=0  -- [915] OP_92 A=40 B=848 C=0
+L916: r28 = 'type'  -- [916] LOADK2 A=28 B=78 C=0
+L917: r29 = r27  -- [917] MOVE A=29 B=27 C=0
+L918: -- OP_104 A=28 B=2 C=2 D=2 E=0 F=0 G=0  -- [918] OP_104 A=28 B=2 C=2
+L919: -- OP_76 A=0 B=28 C=128 D=28 E=0 F=0 G=0  -- [919] OP_76 A=0 B=28 C=128
+L920: goto L971  -- [920] JMP A=0 B=971 C=0
+L921: r28 = 'pairs'  -- [921] LOADK2 A=28 B=192 C=0
+L922: r29 = r12  -- [922] MOVE A=29 B=12 C=0
+L923: -- OP_112 A=28 B=2 C=30 D=2 E=0 F=0 G=0  -- [923] OP_112 A=28 B=2 C=30
+L924: r31 = 'type'  -- [924] LOADK2 A=31 B=78 C=0
+L925: -- OP_162 A=31 B=969 C=0 D=969 E=0 F=0 G=0  -- [925] OP_162 A=31 B=969 C=0
+L926: goto L969  -- [926] JMP A=0 B=969 C=0
+L927: r32 = r28  -- [927] MOVE A=32 B=28 C=0
+L928: -- OP_104 A=31 B=2 C=2 D=2 E=0 F=0 G=0  -- [928] OP_104 A=31 B=2 C=2
+L929: -- OP_76 A=0 B=31 C=144 D=31 E=0 F=0 G=0  -- [929] OP_76 A=0 B=31 C=144
+L930: goto L969  -- [930] JMP A=0 B=969 C=0
+L931: r31 = 'getmetatable'  -- [931] LOADK2 A=31 B=23 C=0
+L932: -- OP_162 A=31 B=949 C=0 D=949 E=0 F=0 G=0  -- [932] OP_162 A=31 B=949 C=0
+L933: goto L949  -- [933] JMP A=0 B=949 C=0
+L934: r32 = r28  -- [934] MOVE A=32 B=28 C=0
+L935: -- OP_104 A=31 B=2 C=2 D=2 E=0 F=0 G=0  -- [935] OP_104 A=31 B=2 C=2
+L936: -- OP_162 A=31 B=949 C=0 D=949 E=0 F=0 G=0  -- [936] OP_162 A=31 B=949 C=0
+L937: goto L949  -- [937] JMP A=0 B=949 C=0
+L938: -- OP_110 A=32 B=31 C=221 D=31 E=0 F=0 G=0  -- [938] OP_110 A=32 B=31 C=221
+L939: -- OP_162 A=32 B=946 C=0 D=946 E=0 F=0 G=0  -- [939] OP_162 A=32 B=946 C=0
+L940: goto L946  -- [940] JMP A=0 B=946 C=0
+L941: r33 = r28  -- [941] MOVE A=33 B=28 C=0
+L942: -- OP_112 A=32 B=2 C=34 D=2 E=0 F=0 G=0  -- [942] OP_112 A=32 B=2 C=34
+L943: r28 = r32  -- [943] MOVE A=28 B=32 C=0
+L944: r29 = r33  -- [944] MOVE A=29 B=33 C=0
+L945: r30 = r34  -- [945] MOVE A=30 B=34 C=0
+L946: goto L969  -- [946] JMP A=0 B=969 C=0
+L947: -- OP_110 A=32 B=31 C=219 D=31 E=0 F=0 G=0  -- [947] OP_110 A=32 B=31 C=219
+L948: -- OP_80 A=32 B=969 C=1 D=969 E=0 F=0 G=0  -- [948] OP_80 A=32 B=969 C=1
+L949: goto L969  -- [949] JMP A=0 B=969 C=0
+L950: r29 = r28  -- [950] MOVE A=29 B=28 C=0
+L951: r28 = 'next'  -- [951] LOADK2 A=28 B=99 C=0
+L952: -- OP_54 A=30 B=30 C=0 D=30 E=0 F=0 G=0  -- [952] OP_54 A=30 B=30 C=0
+L953: goto L969  -- [953] JMP A=0 B=969 C=0
+L954: r33 = 'type'  -- [954] LOADK2 A=33 B=78 C=0
+L955: r34 = r32  -- [955] MOVE A=34 B=32 C=0
+L956: -- OP_104 A=33 B=2 C=2 D=2 E=0 F=0 G=0  -- [956] OP_104 A=33 B=2 C=2
+L957: -- OP_76 A=0 B=33 C=144 D=33 E=0 F=0 G=0  -- [957] OP_76 A=0 B=33 C=144
+L958: goto L969  -- [958] JMP A=0 B=969 C=0
+L959: -- OP_110 A=33 B=32 C=52 D=32 E=0 F=0 G=0  -- [959] OP_110 A=33 B=32 C=52
+L960: -- OP_76 A=0 B=33 C=202 D=33 E=0 F=0 G=0  -- [960] OP_76 A=0 B=33 C=202
+L961: goto L969  -- [961] JMP A=0 B=969 C=0
+L962: r33 = r27  -- [962] MOVE A=33 B=27 C=0
+L963: -- OP_110 A=34 B=32 C=77 D=32 E=0 F=0 G=0  -- [963] OP_110 A=34 B=32 C=77
+L964: -- OP_110 A=35 B=32 C=72 D=32 E=0 F=0 G=0  -- [964] OP_110 A=35 B=32 C=72
+L965: -- OP_110 A=36 B=32 C=51 D=32 E=0 F=0 G=0  -- [965] OP_110 A=36 B=32 C=51
+L966: -- OP_110 A=37 B=32 C=138 D=32 E=0 F=0 G=0  -- [966] OP_110 A=37 B=32 C=138
+L967: -- OP_110 A=38 B=32 C=183 D=32 E=0 F=0 G=0  -- [967] OP_110 A=38 B=32 C=183
+L968: -- OP_40 A=33 B=38 C=2 D=38 E=0 F=0 G=0  -- [968] OP_40 A=33 B=38 C=2
+L969: r12[r31] = r33  -- [969] SETTABLE_RRR A=12 B=31 C=33
+L970: -- OP_125 A=28 B=0 C=2 D=0 E=0 F=0 G=0  -- [970] OP_125 A=28 B=0 C=2
+L971: goto L953  -- [971] JMP A=0 B=953 C=0
+L972: -- OP_184 A=13 B=0 C=0 D=0 E=0 F=0 G=0  -- [972] OP_184 A=13 B=0 C=0
+L973: r13 = r13  -- [973] MOVE A=13 B=13 C=0
+L974: goto L974  -- [974] JMP A=0 B=974 C=0
+L975: -- OP_145 A=14 B=1 C=0 D=1 E=0 F=0 G=0  -- [975] OP_145 A=14 B=1 C=0
+L976: -- OP_145 A=15 B=1 C=0 D=1 E=0 F=0 G=0  -- [976] OP_145 A=15 B=1 C=0
+L977: r16 = 1  -- [977] LOADK A=16 B=51 C=0
+L978: -- packargs/move-range A=15 B=1  -- [978] PACKARGS A=15 B=1 C=1
+L979: -- packargs/move-range A=14 B=1  -- [979] PACKARGS A=14 B=1 C=1
+L980: r15 = 1  -- [980] LOADK A=15 B=51 C=0
+L981: r16 = 37  -- [981] LOADK A=16 B=178 C=0
+L982: r17 = 1  -- [982] LOADK A=17 B=51 C=0
+L983: r15 = (r15 or 0) - ((r17) or 0); goto L995  -- forprep?  -- [983] FORPREP_SUB A=15 B=995 C=0
+L984: r19 = 1  -- [984] LOADK A=19 B=51 C=0
+L985: r20 = 9000000000  -- [985] LOADK A=20 B=209 C=0
+L986: r21 = 1  -- [986] LOADK A=21 B=51 C=0
+L987: r19 = (r19 or 0) - ((r21) or 0); goto L994  -- forprep?  -- [987] FORPREP_SUB A=19 B=994 C=0
+L988: -- OP_81 A=23 B=14 C=0 D=14 E=0 F=0 G=0  -- [988] OP_81 A=23 B=14 C=0
+L989: r23 = r23 + 1  -- [989] ADD_RK A=23 B=23 C=51
+L990: -- OP_145 A=24 B=2 C=0 D=2 E=0 F=0 G=0  -- [990] OP_145 A=24 B=2 C=0
+L991: r25 = r14  -- [991] MOVE A=25 B=14 C=0
+L992: r26 = r14  -- [992] MOVE A=26 B=14 C=0
+L993: -- packargs/move-range A=24 B=2  -- [993] PACKARGS A=24 B=2 C=1
+L994: r14[r23] = r24  -- [994] SETTABLE_RRR A=14 B=23 C=24
+L995: -- OP_92 A=19 B=987 C=0 D=987 E=0 F=0 G=0  -- [995] OP_92 A=19 B=987 C=0
+L996: -- OP_92 A=15 B=983 C=0 D=983 E=0 F=0 G=0  -- [996] OP_92 A=15 B=983 C=0
+L997: r250 = r12  -- [997] MOVE A=250 B=12 C=0
+L998: r255 = r9  -- [998] MOVE A=255 B=9 C=0
+L999: r253 = r8  -- [999] MOVE A=253 B=8 C=0
+L1000: for _i=0,58 do r[_i] = nil end  -- or cond jump  -- [1000] CLEAR_RANGE A=0 B=58 C=-182
+L1001: r? = {...}  -- [1001] LOADK2 A=None B=5 C=0
+L1002: -- OP_162 A=0 B=None C=0 D=1007 E=0 F=0 G=0  -- [1002] OP_162 A=0 B=None C=0
+L1003: goto L1007  -- [1003] JMP A=None B=1007 C=0
+L1004: r0 = K[None]  -- [1004] LOADK2 A=0 B=None C=0
+L1005: -- OP_110 A=None B=0 C=131 D=0 E=0 F=0 G=0  -- [1005] OP_110 A=None B=0 C=131
+L1006: -- OP_80 A=0 B=None C=1 D=1012 E=0 F=0 G=0  -- [1006] OP_80 A=0 B=None C=1
+L1007: goto L1012  -- [1007] JMP A=None B=1012 C=0
+L1008: r0 = K[None]  -- [1008] LOADK2 A=0 B=None C=0
+L1009: -- OP_162 A=None B=1012 C=0 D=1012 E=0 F=0 G=0  -- [1009] OP_162 A=None B=1012 C=0
+L1010: goto LNone  -- [1010] JMP A=0 B=None C=0
+L1011: r? = {...}  -- [1011] LOADK2 A=None B=35 C=0
+L1012: -- OP_110 A=0 B=None C=131 D=0 E=0 F=0 G=0  -- [1012] OP_110 A=0 B=None C=131
+L1013: -- OP_158 A=None B=1015 C=0 D=1015 E=0 F=0 G=0  -- [1013] OP_158 A=None B=1015 C=0
+L1014: goto LNone  -- [1014] JMP A=0 B=None C=0
+L1015: -- OP_140 A=1 B=7 C=0 D=7 E=0 F=0 G=0  -- [1015] OP_140 A=1 B=7 C=0
+L1016: -- OP_58 A=2 B=8 C=1 D=8 E=0 F=0 G=0  -- [1016] OP_58 A=2 B=8 C=1
+L1017: r0 = r1  -- [1017] MOVE A=0 B=1 C=0
+L1018: r? = {...}  -- [1018] LOADK A=None B=229 C=0
+L1019: r4 = K[None]  -- [1019] LOADK A=4 B=None C=0
+L1020: -- OP_145 A=None B=1 C=0 D=1 E=0 F=0 G=0  -- [1020] OP_145 A=None B=1 C=0
+L1021: r6 = K[None]  -- [1021] LOADK A=6 B=None C=0
+L1022: -- packargs/move-range A=5 B=1  -- [1022] PACKARGS A=5 B=1 C=1
+L1023: r? = {}  -- [1023] NEWTABLE A=None B=0 C=0
+L1024: r7 = K[None]  -- [1024] LOADK2 A=7 B=None C=0
+L1025: r? = {}  -- [1025] NEWTABLE A=None B=0 C=0
+L1026: r9 = {}  -- [1026] NEWTABLE A=9 B=None C=3
+L1027: -- OP_58 A=10 B=3 C=5 D=3 E=0 F=0 G=0  -- [1027] OP_58 A=10 B=3 C=5
+L1028: r0 = r6  -- [1028] MOVE A=0 B=6 C=0
+L1029: r0 = r5  -- [1029] MOVE A=0 B=5 C=0
+L1030: r0 = r2  -- [1030] MOVE A=0 B=2 C=0
+L1031: r0 = r3  -- [1031] MOVE A=0 B=3 C=0
+L1032: r0 = r4  -- [1032] MOVE A=0 B=4 C=0
+L1033: -- OP_96 A=None B=110 C=10 D=110 E=0 F=0 G=0  -- [1033] OP_96 A=None B=110 C=10
+L1034: -- OP_157 A=9 B=None C=153 D=44 E=0 F=0 G=0  -- [1034] OP_157 A=9 B=None C=153
+L1035: -- OP_140 A=10 B=11 C=0 D=11 E=0 F=0 G=0  -- [1035] OP_140 A=10 B=11 C=0
+L1036: -- OP_96 A=None B=149 C=10 D=149 E=0 F=0 G=0  -- [1036] OP_96 A=None B=149 C=10
+L1037: -- OP_40 A=7 B=None C=2 D=9 E=0 F=0 G=0  -- [1037] OP_40 A=7 B=None C=2
+L1038: r? = {...}  -- [1038] LOADK2 A=None B=84 C=0
+L1039: -- OP_110 A=9 B=None C=76 D=7 E=0 F=0 G=0  -- [1039] OP_110 A=9 B=None C=76
+L1040: r?(r?)  -- [1040] CALL1 A=None B=2 C=1
+L1041: -- OP_33 A=0 B=None C=0 D=1 E=0 F=0 G=0  -- [1041] OP_33 A=0 B=None C=0
+
+-- print_hi.full.lua :: proto[1] (k=8, consts=4, protos=8)
+-- named consts: K[1]='sys_idx', K[2]='sys_pstk2', K[3]='sys_proto2'
+L1: r3 = 'sys_idx'  -- [1] LOADK A=3 B=1 C=0
+L2: -- OP_50 A=4 B=1 C=0 D=1 E=0 F=0 G=0  -- [2] OP_50 A=4 B=1 C=0
+L3: -- OP_26 A=5 B=2 C=0 D=2 E=0 F=0 G=0  -- [3] OP_26 A=5 B=2 C=0
+L4: -- OP_106 A=6 B=4 C=5 D=4 E=0 F=0 G=0  -- [4] OP_106 A=6 B=4 C=5
+L5: -- OP_110 A=7 B=6 C=4 D=6 E=0 F=0 G=0  -- [5] OP_110 A=7 B=6 C=4
+L6: -- OP_106 A=8 B=7 C=1 D=7 E=0 F=0 G=0  -- [6] OP_106 A=8 B=7 C=1
+L7: -- OP_19 A=8 B=2 C=0 D=2 E=0 F=0 G=0  -- [7] OP_19 A=8 B=2 C=0
+L8: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [8] OP_33 A=0 B=1 C=0
+
+-- print_hi.full.lua :: proto[2] (k=3, consts=1, protos=8)
+-- named consts: K[1]=''
+L1: r0 = ''  -- [1] LOADK A=0 B=1 C=0
+L2: -- OP_19 A=0 B=2 C=0 D=2 E=0 F=0 G=0  -- [2] OP_19 A=0 B=2 C=0
+L3: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [3] OP_33 A=0 B=1 C=0
+
+-- print_hi.full.lua :: proto[3] (k=3, consts=1, protos=8)
+-- named consts: K[1]=''
+L1: r0 = ''  -- [1] LOADK A=0 B=1 C=0
+L2: -- OP_19 A=0 B=2 C=0 D=2 E=0 F=0 G=0  -- [2] OP_19 A=0 B=2 C=0
+L3: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [3] OP_33 A=0 B=1 C=0
+
+-- print_hi.full.lua :: proto[4] (k=3, consts=1, protos=8)
+-- named consts: K[1]=''
+L1: r0 = ''  -- [1] LOADK A=0 B=1 C=0
+L2: -- OP_19 A=0 B=2 C=0 D=2 E=0 F=0 G=0  -- [2] OP_19 A=0 B=2 C=0
+L3: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [3] OP_33 A=0 B=1 C=0
+
+-- print_hi.full.lua :: proto[5] (k=1, consts=0, protos=8)
+L1: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [1] OP_33 A=0 B=1 C=0
+
+-- print_hi.full.lua :: proto[6] (k=2, consts=0, protos=8)
+L1: -- OP_19 A=0 B=2 C=0 D=2 E=0 F=0 G=0  -- [1] OP_19 A=0 B=2 C=0
+L2: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [2] OP_33 A=0 B=1 C=0
+
+-- print_hi.full.lua :: proto[7] (k=1, consts=0, protos=8)
+L1: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [1] OP_33 A=0 B=1 C=0
+
+-- print_hi.full.lua :: proto[8] (k=45, consts=10, protos=8)
+-- named consts: K[2]='SJ7I3T8KSR', K[4]='sys_cache_fix', K[5]='concat', K[7]='byte', K[8]='4VTG5XU', K[9]='char'
+L1: r3 = _CA or _ENV[K[0]]  -- [1] LOAD_CA_OR_ENVK A=3 B=0 C=0
+L2: -- OP_106 A=4 B=3 C=1 D=3 E=0 F=0 G=0  -- [2] OP_106 A=4 B=3 C=1
+L3: -- OP_162 A=4 B=5 C=0 D=5 E=0 F=0 G=0  -- [3] OP_162 A=4 B=5 C=0
+L4: goto L5  -- [4] JMP A=0 B=5 C=0
+L5: -- OP_19 A=4 B=2 C=0 D=2 E=0 F=0 G=0  -- [5] OP_19 A=4 B=2 C=0
+L6: r5 = '4VTG5XU'  -- [6] LOADK2 A=5 B=8 C=0
+L7: -- OP_110 A=5 B=5 C=7 D=5 E=0 F=0 G=0  -- [7] OP_110 A=5 B=5 C=7
+L8: r6 = '4VTG5XU'  -- [8] LOADK2 A=6 B=8 C=0
+L9: -- OP_110 A=6 B=6 C=9 D=6 E=0 F=0 G=0  -- [9] OP_110 A=6 B=6 C=9
+L10: r7 = {}  -- [10] NEWTABLE A=7 B=0 C=0
+L11: r8 = 1  -- [11] LOADK A=8 B=6 C=0
+L12: -- OP_81 A=9 B=1 C=0 D=1 E=0 F=0 G=0  -- [12] OP_81 A=9 B=1 C=0
+L13: r10 = 1  -- [13] LOADK A=10 B=6 C=0
+L14: r8 = (r8 or 0) - ((r10) or 0); goto L37  -- forprep?  -- [14] FORPREP_SUB A=8 B=37 C=0
+L15: r12 = r11 - 1  -- (or SETTABLE pair)  -- [15] SUBK_or_SETTABLE A=12 B=11 C=6
+L16: -- OP_36 A=12 B=12 C=2 D=12 E=0 F=0 G=0  -- [16] OP_36 A=12 B=12 C=2
+L17: r12 = r12 + 1  -- [17] ADD_RK A=12 B=12 C=6
+L18: r13 = r5  -- [18] MOVE A=13 B=5 C=0
+L19: r14 = r0  -- [19] MOVE A=14 B=0 C=0
+L20: r15 = r12  -- [20] MOVE A=15 B=12 C=0
+L21: -- OP_40 A=13 B=15 C=2 D=15 E=0 F=0 G=0  -- [21] OP_40 A=13 B=15 C=2
+L22: -- OP_27 A=14 B=11 C=10 D=11 E=0 F=0 G=0  -- [22] OP_27 A=14 B=11 C=10
+L23: r14 = r14 + 13  -- [23] ADD_RK A=14 B=14 C=1
+L24: -- OP_20 A=14 B=14 C=3 D=14 E=0 F=0 G=0  -- [24] OP_20 A=14 B=14 C=3
+L25: r15 = r6  -- [25] MOVE A=15 B=6 C=0
+L26: -- OP_48 A=16 B=0 C=0 D=0 E=0 F=0 G=0  -- [26] OP_48 A=16 B=0 C=0
+L27: -- OP_48 A=17 B=0 C=0 D=0 E=0 F=0 G=0  -- [27] OP_48 A=17 B=0 C=0
+L28: r18 = r5  -- [28] MOVE A=18 B=5 C=0
+L29: r19 = r1  -- [29] MOVE A=19 B=1 C=0
+L30: r20 = r11  -- [30] MOVE A=20 B=11 C=0
+L31: -- OP_40 A=18 B=20 C=2 D=20 E=0 F=0 G=0  -- [31] OP_40 A=18 B=20 C=2
+L32: r19 = r13  -- [32] MOVE A=19 B=13 C=0
+L33: -- OP_40 A=17 B=19 C=2 D=19 E=0 F=0 G=0  -- [33] OP_40 A=17 B=19 C=2
+L34: r18 = r14  -- [34] MOVE A=18 B=14 C=0
+L35: -- OP_6 A=16 B=18 C=0 D=18 E=0 F=0 G=0  -- [35] OP_6 A=16 B=18 C=0
+L36: -- OP_32 A=15 B=0 C=2 D=0 E=0 F=0 G=0  -- [36] OP_32 A=15 B=0 C=2
+L37: r7[r11] = r15  -- [37] SETTABLE_RRR A=7 B=11 C=15
+L38: -- OP_92 A=8 B=14 C=0 D=14 E=0 F=0 G=0  -- [38] OP_92 A=8 B=14 C=0
+L39: r8 = 'SJ7I3T8KSR'  -- [39] LOADK2 A=8 B=2 C=0
+L40: -- OP_110 A=8 B=8 C=5 D=8 E=0 F=0 G=0  -- [40] OP_110 A=8 B=8 C=5
+L41: r9 = r7  -- [41] MOVE A=9 B=7 C=0
+L42: -- OP_104 A=8 B=2 C=2 D=2 E=0 F=0 G=0  -- [42] OP_104 A=8 B=2 C=2
+L43: r3[r1] = r8  -- [43] SETTABLE_RRR A=3 B=1 C=8
+L44: -- OP_19 A=8 B=2 C=0 D=2 E=0 F=0 G=0  -- [44] OP_19 A=8 B=2 C=0
+L45: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [45] OP_33 A=0 B=1 C=0
+
+-- print_hi.full.lua :: proto[9] (k=20, consts=0, protos=8)
+L1: -- OP_48 A=2 B=0 C=0 D=0 E=0 F=0 G=0  -- [1] OP_48 A=2 B=0 C=0
+L2: -- OP_106 A=2 B=2 C=1 D=2 E=0 F=0 G=0  -- [2] OP_106 A=2 B=2 C=1
+L3: -- OP_162 A=2 B=5 C=0 D=5 E=0 F=0 G=0  -- [3] OP_162 A=2 B=5 C=0
+L4: goto L5  -- [4] JMP A=0 B=5 C=0
+L5: -- OP_19 A=2 B=2 C=0 D=2 E=0 F=0 G=0  -- [5] OP_19 A=2 B=2 C=0
+L6: -- OP_48 A=3 B=1 C=0 D=1 E=0 F=0 G=0  -- [6] OP_48 A=3 B=1 C=0
+L7: -- OP_106 A=3 B=3 C=1 D=3 E=0 F=0 G=0  -- [7] OP_106 A=3 B=3 C=1
+L8: -- OP_162 A=3 B=19 C=0 D=19 E=0 F=0 G=0  -- [8] OP_162 A=3 B=19 C=0
+L9: goto L19  -- [9] JMP A=0 B=19 C=0
+L10: -- OP_48 A=4 B=2 C=0 D=2 E=0 F=0 G=0  -- [10] OP_48 A=4 B=2 C=0
+L11: -- OP_48 A=5 B=3 C=0 D=3 E=0 F=0 G=0  -- [11] OP_48 A=5 B=3 C=0
+L12: r6 = r3  -- [12] MOVE A=6 B=3 C=0
+L13: -- OP_48 A=7 B=4 C=0 D=4 E=0 F=0 G=0  -- [13] OP_48 A=7 B=4 C=0
+L14: -- OP_40 A=4 B=7 C=2 D=7 E=0 F=0 G=0  -- [14] OP_40 A=4 B=7 C=2
+L15: -- OP_48 A=5 B=1 C=0 D=1 E=0 F=0 G=0  -- [15] OP_48 A=5 B=1 C=0
+L16: -- OP_79 A=5 B=1 C=1 D=1 E=0 F=0 G=0  -- [16] OP_79 A=5 B=1 C=1
+L17: -- OP_48 A=5 B=0 C=0 D=0 E=0 F=0 G=0  -- [17] OP_48 A=5 B=0 C=0
+L18: r5[r1] = r4  -- [18] SETTABLE_RRR A=5 B=1 C=4
+L19: -- OP_19 A=4 B=2 C=0 D=2 E=0 F=0 G=0  -- [19] OP_19 A=4 B=2 C=0
+L20: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [20] OP_33 A=0 B=1 C=0
+
+-- print_hi.full.lua :: proto[10] (k=1, consts=0, protos=8)
+L1: -- OP_33 A=0 B=1 C=0 D=1 E=0 F=0 G=0  -- [1] OP_33 A=0 B=1 C=0

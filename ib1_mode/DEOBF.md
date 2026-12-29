@@ -19,7 +19,8 @@
 
 - `*.full.lua` — top-level VM state machine unrolled (readable control flow). Parity-safe for all 3 samples.
 - `*.lift.txt` — lifted proto disassembly (constants + prototype list + per-instruction op/fields). Readable recovered VM bytecode/IR; not idiomatic Lua source.
-- `ib1_lift.py` — proto dump + disassembler.
+- `*.decompiled.lua` — linear decompiler pass over lifted proto IR (constants resolved, known opcodes lowered to pseudo-Lua/register form, unknown ops commented). Best-effort readable source, not a full Lua decompiler.
+- `ib1_lift.py` — proto dump + disassembler + decompiler pass.
 - `ib1_clean.py` — earlier parity-safe formatter (kept).
 
 ## Verification

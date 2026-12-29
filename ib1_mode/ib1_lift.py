@@ -164,6 +164,100 @@ OP_NAMES = {
     0:'OP_0', 7:'OP_7',
 }
 
+def decompile_proto(p, name='proto', indent=0):
+    pad = '  ' * indent
+    k=get(p,'k',0)
+    n=get(p,'n',{}) if isinstance(get(p,'n'),dict) else {}
+    q=get(p,'q',{}); l=get(p,'l',{}); e=get(p,'e',{}); g=get(p,'g',{})
+    ins=get(p,'ins',{}); u=get(p,'u',{}); h=get(p,'h',{}); x=get(p,'x',{})
+    pp=get(p,'p',{}) if isinstance(get(p,'p'),dict) else {}
+
+    def K(i):
+        v=get(n,i)
+        if v is None: return f'K[{i}]'
+        return fmt_const(v)
+    def R(i):
+        if i is None: return 'r?'
+        return f'r{i}'
+
+    out=[]
+    out.append(pad+f'-- {name} (k={k}, consts={len(n)}, protos={len(pp)})')
+    named=[]
+    for kk in sorted(n.keys(), key=lambda x:int(x) if str(x).lstrip('-').isdigit() else 10**9):
+        v=n[kk]
+        if isinstance(v,str) and len(v) < 60:
+            named.append(f'K[{kk}]={fmt_const(v)}')
+    if named:
+        out.append(pad+'-- named consts: ' + ', '.join(named[:45]) + (' ...' if len(named)>45 else ''))
+
+    pc=1
+    while pc <= k:
+        op=get(q,pc); A=get(l,pc); B=get(e,pc); C=get(g,pc)
+        D=get(ins,pc); E=get(u,pc); F=get(h,pc); G=get(x,pc)
+        opn = OP_NAMES.get(op, f'OP_{op}')
+        cmt = f'  -- [{pc}] {opn} A={A} B={B} C={C}'
+        line=None
+        if op == 28 or op == 67: # LOADK/LOADK2
+            line = f'{R(A)} = {K(B)}'
+        elif op == 117: # MOVE
+            line = f'{R(A)} = {R(B)}'
+        elif op == 150: # NEWTABLE
+            line = f'{R(A)} = {{}}'
+        elif op == 139: # SETTABLE_RRR
+            line = f'{R(A)}[{R(B)}] = {R(C)}'
+        elif op == 43: # SUBK_or_SETTABLE (43 is SUBK per snippet)
+            line = f'{R(A)} = {R(B)} - {K(C)}  -- (or SETTABLE pair)'
+        elif op == 192: # ADD_RK
+            line = f'{R(A)} = {R(B)} + {K(C)}'
+        elif op == 186: # ADD_KR
+            line = f'{R(A)} = {K(B)} + {R(C)}'
+        elif op == 77: # ADD_or_GETTABLE (77 is ADD per snippet)
+            line = f'{R(A)} = {R(B)} + {R(C)}  -- (or GETTABLE pair)'
+        elif op == 111: # JMP
+            line = f'goto L{B}'
+        elif op == 62: # JNE_SKIP
+            line = f'if {R(B)} ~= {R(C)} then goto L{pc+2} end -- skip next'
+        elif op == 25: # JEQ_SKIP
+            line = f'if {R(B)} == {R(C)} then goto L{pc+2} end -- skip next'
+        elif op == 100: # CALL1
+            a1 = A+1 if isinstance(A,int) else '?'
+            line = f'{R(A)}({ "r"+str(a1) })'
+        elif op == 89: # CALL_RET
+            a1 = A+1 if isinstance(A,int) else None
+            line = f'-- call ret: {R(A)}({R(a1)} ...) -> up to R{C}'
+        elif op == 144: # CALL_VARARG2
+            a1 = A+1 if isinstance(A,int) else None
+            line = f'{R(A)}({R(a1)} ... {R(B)})  -- vararg call'
+        elif op == 4: # CALL_VARARG
+            a1 = A+1 if isinstance(A,int) else None
+            line = f'-- call vararg: {R(A)}({R(a1)}..{R(B)}) -> up to R{C}'
+        elif op == 159: # CLEAR_RANGE
+            line = f'for _i={A},{B} do r[_i] = nil end  -- or cond jump'
+        elif op == 123: # LOAD_CA_OR_ENVK
+            line = f'{R(A)} = _CA or _ENV[{K(B)}]'
+        elif op == 2: # LOAD_DB
+            line = f'{R(A)} = _db'
+        elif op == 13: # GET_P_OR_SETUPVAL
+            line = f'{R(A)} = _p  -- or setupval'
+        elif op == 16: # FORPREP_SUB
+            a2 = A+2 if isinstance(A,int) else '?'
+            line = f'{R(A)} = ({R(A)} or 0) - ((r{a2}) or 0); goto L{B}  -- forprep?'
+        elif op == 108: # PACKARGS
+            line = f'-- packargs/move-range A={A} B={B}'
+        else:
+            line = f'-- {opn} A={A} B={B} C={C} D={D} E={E} F={F} G={G}'
+
+        out.append(pad + f'L{pc}: {line}{cmt}')
+        pc += 1
+
+    # nested protos
+    for kk in sorted(pp.keys(), key=lambda x:int(x) if str(x).lstrip('-').isdigit() else 10**9):
+        pv = pp[kk]
+        if isinstance(pv,dict) and get(pv,'k') is not None:
+            out.append('')
+            out.append(decompile_proto(pv, name=f'{name} :: proto[{kk}]', indent=indent))
+    return '\n'.join(out)
+
 def disasm_proto(p, name='proto'):
     k=get(p,'k',0)
     n=get(p,'n',{})
@@ -233,6 +327,7 @@ def main():
     if len(sys.argv) < 3:
         print('usage: ib1_lift.py dump <full.lua> <out.json>')
         print('       ib1_lift.py disasm <full.lua> <out.txt>')
+        print('       ib1_lift.py decompile <full.lua> <out.lua>')
         sys.exit(2)
     cmd=sys.argv[1]
     full=sys.argv[2]
@@ -256,6 +351,16 @@ def main():
         parts_out=[]
         for i,p in enumerate(protos):
             parts_out.append(disasm_proto(p, name=f'{os.path.basename(full)} :: proto[{i}]'))
+        text = '\n\n'.join(parts_out)
+        if outp:
+            open(outp,'w',encoding='utf-8',newline='\n').write(text + '\n')
+            print('saved',outp)
+        else:
+            print(text[:8000])
+    elif cmd=='decompile':
+        parts_out=[]
+        for i,p in enumerate(protos):
+            parts_out.append(decompile_proto(p, name=f'{os.path.basename(full)} :: proto[{i}]'))
         text = '\n\n'.join(parts_out)
         if outp:
             open(outp,'w',encoding='utf-8',newline='\n').write(text + '\n')
